@@ -1,6 +1,6 @@
 /* campus-splash.js: 비가 오면(KRPG.weather.kind === "rain") 내 둘레 땅에 빗방울이 떨어져 작은 고리가 퍼졌다 사라진다.
    점 하나가 고리 하나(셰이더로 고리 모양을 그림), Points 하나(그리기 호출 1번). 휴대폰 60개, 그 밖 140개를 돌려 쓴다.
-   센 비(코드 65, 82, 95 이상)는 더 자주 튄다. 걷거나 뛰면 발 디딜 때마다 발밑에서 조금 더 큰 물 고리가 퍼진다. 건물 안이면 멈춘다. 끄기: ?splash=off. API: KRPG.splash {live, steps} */
+   센 비(코드 65, 82, 95 이상)는 더 자주 튄다. 걷거나 뛰면 발 디딜 때마다 발밑에서 조금 더 큰 물 고리가 퍼지고, 40m 안 달리는 차(많아야 6대)는 뒷바퀴 자리에서 물을 튀긴다. 건물 안이면 멈춘다. 끄기: ?splash=off. API: KRPG.splash {live, steps, cars} */
 (function () {
   "use strict";
   const K = window.KRPG;
@@ -21,8 +21,8 @@
     });
     const pts = new T.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 2; pts.visible = false; pts.name = "rain-splash";
     K.scene.add(pts);
-    const state = K.splash = { live: 0, steps: 0 };
-    let slot = 0, debt = 0, lx = null, lz = 0, side = 1;
+    const state = K.splash = { live: 0, steps: 0, cars: 0 };
+    let slot = 0, debt = 0, lx = null, lz = 0, side = 1; const carLast = new WeakMap();
     K.onFrame(function (dt) {
       const W = K.weather || {}, P = K.player?.pos;
       if (P && W.kind === "rain" && !K.inside) {
@@ -45,6 +45,19 @@
             const x = P.x + Math.cos(yaw) * .12 * side, z = P.z - Math.sin(yaw) * .12 * side, i = slot; slot = (slot + 1) % N;
             pos[i * 3] = x; pos[i * 3 + 1] = (K.hAt ? K.hAt(x, z) : P.y) + .05; pos[i * 3 + 2] = z; age[i] = 0; big[i] = 1; state.steps++;
             lx = P.x; lz = P.z;
+          }
+        }
+        // 차 바퀴 물 튀김: 1초에 6m 넘게 달린 차만
+        let c = 0;
+        for (const v of K.vehicles?.fleet || []) {
+          if (c >= 6) break; if (!v.mesh?.visible || v.exploded || v.alt > .3 || (v.spec?.width || 1.8) < 1) continue;
+          if (Math.abs(v.x - P.x) > 40 || Math.abs(v.z - P.z) > 40) { carLast.delete(v); continue; } c++;
+          const lp = carLast.get(v); carLast.set(v, [v.x, v.z]); if (!lp || !dt) continue;
+          const sp = Math.hypot(v.x - lp[0], v.z - lp[1]) / dt; if (sp < 6 || sp > 60 || Math.random() > dt * 14) continue;
+          const L = (v.spec?.length || 4.5) * .32, Wd = (v.spec?.width || 1.8) * .42, fx = Math.sin(v.yaw), fz = Math.cos(v.yaw);
+          for (const sd of [-1, 1]) {
+            const x = v.x - fx * L + fz * Wd * sd, z = v.z - fz * L - fx * Wd * sd, i = slot; slot = (slot + 1) % N;
+            pos[i * 3] = x; pos[i * 3 + 1] = (K.hAt ? K.hAt(x, z) : P.y) + .05; pos[i * 3 + 2] = z; age[i] = 0; big[i] = 1; state.cars++;
           }
         }
       } else { debt = 0; lx = null; }
