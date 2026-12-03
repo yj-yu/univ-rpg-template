@@ -38,12 +38,21 @@ const { chromium } = require("playwright");
     if (aid !== bid) {
       await b.page.evaluate(id => window.__g.friends.add(id, "가람"), aid);
       await until(b.page, id => window.__g.friends.where.has(id), aid);
+      // 쪽지: a도 b를 친구로 둬야 간다
+      await a.page.evaluate(id => window.__g.friends.add(id, "나래"), bid);
+      await new Promise(r => setTimeout(r, 2500));
+      await b.page.evaluate(id => window.__g.chat.send({ t: "dm", to: id, text: "같이 갈래?" }), aid);
+      await until(a.page, id => (window.__g.friends.dms.get(id) || []).some(e => e.text === "같이 갈래?"), bid);
       console.log("friend:", JSON.stringify([...(await b.page.evaluate(() => [...window.__g.friends.where.values()]))]));
     } else console.log("friend: same passport in one browser context, skipped");
     // 꾸미기: a가 모자를 쓰면 b 화면의 a에게도 모자가 붙는다
     await a.page.evaluate(() => window.__g.style && window.__g.style.wear("cap"));
     await until(b.page, () => [...window.__g.net.peers.values()].some(p => p.lookKey === "cap"));
     await until(b.page, () => !document.querySelector("#campus-social .cs-together").hidden);
+    // 단체 사진: a가 찍자고 하면 b도 세고 사진첩에 한 장
+    const before = await b.page.evaluate(() => window.__g.photo.album.length);
+    await a.page.evaluate(() => window.__g.social.groupPhoto());
+    await until(b.page, n => window.__g.photo.album.length > n, before);
     const pres = await (await fetch(`http://127.0.0.1:${port}/presence`)).json();
     console.log("hint:", JSON.stringify(hint), "presence:", JSON.stringify(pres));
     if (!/가람/.test(hint)) throw Error("follow hint missing");
