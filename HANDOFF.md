@@ -63,6 +63,7 @@
 | `campus-garden.js` | 캠퍼스 텃밭: 기숙사 옆 빈 땅(K.openSpot)에 네 칸, E나 🎮 놀거리. 코인으로 씨앗(상추 1시간 ~ 호박 24시간, 실제 시간), 물은 칸마다 2시간에 한 번(+15%), 거두면 코인과 XP. 업적 farmer10, 빙고 칸. K.garden (age(i, ms)는 시험용) |
 | `campus-collection.js` | 📔 수집 도감: 굿즈, 숨은 고양이, 물고기, 자판기 음료, 텃밭 작물, 고양이 선물, 꾸미기 소품을 각 모듈 K.* 상태에서 읽어 한 창에(없는 놀이는 건너뜀). 전체 25, 50, 75, 100%를 처음 넘기면 XP와 코인. 놀거리 키우기 탭. K.collection |
 | `campus-idcard.js` | 캠퍼스 학생증: 카메라를 잠깐 앞으로 돌려 얼굴을 찍고 학교 색 학생증 JPEG(여권 이름, 레벨과 칭호, 건물, 업적, 도감 %, 최고 기록, 바코드 무늬). 내려받기, 처음 +20 XP. K.idcard |
+| `campus-slidepuzzle.js` | 풍경 밀기 퍼즐: 지금 보이는 WebGL 화면을 정사각형으로 찍어 3x3 또는 4x4로 섞고(빈칸 무작위 이동이라 늘 풀림) 밀어서 맞춘다. 최고 수, 하루 첫 완성 XP(30, 80). 놀거리 미니게임 탭. K.slidepuzzle |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
