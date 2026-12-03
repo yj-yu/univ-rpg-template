@@ -88,14 +88,15 @@ body.mb-touch #hud #gk-mini-panel .gk-mini-head button:not(.pn-minb):not(.pn-xb)
 body.mb-touch #hud #gk-mini-panel #gk-time:not(.mb-open) .gk-time-controls,body.mb-touch #hud #gk-mini-panel #gk-time:not(.mb-open) .gk-date{display:none}
 body.mb-touch #hud #gk-mini-panel #gk-time{cursor:pointer}
 body.mb-touch #hud #gk-mini-panel #gk-time .gk-clock{font-size:15px}
-body.mb-port #hud #stat:not(.pn-min){min-width:0;width:150px;padding:6px 9px;font-size:12px}
-body.mb-port #hud #stat .gk-status-head{font-size:13px;margin-bottom:2px}
-body.mb-port #hud #lvl{font-size:13.5px}
-body.mb-port #hud #title{font-size:11px;margin-top:1px}
-body.mb-port #hud #stat .vitals{font-size:11px}
+body.mb-port #hud #stat:not(.pn-min),body.mb-land #hud #stat:not(.pn-min){min-width:0;width:150px;padding:6px 9px;font-size:12px}
+body.mb-port #hud #stat .gk-status-head,body.mb-land #hud #stat .gk-status-head{font-size:13px;margin-bottom:2px}
+body.mb-port #hud #lvl,body.mb-land #hud #lvl{font-size:13.5px}
+body.mb-port #hud #title,body.mb-land #hud #title{font-size:11px;margin-top:1px}
+body.mb-port #hud #stat .vitals,body.mb-land #hud #stat .vitals{font-size:11px}
 body.mb-port #hud #overview{gap:4px}
 body.mb-port #hud #overview>:not(#stat){font-size:12px;max-width:min(210px,calc(100vw - 150px))}
-body.mb-port #hud #shuttle-shift{padding:5px 8px}
+body.mb-land #hud #overview>:not(#stat){font-size:12px;max-width:200px}
+body.mb-port #hud #shuttle-shift,body.mb-land #hud #shuttle-shift{padding:5px 8px}
 
 /* 큰 지도의 확대 단추(손가락 기기만) */
 #kaist-map .mb-mapzoom{display:none}
