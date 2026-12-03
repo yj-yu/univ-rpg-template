@@ -355,7 +355,23 @@
       put(cyl(.33, .33, .06, 16), "#2c6ab1", W, [2.6, 2.85, .55], [PI / 2, 0, 0]);
       label("BUS", W, [2.6, 2.85, .59], .46, .2, { bg: "#2c6ab1", fg: "#ffffff", cell: "bus", back: true, pri: 1 });
       if (named++ < (LOW ? 4 : 10)) label(s.name, W, [0, 2.62, 1.06], 3.4, .36, { bg: "#1e3f6e", fg: "#ffffff", pri: 2 });
-      if (named === 1) K.gateStop = { x, z, name: s.name };
+      if (named === 1) {
+        K.gateStop = { x, z, name: s.name };
+        // 정문 정류장: 지붕 끝 학교 색 띠, 옆 유리 광고판(학교 이름), 도착 안내 전광판
+        const sc = (S.colors && S.colors.main) || "#1e3f6e";
+        put(box(4.24, .2, .06), sc, W, [0, 2.62, .99]);
+        put(box(1.3, 1.5, .08), sc, W, [-1.2, 1.35, -.7]);
+        label(short, W, [-1.2, 1.6, -.65], 1.0, .34, { bg: sc, fg: "#ffffff", pri: 2.2 });
+        put(box(1.4, .3, .12), "#1b1d20", W, [.6, 2.38, .2]);
+        label(L("버스 곧 도착", "Bus arriving soon"), W, [.6, 2.38, .265], 1.3, .22, { bg: "#141518", fg: "#ffb43a", back: true, pri: 2.3 });
+      }
+      // 차도 가장자리 노란 정차 구역(앞뒤 8m)
+      {
+        const Pm = (a, o) => { const xx = nr.px + nr.ux * a + nr.nx * sd * o, zz = nr.pz + nr.uz * a + nr.nz * sd * o; return [xx, gY(xx, zz) + YR + .006, zz]; };
+        const o0 = nr.half - 2.8, o1 = nr.half - .25, w = .1;
+        mark.quad(Pm(-8, o0 - w), Pm(8, o0 - w), Pm(8, o0 + w), Pm(-8, o0 + w), null, YEL);
+        for (const a of [-8, 8]) mark.quad(Pm(a - w, o0), Pm(a + w, o0), Pm(a + w, o1), Pm(a - w, o1), null, YEL);
+      }
       stats.stops++;
     }
 
