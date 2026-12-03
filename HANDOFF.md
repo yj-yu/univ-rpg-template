@@ -94,6 +94,7 @@
   - 가로: 줄은 아이콘만, 막대와 E, 주먹은 아래 모서리(주먹은 E 왼쪽), 오른쪽 지도 판은 날짜와 시계 조절을 숨겨 짧게. 세로: 알림을 위 판들 아래로. 긴 카드의 아래 단추는 sticky.
   - 새 화면 판을 넣을 때는 `tests/mobiletest.js`(세로 390x844, 360x640, 가로 844x390에서 줄이 화면 안, 조작 단추가 판과 안 겹침, ⋯ 판 열고 닫기, 데스크톱 그대로)로 확인.
 - 떠다니는 막대: 왼쪽 아래 넓은 자리(`#mb-stickzone`, 다른 판 밑)를 누르면 막대가 손가락 밑으로 와서 바로 걷는다. player.js 막대 처리는 그대로, 같은 pointerId로 pointerdown을 막대에 넘긴다. 카드나 ⋯ 판이 열려 있으면 안 움직인다. E, 주먹 단추에 짧은 진동(navigator.vibrate).
+- 처음 휴대폰 사용자(univ.coach.v1 없음): 긴 조작법 카드(ui.js help, `K.coachFirst`면 자동으로 안 띄움) 대신 화면 위 말풍선 안내(`#mb-coach`, 막대 자리, E와 주먹, ⋯, 둘러보기). 몇 걸음 걸으면 저절로 닫힌다. ⋯ 판의 '손가락 안내', '조작법'으로 다시 본다. 자동 테스트에서는 예전처럼 카드.
 - 홈 화면 앱(PWA): `python3 gen/pwa.py <학교 폴더>`가 favicon.svg로 `icon-192.png`, `icon-512.png`, `icon-maskable.png`와 `manifest.webmanifest`(전체 화면, 학교 색)를 만든다(학교 파일). sync.py가 index.html에 manifest, theme-color, apple-touch-icon을 넣는다.
 - `sw.js`(엔진): campus-mobile.js가 첫 화면 4초 뒤 등록(https, 자동 테스트 아님, `?sw=off`면 등록 해제). pages.yml이 붙인 `?v=<커밋>` 주소는 캐시 먼저(다시 올 때 campus.json, 스크립트를 내려받지 않음), 그 밖은 네트워크 먼저. 새 v가 오면 옛 v를 지운다. 다른 출처(서버, 날씨)는 건드리지 않는다.
 - 첫 화면: 먼 차 실루엣 `content/vehicles/distance.json`(130KB gzip)은 세계가 선 뒤 쉬는 틈에 받는다(fleet-adapter.js).
