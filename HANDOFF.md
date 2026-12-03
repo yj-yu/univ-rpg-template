@@ -115,6 +115,7 @@
 - 땅 재질 onBeforeCompile 은 앞 고리를 부르고 이어 붙인다(구름 그림자, 눈과 같이 쓴다). 그리기 호출 +9 정도, 휴대폰(low)은 개수와 잔디 반경을 줄인다. 테스트 `tests/naturetest.js`.
 - 친구 쪽지(✉️, campus-friends.js): ChatHub `{t:"dm", to, text}`. 받는 사람이 보낸 사람을 친구로 둔 경우에만, 지금 접속한 곳으로만 간다(저장 안 함, 채팅과 같은 속도 제한). 보낸 쪽은 `{t:"dmSent", ok}`. 이번 접속 동안의 쪽지만 `K.friends.dms`에.
 - 하이파이브(방 사람 목록, 4m 안): room.js `social kind:"five", to` 받는 사람에게만. 6초 안에 서로 청하면 성공, 10 XP 하루 5번.
+- 바로 들어가기(campus-play.js): 지도가 다 그려지고 #loading이 걷히면 "👥 함께하기 / 🚶 혼자 하기"(세션마다 한 번, `sessionStorage univ.play.asked`, 고른 것은 `univ.online` auto/off로 campus-chat 자동 접속과 같은 값). 함께하기 = `K.play.joinPlaza()`(plaza 방, 서버 주소 안 물음). /presence로 이 캠퍼스 접속자 수. webdriver, ?room, ?autojoin, ?server=off, ?play=off면 안 묻고 시험은 ?play=ask. multiplayer-menu.js는 광장, 친구끼리 새 방(f-xxxxx, 들어가면 초대 링크 복사), 접은 방 코드, 🌐 #hx-online에 방과 사람 수. 방 이름 표시 `K.play.roomLabel`(plaza=광장).
 - 손님 맞이: `look` 메시지에 `home`(여권에 가장 먼저 찍힌 학교 id, `K.travel.home()`)을 실어 state에 `home`으로 나간다. 다른 학교가 고향인 사람이 방에 들어오면 알림, 30초 안에 15m 안에서 👋를 띄우면 15 XP 하루 3번. 학교 이름은 `K.travel.schoolName(id)`(허브 games.json, 부팅 4초 뒤 받음).
 - 다 같이 응원: 같은 방에서 나 포함 셋 이상이 4초 안에 같은 감정표현을 띄우면 함께 터짐, 20 XP 하루 3번(8초 간격). 클라이언트만으로 판단.
 - 단체 사진(📸, campus-social.js): room.js `social kind:"photo"`(15초에 한 번) → 60m 안 사람들 화면에 3초 세기, 40m 안 사람 머리 위 🎉, 각자 `K.photo.shoot()`로 사진첩에 한 장. 둘 이상 함께면 20 XP(하루 3번).

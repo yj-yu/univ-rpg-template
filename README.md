@@ -31,7 +31,9 @@
 
 ## 멀티플레이
 
-KAIST RPG의 멀티플레이를 그대로 옮겼다(`net.js`, `campus-session.js`, `multiplayer-menu.js`). 오른쪽 위 **멀티**에서 방 코드를 넣으면 같은 방 사람(16명까지)이 서로 보이고, 차를 나눠 타고(한 차에 한 운전자), 주먹으로 겨룬다. 방장 브라우저가 행인과 교통을 돌린다.
+시작할 때 **👥 함께하기**를 누르면 그 캠퍼스 광장 방에 바로 들어간다(`campus-play.js`, 세션마다 한 번 묻고 고른 것을 기억). 아래 **🌐 함께** 단추에는 지금 방과 사람 수가 보이고, 누르면 "광장에 들어가기", "친구끼리 방 만들기"(새 방, 초대 링크 복사), 접어 둔 "방 코드로 들어가기"가 있다. 시험 `node tests/playtest.js`.
+
+KAIST RPG의 멀티플레이를 그대로 옮겼다(`net.js`, `campus-session.js`, `multiplayer-menu.js`). 방 코드를 넣으면 같은 방 사람(16명까지)이 서로 보이고, 차를 나눠 타고(한 차에 한 운전자), 주먹으로 겨룬다. 방장 브라우저가 행인과 교통을 돌린다.
 
 서버는 모든 학교가 함께 쓰는 하나다: `server/`(Cloudflare Worker `univ-world`, 방 하나가 Durable Object 하나). 게임은 방 코드 앞에 `SCHOOL.id`를 붙여 보내므로 학교끼리 섞이지 않는다. 올리는 법은 [server/README.md](server/README.md). 주소는 `config.js`의 `UNIV_SERVER`. 확인: `node tests/mptest.js`(로컬 서버를 띄워 두 브라우저가 서로 보이는지).
 
