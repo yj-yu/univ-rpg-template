@@ -44,6 +44,8 @@
         "  vec2 uv = d.xz / (y + 0.12) * 1.6 + vec2(uTime * 0.012, uTime * 0.004);",
         "  float th = 0.66 - uCover * 0.36; float cl = smoothstep(th, th + 0.2, fbm(uv)) * smoothstep(0.0, 0.25, y);",
         "  vec3 cc = uCloudCol * (0.82 + 0.18 * n2(uv * 3.4 + 3.0)) + vec3(1.0, 0.8, 0.6) * pow(s, 6.0) * 0.35 * uSun;",
+        // 밤엔 도시 불빛이 지평선과 구름 밑을 주황빛으로 옅게 물들인다(흐린 밤일수록 구름이 더 밝다)
+        "  float city = uNight * (1.0 - smoothstep(0.0, 0.35, y)); c += vec3(0.16, 0.09, 0.04) * city; cc += vec3(0.15, 0.09, 0.045) * uNight * (0.4 + 0.6 * uCover) * (1.0 - smoothstep(0.0, 0.7, y));",
         "  c = mix(c + vec3(st * 0.85), mix(cc, uHorizon, 1.0 - smoothstep(0.0, 0.3, y)), cl * 0.92);",
         " }",
         " gl_FragColor = vec4(c, 1.0);",
