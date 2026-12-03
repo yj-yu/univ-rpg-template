@@ -680,7 +680,7 @@
 
     /* ---------- 15. 건물 둘레 포장(물받이 띠), 모서리 빗물 홈통, 길가 소화전 ---------- */
     {
-      const AW_ = 1.1, AY = FY + .006, APC = new T.Color("#d3d0c8");
+      const AW_ = 1.1, AY = FY + .006, APC = new T.Color("#d3d0c8"), PLC = new T.Color("#8f8c86");
       let aprons = 0, pipes = 0;
       const nearB = (K.buildings || []).filter(B => near(B.c[0], B.c[1], LOW || MOB ? 360 : R)).sort((a, b) => Math.hypot(a.c[0] - SX, a.c[1] - SZ) - Math.hypot(b.c[0] - SX, b.c[1] - SZ)).slice(0, LOW ? 50 : 260);
       for (const B of nearB) {
@@ -690,6 +690,7 @@
         if (ll < 3) continue;
         let sg = 1; { const a = p[li], c = p[(li + 1) % n], nx = (c[1] - a[1]) / ll, nz = -(c[0] - a[0]) / ll; if (pip((a[0] + c[0]) / 2 + nx * .3, (a[1] + c[1]) / 2 + nz * .3, p)) sg = -1; }
         const en = []; for (let i = 0; i < n; i++) { const a = p[i], c = p[(i + 1) % n], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; en.push([sg * (c[1] - a[1]) / l, -sg * (c[0] - a[0]) / l]); }
+        const plinth = B.b.in && B.top - gY(B.c[0], B.c[1]) > 5;
         const vn = p.map((q, i) => { const e0 = en[(i + n - 1) % n], e1 = en[i]; let x = e0[0] + e1[0], z = e0[1] + e1[1]; const l = Math.hypot(x, z) || 1; x /= l; z /= l; const m = 1 / Math.max(.5, x * e1[0] + z * e1[1]); return [x * m, z * m]; });
         for (let i = 0; i < n; i++) {
           const a = p[i], c = p[(i + 1) % n], na = vn[i], nc = vn[(i + 1) % n], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < .5) continue;
@@ -700,6 +701,8 @@
             const mo = P((t0 + t1) / 2, AW_ * .7);
             if (bAt(mo[0], mo[2]) || onOther(mo[0], mo[2], null, 0)) continue;
             side.quad(P(t0, -.06), P(t1, -.06), P(t1, AW_), P(t0, AW_), null, APC);
+            // 1층 아래 돌 띠(물막이 화강석), 벽에서 3cm 나와서
+            if (plinth) { const a0 = P(t0, .03), a1 = P(t1, .03); curb.quad([a0[0], a0[1] - .15, a0[2]], [a1[0], a1[1] - .15, a1[2]], [a1[0], a1[1] + .5, a1[2]], [a0[0], a0[1] + .5, a0[2]], [en[i][0], 0, en[i][1]], PLC); }
           }
         }
         aprons++;
