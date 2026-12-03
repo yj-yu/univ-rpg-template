@@ -47,6 +47,7 @@
 | `campus-bingo.js` | 이번 주 캠퍼스 빙고: 실제 주마다 3x3 판(가운데 덤), 다른 모듈 이벤트로 칸 채움, 줄마다 80 XP, 다 채우면 보상 상자. K.bingo |
 | `campus-band.js` | 동아리방 합주: 동아리 건물 카드에서 30초 4줄 리듬 놀이(D F J K, 휴대폰은 톡), 날마다 곡이 바뀜, 캔버스 하나. K.band |
 | `campus-snowroll.js` | 눈사람 만들기: 눈 쌓인 날(weather.snow > .3) G나 ⛄ 단추로 눈덩이를 굴려 몸통과 머리를 쌓는다. 크기만큼 XP, 이번 접속 동안 남음. K.snowroll |
+| `campus-soccer.js` | 운동장 공차기: OSM 네모 운동장(긴 변 40m 이상) 70m 안에 공과 골대 둘, 몸으로 차서 골. 하루 10골까지 XP. K.soccer |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
