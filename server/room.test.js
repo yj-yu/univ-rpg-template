@@ -290,3 +290,18 @@ test("깃발 경주: 둘 이상일 때 부르고, 깃발 8m 안에서만 도착,
   const late=s.enter("라"); assert.equal(late.latest("social").late,true);
   s.tick(120000); c.pose(100,50); c.send({t:"social",kind:"dashDone"}); assert.equal(b.messages.filter(m=>m.t==="social"&&m.kind==="dashRank").length,2);
 });
+
+test("풍선 모으기: 4개 이상, 150m 안만, 5m 안에서만 터짐, 다 터지면 누가 몇 개", () => {
+  const s=scene(), a=s.enter("가"), b=s.enter("나");
+  a.pose(0,0); b.pose(2,0);
+  a.send({t:"social",kind:"balloons",pts:[[10,0],[20,0],[30,0]]}); assert.equal(b.latest("social"),undefined); // 3개면 안 됨
+  a.send({t:"social",kind:"balloons",pts:[[10,0],[20,0],[30,0],[400,0],[0,400]]}); assert.equal(b.latest("social"),undefined); // 먼 것 빼면 3개
+  a.send({t:"social",kind:"balloons",pts:[[10,0],[20,0],[30,0],[0,40],"x"]});
+  const st=b.latest("social"); assert.deepEqual([st.kind,st.start,st.pts.length,st.popped],["balloons",true,4,[0,0,0,0]]);
+  b.send({t:"social",kind:"pop",i:0}); assert.equal(b.latest("social").start,true); // 멀면 안 터짐
+  b.pose(9,1); b.send({t:"social",kind:"pop",i:0}); assert.deepEqual(a.latest("social").popped,[1,0,0,0]);
+  const late=s.enter("다"); assert.deepEqual([late.latest("social").late,late.latest("social").popped],[true,[1,0,0,0]]);
+  b.pose(20,0); b.send({t:"social",kind:"pop",i:1}); a.pose(30,0); a.send({t:"social",kind:"pop",i:2}); a.pose(0,39); a.send({t:"social",kind:"pop",i:3});
+  const end=b.latest("social"); assert.equal(end.done,true); assert.deepEqual(end.by,{"가":2,"나":2});
+  s.tick(1000); b.send({t:"social",kind:"balloons",pts:[[10,0],[20,0],[30,0],[0,40]]}); assert.equal(a.latest("social").start,true); // 끝나면 다시 부를 수 있다
+});
