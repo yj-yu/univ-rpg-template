@@ -60,6 +60,7 @@
 | `campus-sugang.js` | 수강신청 미니게임: 09:59:55 시계, 10시에 접속 대기 순번, 과목표 8개 가운데 🛒 다섯 과목을 자리가 차기 전에 누른다(인기 과목은 3~5초). 지어낸 과목 이름만. 과목당 XP(하루 100까지), 올클이면 코인 3과 업적 sugangall, 빙고 칸. K.sugang |
 | `campus-fortune.js` | 오늘의 캠퍼스 운세: 실제 날짜와 학교로 시드(같은 날 같은 캠퍼스는 같은 운세), 별점, 한 줄, 행운의 물건과 숫자, 행운의 건물(쪽지를 편 뒤 12m 안이면 +50 XP, 코인 2). 빙고 칸. K.fortune |
 | `campus-fourcut.js` | 캠퍼스 네컷: 카메라를 내 앞(cam.yaw = P.yaw)으로 돌려 감정표현 넷을 3, 2, 1로 찍고(WebGL 캔버스만, 가운데 70% 당김) 학교 색 틀 세로 한 장 JPEG, 내려받기, 미리보기 3장 저장. 하루 첫 장 +30 XP, 빙고 칸. K.fourcut |
+| `campus-garden.js` | 캠퍼스 텃밭: 기숙사 옆 빈 땅(K.openSpot)에 네 칸, E나 🎮 놀거리. 코인으로 씨앗(상추 1시간 ~ 호박 24시간, 실제 시간), 물은 칸마다 2시간에 한 번(+15%), 거두면 코인과 XP. 업적 farmer10, 빙고 칸. K.garden (age(i, ms)는 시험용) |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
