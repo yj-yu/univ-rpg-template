@@ -110,6 +110,9 @@
             sArr[j + 3] = arr[i] + sx; sArr[j + 4] = arr[i + 1] + .55; sArr[j + 5] = arr[i + 2] + sz;
           }
           streaks.position.set(P.pos.x, P.pos.y - 3, P.pos.z); sGeo.attributes.position.needsUpdate = true;
+          // 이슬비(코드 51~57)는 성기고 옅게, 센 비와 뇌우는 짙게
+          const drz = W.code >= 51 && W.code <= 57, heavy = [65, 67, 82, 95, 96, 99].includes(W.code);
+          sGeo.setDrawRange(0, drz ? count : count * 2); sMat.opacity = drz ? .3 : heavy ? .58 : .42;
         }
       }
       const fog = W.kind === "fog";
