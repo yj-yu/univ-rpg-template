@@ -94,5 +94,148 @@
    "t": "생활관 택배 보관함은 시험 기간이 되면 간식 상자로 가득해요.",
    "en": "During exams the dorm parcel lockers fill up with snack boxes."
   }
+ ],
+ "seasons": [
+  {
+   "id": "term",
+   "months": [
+    3,
+    9
+   ],
+   "icon": "🎒",
+   "t": "개강 주간",
+   "en": "First week of term",
+   "hint": "본관 앞에서 수강 정정 서류 챙기기",
+   "hintEn": "Grab your course change forms at the Main Building",
+   "rx": "^본관$",
+   "xp": 40,
+   "say": "개강 첫 주엔 강의실 찾느라 다들 지도 앱만 봐요.",
+   "sayEn": "In the first week of term everyone is staring at a map app, hunting for classrooms."
+  },
+  {
+   "id": "bloom",
+   "months": [
+    4
+   ],
+   "icon": "🌸",
+   "t": "일청담 봄꽃",
+   "en": "Spring blossoms at Ilcheongdam",
+   "hint": "러브로드 꽃길 따라 인문대학까지 걸어가기",
+   "hintEn": "Follow the blossoms down Love Road to the College of Humanities",
+   "rx": "인문대학",
+   "xp": 50,
+   "say": "일청담 둘레에 꽃 피면 사진 찍는 줄이 생겨요.",
+   "sayEn": "When the flowers open around Ilcheongdam, there's a line for photos."
+  },
+  {
+   "id": "mid",
+   "months": [
+    4,
+    10
+   ],
+   "icon": "📝",
+   "t": "중간고사",
+   "en": "Midterms",
+   "hint": "강의실 앞 게시판에서 시험 범위 다시 확인하기",
+   "hintEn": "Double-check the exam scope on the board outside a classroom",
+   "kind": "lecture",
+   "xp": 60,
+   "say": "중간고사 범위가 생각보다 넓어서 오늘 밤은 길 것 같아요.",
+   "sayEn": "The midterm covers more than I thought. Tonight is going to be long."
+  },
+  {
+   "id": "fest",
+   "months": [
+    5
+   ],
+   "icon": "🎉",
+   "t": "대동제와 개교기념일",
+   "en": "Daedongje and Founding Day",
+   "hint": "축제 부스 한 바퀴 돌고 박물관에서 학교 옛 모습 보기",
+   "hintEn": "Loop the festival booths, then see the old campus at the museum",
+   "rx": "박물관",
+   "xp": 70,
+   "say": "첫 입학식이 5월이라 개교기념일도 축제랑 같은 달이에요.",
+   "sayEn": "The first entrance ceremony was in May, so Founding Day lands in festival month too."
+  },
+  {
+   "id": "final",
+   "months": [
+    6,
+    12
+   ],
+   "icon": "📚",
+   "t": "기말고사",
+   "en": "Finals",
+   "hint": "중앙도서관에서 빈자리 하나 찾아 앉기",
+   "hintEn": "Find one empty seat in the Central Library",
+   "kind": "library",
+   "xp": 70,
+   "say": "기말 땐 도서관 자리 찾는 게 시험보다 어려워요.",
+   "sayEn": "During finals, finding a library seat is harder than the exam."
+  },
+  {
+   "id": "summer",
+   "months": [
+    7,
+    8
+   ],
+   "icon": "☀️",
+   "t": "여름방학",
+   "en": "Summer break",
+   "hint": "생활관에 남은 친구 찾아가 안부 묻기",
+   "hintEn": "Drop by the dorms and say hi to whoever stayed for summer",
+   "kind": "dorm",
+   "xp": 40,
+   "say": "방학엔 백양로 그늘이 텅 비어서 저 혼자 차지해요.",
+   "sayEn": "Over break the shade on Baekyang-ro is empty, so I get it all to myself."
+  },
+  {
+   "id": "leaves",
+   "months": [
+    10,
+    11
+   ],
+   "icon": "🍂",
+   "t": "백양로 낙엽",
+   "en": "Fallen leaves on Baekyang-ro",
+   "hint": "플라타너스 잎 밟으며 제1과학관까지 걷기",
+   "hintEn": "Crunch through plane tree leaves to the First Science Building",
+   "rx": "제1과학관",
+   "xp": 50,
+   "say": "가을 백양로는 걸을 때마다 바삭바삭 소리가 나요.",
+   "sayEn": "Baekyang-ro in autumn crackles with every step."
+  },
+  {
+   "id": "winter",
+   "months": [
+    12,
+    1
+   ],
+   "icon": "⛄",
+   "t": "겨울방학 계절학기",
+   "en": "Winter session",
+   "hint": "정보센터에서 따뜻한 밥 한 끼 먹기",
+   "hintEn": "Have a warm meal at the Information Center cafeteria",
+   "rx": "정보센터",
+   "xp": 40,
+   "say": "계절학기 듣는 날엔 밥센터 국물이 제일 반가워요.",
+   "sayEn": "On winter session days, the soup at Bab Center is the best thing that happens."
+  },
+  {
+   "id": "grad",
+   "months": [
+    2
+   ],
+   "icon": "🎓",
+   "t": "학위수여식",
+   "en": "Commencement",
+   "hint": "대강당 앞 꽃다발 행렬 지나가 보기",
+   "hintEn": "Walk past the bouquet crowd outside the Main Auditorium",
+   "rx": "대강당",
+   "xp": 60,
+   "say": "졸업식 날 대강당 앞은 꽃집보다 꽃이 많아요.",
+   "sayEn": "On graduation day there are more flowers outside the auditorium than in a flower shop."
+  }
  ]
 }
