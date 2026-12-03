@@ -46,6 +46,7 @@
 | `campus-quiz.js` | 캠퍼스 OX 퀴즈: content/facts.json으로 하루 5문제, 틀린 문장은 숫자 하나를 바꿔(월, 일, 역사 사건 표기는 건드리지 않음) 만든다. 도서관 카드. K.quiz |
 | `campus-bingo.js` | 이번 주 캠퍼스 빙고: 실제 주마다 3x3 판(가운데 덤), 다른 모듈 이벤트로 칸 채움, 줄마다 80 XP, 다 채우면 보상 상자. K.bingo |
 | `campus-band.js` | 동아리방 합주: 동아리 건물 카드에서 30초 4줄 리듬 놀이(D F J K, 휴대폰은 톡), 날마다 곡이 바뀜, 캔버스 하나. K.band |
+| `campus-snowroll.js` | 눈사람 만들기: 눈 쌓인 날(weather.snow > .3) G나 ⛄ 단추로 눈덩이를 굴려 몸통과 머리를 쌓는다. 크기만큼 XP, 이번 접속 동안 남음. K.snowroll |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
