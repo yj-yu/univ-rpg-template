@@ -111,7 +111,9 @@
     gust += (wallDt || dt) * (.15 + Math.random() * .1); const ws = K.wind?.strength ?? .1, g2 = Math.max(0, Math.sin(gust)) ** 3 * Math.max(0, ws - .15) * 2;
     ambGain.gain.setTargetAtTime((v ? .03 : .07) * (.75 + ws * 1.6 + g2) * (K.inside ? .5 : 1), t, .5); ambF.frequency.setTargetAtTime(500 + ws * 900 + g2 * 600, t, .5);
     { const fo = K.fountain; fGain.gain.setTargetAtTime(fo?.on ? .06 * Math.max(0, 1 - fo.dist / 60) ** 2 : 0, t, .4); }
-    rainGain.gain.setTargetAtTime(wk === "rain" ? (K.inside ? .015 : v ? .03 : .05) : 0, t, .8);
+    // 비의 세기(Open-Meteo 코드): 이슬비 51~57은 작게, 센 비 65, 82와 뇌우 95~99는 크게
+    const wc = K.weather?.code ?? -1, rk = wc >= 51 && wc <= 57 ? .45 : [65, 67, 82, 95, 96, 99].includes(wc) ? 1.6 : 1;
+    rainGain.gain.setTargetAtTime(wk === "rain" ? (K.inside ? .015 : v ? .03 : .05) * rk : 0, t, .8);
     if (wet) nextChirp = Math.max(nextChirp, t + 1); // 비나 눈이 오면 새와 풀벌레는 쉰다
     // 매미는 한여름(실제 달력 7~8월) 맑은 낮, 22°C 넘을 때 몇 초씩 크게 울다 잦아들기를 되풀이한다
     { const m0 = new Date().getMonth(), h = K.clock?.hour ?? 12, tp0 = K.weather?.temp, hot = !Number.isFinite(tp0) || tp0 >= 22;
