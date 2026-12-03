@@ -135,5 +135,8 @@
 - 채팅 마음: 말마다 ♡ 단추. `{t:"heart", id}` → 모두에게 `{t:"heart", id, n}`(기록 말에도 `h`), 말한 사람에게 `{t:"hearted"}`(알림, `chatHearted` 이벤트). 한 말에 여권 열쇠와 주소 열쇠마다 한 번, 0.7초에 한 번, 자기 말 안 됨.
 - 캠퍼스 쪽지(campus-notes.js, 2026-12-04): 🙌 창 📝 또는 N으로 서 있는 자리에 60자 한 줄. 채팅 소켓으로 `{t:"note", x, z, text}`, 접속하면 그 캠퍼스 쪽지 `{t:"notes"}`, 새 것 `{t:"noteNew"}`(내 것이면 `mine`). 하루 3장(여권 열쇠, 주소 열쇠 각각), 10초 간격, 24시간, 캠퍼스마다 최근 60장, ❤️ `noteLike` 한 번, 쓴 사람만 `noteDel`, `noteReport` 서로 다른 주소 셋이면 지움. 저장은 ChatHub SQLite `note` 표(worker.js SqlNotes), 로컬은 메모리. 그리기는 InstancedMesh 둘(기둥, 종이 카메라 쪽 보기), 60m 안만, 3m 안이면 아래 카드. campus-chat.js가 모르는 메시지는 `chatHub` 이벤트로 넘긴다. 시험 `node tests/notestest.js`.
 - 술래잡기(campus-tag.js): 🙌 창 🏃. room.js social `tagStart`(걸어서, 방에 2명 이상, 30초에 한 번 시작) → 90초, 시작한 사람이 술래. 술래 화면이 2.4m 안 사람에게 `tagHit`를 보내면 서버가 2.8m 안인지, 둘 다 걸어 다니는지, 방금 술래였던 사람(3초)이 아닌지 보고 `{kind:"tag", it, from, left}`. 늦게 들어온 사람은 welcome 뒤 지금 술래를 받는다. 술래가 나가면 남은 사람에게. 살아남기 12XP 하루 3번, 잡기 3XP 하루 10번(`<학교>.tag`). 시험 `node tests/tagtest.js`.
+- 깃발 경주(campus-dash.js): 🙌 창 🚩. 부른 사람 화면이 120~320m 떨어진 이름 있는 건물 앞 자리를 골라 room.js social `dash {x,z,label}`(30초에 한 번, 2명 이상, 2분). 6m 안이면 `dashDone`, 서버가 pose로 8m 안인지 보고 순서대로 `dashRank {n}`. 늦게 온 사람은 welcome 뒤 `late`로 깃발을 받는다. 1등 30, 2등 20, 3등 10, 그 뒤 5XP(하루 5판, `<학교>.dash`). 시험 `node tests/dashtest.js`.
+- 미니맵 고리 `K.miniHooks.push((g, pos, k, R) => ...)`(ui.js drawMini): 쪽지(노란 네모), 술래(빨간 동그라미), 깃발(빨간 세모, 멀면 테두리) 표시에 쓴다.
+- 채팅 빠른 말(.cc-quick): 휴대폰에서 글자 없이 다섯 마디. 쪽지가 있는 캠퍼스에 들어오면 한 번 "쪽지 N장" 알림.
 - /presence에 `plaza`(캠퍼스별 광장 방 인원, 친구끼리 방은 안 셈). 허브 카드에 "👥 광장에 N명, 같이 들어가기"(`?room=plaza&autojoin=1`).
 - 서버를 다른 저장소 화면으로 시험: `STATIC_ROOT=<폴더> node server/index.js`(KAIST 소셜 시험이 쓴다).
