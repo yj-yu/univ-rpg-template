@@ -11,7 +11,8 @@ module.exports = async ({ browser, base, out }) => {
   const cold = await page.evaluate(() => ({ on: KRPG.breath.on, live: KRPG.breath.live }));
   await page.screenshot({ path: `${out}/breath.png` });
   await page.evaluate(() => { KRPG.weather.temp = 15; });
-  await page.waitForTimeout(2000);
+  // 남은 입김이 다 사라질 때까지(느린 화면 갱신에서도) 기다린다
+  await page.waitForFunction(() => KRPG.breath.live === 0, null, { timeout: 15000 }).catch(() => {});
   const warm = await page.evaluate(() => ({ on: KRPG.breath.on, live: KRPG.breath.live }));
   console.log("INFO", JSON.stringify({ cold, warm }));
   if (!cold.on || !(cold.live > 0)) throw Error("no breath when cold " + JSON.stringify(cold));
