@@ -57,6 +57,7 @@
 | `campus-cattreat.js` | 고양이 간식: 같이 다니는 고양이(campus-buddy.js)가 옆에 있을 때 🎮 놀거리에서 코인 2개로 간식, 고양이마다 하루 두 번 하트 +1(최대 10). 하트 3, 6, 10에 작은 선물(10종 진열), 머리 위 하트 스프라이트. 업적 catheart. K.cattreat |
 | `campus-arcade.js` | 폰 속 미니게임 셔틀 꼬리잡기(스네이크): 🎮 놀거리, 14x18 격자 캔버스 창, 방향키나 WASD(게임 중 가로챔), 휴대폰 스와이프. 점수 x3 XP(한 판 60까지), 업적 arcade20, 빙고 칸. K.arcade |
 | `campus-plogging.js` | 캠퍼스 줍깅: 실제 날짜마다 건물 둘레에 쓰레기 12개(InstancedMesh 하나), 지나가면 줍고 6개까지 든다. 자판기 창(K.emit("vendcard"))의 ♻️ 단추로 종이, 플라스틱, 캔, 일반 분리수거, 맞으면 XP, 3개 넘게 다 맞히면 코인 2. 업적 plog50, 빙고 칸. K.plogging |
+| `campus-sugang.js` | 수강신청 미니게임: 09:59:55 시계, 10시에 접속 대기 순번, 과목표 8개 가운데 🛒 다섯 과목을 자리가 차기 전에 누른다(인기 과목은 3~5초). 지어낸 과목 이름만. 과목당 XP(하루 100까지), 올클이면 코인 3과 업적 sugangall, 빙고 칸. K.sugang |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
