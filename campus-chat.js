@@ -90,7 +90,7 @@
   }
   function toggle(open) {
     panel.hidden = open === undefined ? !panel.hidden : !open;
-    if (!panel.hidden) { unread = 0; showBadge(); render(); setTimeout(() => input.focus(), 30); if (!ws) connect(); }
+    if (!panel.hidden) { unread = 0; showBadge(); render(); if (!(K.mobileUI && K.mobileUI.touch())) setTimeout(() => input.focus(), 30); /* 휴대폰은 글자판이 글을 가리니 입력칸을 누를 때만 */ if (!ws) connect(); }
   }
   function say() {
     const t = input.value.trim(); if (!t) return;
