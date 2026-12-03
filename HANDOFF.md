@@ -112,6 +112,9 @@
 - 처음 휴대폰 사용자(univ.coach.v1 없음): 긴 조작법 카드(ui.js help, `K.coachFirst`면 자동으로 안 띄움) 대신 화면 위 말풍선 안내(`#mb-coach`, 막대 자리, E와 주먹, ⋯, 둘러보기). 몇 걸음 걸으면 저절로 닫힌다. ⋯ 판의 '손가락 안내', '조작법'으로 다시 본다. 자동 테스트에서는 예전처럼 카드.
 - 홈 화면 앱(PWA): `python3 gen/pwa.py <학교 폴더>`가 favicon.svg로 `icon-192.png`, `icon-512.png`, `icon-maskable.png`와 `manifest.webmanifest`(전체 화면, 학교 색)를 만든다(학교 파일). sync.py가 index.html에 manifest, theme-color, apple-touch-icon을 넣는다.
 - `sw.js`(엔진): campus-mobile.js가 첫 화면 4초 뒤 등록(https, 자동 테스트 아님, `?sw=off`면 등록 해제). pages.yml이 붙인 `?v=<커밋>` 주소는 캐시 먼저(다시 올 때 campus.json, 스크립트를 내려받지 않음), 그 밖은 네트워크 먼저. 새 v가 오면 옛 v를 지운다. 다른 출처(서버, 날씨)는 건드리지 않는다.
+- 글자판: 입력 중에는 세로, 가로 배치를 바꾸지 않고(안드로이드는 글자판이 창 높이를 줄인다), 글자판 높이를 `--mb-kb`로 둬 채팅 창을 그 위로 올린다. 손가락 기기에서 `showModal()`이 첫 입력칸에 자동으로 주는 초점은 거둔다(큰 지도 검색칸에서 글자판이 튀어나오던 것). 채팅 창도 열 때 초점을 주지 않는다. 입력칸 글자는 16px(iOS 확대 막기).
+- 가로 휴대폰은 너비가 761px을 넘어 데스크톱 규칙(카드 높이 100vh - 118px 등)을 받는다. campus-mobile.css에서 `body.mb-land`로 덮는다.
+- 소리(campus-audio.js)는 다른 앱이나 탭으로 가면 멈추고 돌아오면 다시 켠다.
 - 첫 화면: 먼 차 실루엣 `content/vehicles/distance.json`(130KB gzip)은 세계가 선 뒤 쉬는 틈에 받는다(fleet-adapter.js).
 - 이번 주 다 같이(🙌 창 맨 위): 서버 /presence의 모든 캠퍼스 방문 합계와 다음 단계(50, 100, 200, 300, 500, 1000...). 새 단계를 넘길 때마다 30 XP(주마다, 저장 `<id>.social` together). 순위 없음.
 - 친구(`campus-friends.js`, 🙌 창 아래): 친구 코드는 여권 id. 코드나 초대 링크(`?friend=코드&fname=이름`)로 더하면 채팅 서버가 `{t:"friends", pids}`(40개, 2초에 한 번)를 받고 `{t:"where", list:[[pid,이름,학교,방]]}`로 친구가 지금 어디 있는지 알려 준다(친구가 움직이면 다시). 같은 캠퍼스면 그 방에 들어가고, 다른 캠퍼스면 그 캠퍼스의 같은 방으로 여행. 목록 localStorage `univ.friends`, 숨기기 `univ.friends.hide`(채팅 접속 `hide=1`, `hello {hide}`). 코드를 아는 사람만 위치를 본다.
