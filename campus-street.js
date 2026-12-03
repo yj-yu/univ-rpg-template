@@ -527,8 +527,8 @@
       if (at) {
         const yaw = Math.atan2(SX - at[0], SZ - at[1]), W = [at[0], gY(at[0], at[1]), at[1], yaw];
         for (const sx of [-1.45, 1.45]) put(box(.14, 2.8, .14), "#3b4b5e", W, [sx, 1.4, 0]);
-        put(box(3.1, 2.05, .12), "#2d3b4c", W, [0, 1.75, 0]); put(box(3.2, .14, .5), "#2d3b4c", W, [0, 2.85, .1]);
-        label("@map", W, [0, 1.75, .07], 2.9, 1.82, { cell: "map", back: false, at });
+        put(box(3.1, 2.05, .12), "#2d3b4c", W, [0, 1.75, 0]); put(box(3.2, .14, .6), "#2d3b4c", W, [0, 2.85, 0]);
+        label("@map", W, [0, 1.75, .07], 2.9, 1.82, { cell: "map", back: true, at, pri: 0 }); // 앞뒤 모두 지도(시작 카메라가 어느 쪽에서 보든)
         boardAt = at;
       }
     }
