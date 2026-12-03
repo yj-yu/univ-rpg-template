@@ -262,6 +262,10 @@ export class Room {
         p.nextSocial = now + 700; this.broadcast({ t: "social", kind: "emote", id: p.id, e: m.e }, p);
       } else if (m.kind === "five" && typeof m.to === "string" && this.peers.has(m.to) && m.to !== p.id && now >= (p.nextSocial || 0)) { // 하이파이브 청하기
         p.nextSocial = now + 700; this.peers.get(m.to).send({ t: "social", kind: "five", id: p.id, name: p.name });
+      } else if ((m.kind === "friendAsk" || m.kind === "friendOk") && typeof m.to === "string" && this.peers.has(m.to) && m.to !== p.id && /^[a-z0-9]{6,24}$/.test(m.pid || "") && now >= (p.nextFriend || 0)) {
+        // 같은 방 친구 신청: 상대 한 명에게만 내 친구 코드(여권 id)를 건넨다. 받는 쪽이 좋다고 하면 friendOk로 자기 코드를 돌려준다.
+        p.nextFriend = now + (m.kind === "friendAsk" ? 8000 : 500);
+        this.peers.get(m.to).send({ t: "social", kind: m.kind, id: p.id, name: p.name, pid: m.pid });
       } else if (m.kind === "photo" && onMap(m.x, m.z) && now >= (p.nextPhoto || 0)) { // 단체 사진 3초 세기, 15초에 한 번
         p.nextPhoto = now + 15000;
         this.broadcast({ t: "social", kind: "photo", id: p.id, name: p.name, x: Math.round(m.x * 10) / 10, z: Math.round(m.z * 10) / 10 }, p);

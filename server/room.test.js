@@ -305,3 +305,13 @@ test("풍선 모으기: 4개 이상, 150m 안만, 5m 안에서만 터짐, 다 �
   const end=b.latest("social"); assert.equal(end.done,true); assert.deepEqual(end.by,{"가":2,"나":2});
   s.tick(1000); b.send({t:"social",kind:"balloons",pts:[[10,0],[20,0],[30,0],[0,40]]}); assert.equal(a.latest("social").start,true); // 끝나면 다시 부를 수 있다
 });
+
+test("같은 방 친구 신청: 한 사람에게만, 코드 모양 확인, 8초에 한 번", () => {
+  const s=scene(), a=s.enter("가"), b=s.enter("나"), c=s.enter("다");
+  a.send({t:"social",kind:"friendAsk",to:b.member.id,pid:"BAD!"}); assert.equal(b.latest("social"),undefined);
+  a.send({t:"social",kind:"friendAsk",to:b.member.id,pid:"aaaa0001"});
+  assert.deepEqual(b.latest("social"),{t:"social",kind:"friendAsk",id:a.member.id,name:"가",pid:"aaaa0001"}); assert.equal(c.latest("social"),undefined);
+  a.send({t:"social",kind:"friendAsk",to:c.member.id,pid:"aaaa0001"}); assert.equal(c.latest("social"),undefined); // 8초 안
+  b.send({t:"social",kind:"friendOk",to:a.member.id,pid:"bbbb0002"}); assert.equal(a.latest("social").pid,"bbbb0002");
+  s.tick(8000); a.send({t:"social",kind:"friendAsk",to:c.member.id,pid:"aaaa0001"}); assert.equal(c.latest("social").kind,"friendAsk");
+});
