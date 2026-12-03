@@ -102,12 +102,15 @@
         for (let i = 1; i < arr.length; i += 3) { arr[i] -= v; if (arr[i] < 0) arr[i] += 22; }
         if (snow) {
           // 눈송이는 내려오며 옆으로 조금씩 흔들린다
-          wob += dt; for (let i = 0; i < arr.length; i += 3) arr[i] += Math.sin(wob * 1.3 + i) * dt * .25;
+          wob += dt; const ws = K.wind?.strength ?? .1, ddx = (K.wind?.dx ?? .87) * ws * 3 * dt, ddz = (K.wind?.dz ?? .49) * ws * 3 * dt;
+          // 바람 쪽으로 흘러가고, 상자(34m) 밖으로 나가면 반대편에서 다시 들어온다
+          for (let i = 0; i < arr.length; i += 3) { arr[i] += Math.sin(wob * 1.3 + i) * dt * .25 + ddx; arr[i + 2] += ddz; if (arr[i] > 17) arr[i] -= 34; else if (arr[i] < -17) arr[i] += 34; if (arr[i + 2] > 17) arr[i + 2] -= 34; else if (arr[i + 2] < -17) arr[i + 2] += 34; }
           drops.position.set(P.pos.x, P.pos.y - 3, P.pos.z); mat.size = .13; mat.color.set(0xffffff);
           geo.setDrawRange(0, W.code === 71 || W.code === 77 || W.code === 85 ? count >> 1 : count); // 약한 눈은 성기게
           geo.attributes.position.needsUpdate = true;
         } else {
-          const ws = Math.min(1, (K.wind?.strength ?? .1) / .32), sx = .22 * ws, sz = .1 * ws;
+          // 빗줄기 위 끝은 바람이 불어오는 쪽으로 기운다(KRPG.wind.dx, dz는 불어 가는 쪽)
+          const ws = Math.min(1.4, (K.wind?.strength ?? .1) / .32), sx = -.24 * ws * (K.wind?.dx ?? .87), sz = -.24 * ws * (K.wind?.dz ?? .49);
           for (let i = 0, j = 0; i < arr.length; i += 3, j += 6) {
             sArr[j] = arr[i]; sArr[j + 1] = arr[i + 1]; sArr[j + 2] = arr[i + 2];
             sArr[j + 3] = arr[i] + sx; sArr[j + 4] = arr[i + 1] + .55; sArr[j + 5] = arr[i + 2] + sz;
