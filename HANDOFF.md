@@ -45,6 +45,7 @@
 | `campus-buddy.js` | 같이 다니는 고양이: 숨은 고양이 찾기에서 만난 고양이를 👕 창에서 골라 데리고 다님, E로 쓰다듬기, 하루 400m 같이 걸으면 코인 3개(K.gacha.give). K.buddy |
 | `campus-quiz.js` | 캠퍼스 OX 퀴즈: content/facts.json으로 하루 5문제, 틀린 문장은 숫자 하나를 바꿔(월, 일, 역사 사건 표기는 건드리지 않음) 만든다. 도서관 카드. K.quiz |
 | `campus-bingo.js` | 이번 주 캠퍼스 빙고: 실제 주마다 3x3 판(가운데 덤), 다른 모듈 이벤트로 칸 채움, 줄마다 80 XP, 다 채우면 보상 상자. K.bingo |
+| `campus-band.js` | 동아리방 합주: 동아리 건물 카드에서 30초 4줄 리듬 놀이(D F J K, 휴대폰은 톡), 날마다 곡이 바뀜, 캔버스 하나. K.band |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
