@@ -82,21 +82,22 @@
       K.toast(on ? L("소리 켬", "Sound on") : L("소리 끔", "Sound off"));
     });
   });
-  // 발소리: 걸을 때 짧은 잡음 한 토막. 뛰면 빨라지고, 땅이 젖었으면 높고 길게(찰박), 눈이 쌓였으면 낮고 부드럽게(뽀드득)
+  // 발소리: 걸을 때 짧은 잡음 한 토막. 뛰면 빨라지고, 땅이 젖었으면 높고 길게(찰박), 눈이 쌓였으면 낮고 부드럽게(뽀드득),
+  // 풀밭이나 흙 위(자연 모듈 KRPG.nature.landAt가 길, 건물이 아니라고 하는 곳)는 낮고 작게(사박)
   let stepBuf = null, stepAcc = 0;
-  function footstep(wet, snow) {
+  function footstep(wet, snow, soft) {
     if (!stepBuf) { stepBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * .12), ctx.sampleRate); const d = stepBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
     const t = ctx.currentTime, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    src.buffer = stepBuf; src.playbackRate.value = (snow ? .6 : wet ? 1.3 : .85) * (.92 + Math.random() * .16);
-    f.type = "bandpass"; f.frequency.value = snow ? 900 : wet ? 2400 : 1300; f.Q.value = wet ? 1.2 : .8;
-    g.gain.value = (wet ? .07 : .045) * (.8 + Math.random() * .4);
+    src.buffer = stepBuf; src.playbackRate.value = (snow ? .6 : wet ? (soft ? 1 : 1.3) : soft ? .7 : .85) * (.92 + Math.random() * .16);
+    f.type = "bandpass"; f.frequency.value = snow ? 900 : wet ? (soft ? 1500 : 2400) : soft ? 750 : 1300; f.Q.value = wet ? 1.2 : soft ? .6 : .8;
+    g.gain.value = (wet ? .07 : .045) * (soft && !snow ? .7 : 1) * (.8 + Math.random() * .4);
     src.connect(f).connect(g).connect(master); src.start(t);
   }
   K.onFrame((dt, end, wallDt) => {
     if (!ctx || !on || !end) return;
     {
       const P = K.player, sp = P && !K.vehicles?.active ? P.speed || 0 : 0;
-      if (sp > .6) { stepAcc += (wallDt || dt) * Math.min(3.2, 1.1 + sp * .32); if (stepAcc >= 1) { stepAcc -= 1; footstep((K.weather?.wet || 0) > .3, (K.weather?.snow || 0) > .4); } }
+      if (sp > .6) { stepAcc += (wallDt || dt) * Math.min(3.2, 1.1 + sp * .32); if (stepAcc >= 1) { stepAcc -= 1; const la = !K.inside && K.nature?.landAt ? K.nature.landAt(P.pos.x, P.pos.z) : 3; footstep((K.weather?.wet || 0) > .3, (K.weather?.snow || 0) > .4, la !== 3); } }
       else stepAcc = .7;
     }
     const v = K.vehicles?.active, sp = v ? Math.abs(v.speed || 0) : 0, t = ctx.currentTime;
