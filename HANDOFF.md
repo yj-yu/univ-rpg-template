@@ -66,3 +66,10 @@
 - campus.json에 바다 격자(`sea`, "0/1" 글자열)가 있으면 school-routes.js가 K.waterAt을 만든다(해양대). 실습선처럼 학교에만 있는 장면은 `<id>-sea.js` 같은 학교 파일로 둔다.
 - 동기화: `python3 gen/sync.py ../*-rpg` (gwanak, kaist 제외). 학교 전용 스크립트(kmou-sea.js, mmu-sea.js, 시립대 food.js, npc.js, landmarks.js)는 index.html에 그대로 남긴다.
 - 템플릿 저장소 자체는 Pages로 배포하지 않는다(pages.yml이 템플릿에서는 건너뛴다).
+
+## 지도 도구 하나로(2026-12-03)
+- `tools/build_campus.py`, `tools/apply_names.py`, `tools/fetch_osm.py`도 엔진처럼 sync.py로 옮긴다. 학교마다 달랐던 규칙은 `tools/site.json` 키로 켠다.
+  - `ref_rx`, `ref_fmt`: 이름 뒤 건물 번호(인천대 "07호관" 같은 틀). `ref_prefix`: 이름 앞 번호(순천대, 한밭대, GIST). `ko`, `ko_by_en`, `prefer_ko`, `en_from_name`: 영어 이름만 있는 OSM(GIST).
+  - `sea: true` 해안선 왼쪽이 땅(해양대, campus.json sea는 0/1 문자열), `sea: {floor}` 해안선 오른쪽이 바다(목포해양대).
+  - `campus_poly`, `campus_ways_extra`, `area_buildings`, `as_buildings`, `overrides`(이름 또는 way id), `overrides_osm`.
+- 열 곳에서 옛 스크립트와 새 스크립트를 같은 OSM으로 돌려 campus.json이 똑같이 나오는 것을 확인했다.

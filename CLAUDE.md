@@ -9,7 +9,7 @@
 - 여러 세션이 같이 push할 수 있다. push 전에 `git pull --rebase`.
 
 ## 구조
-- 엔진(학교 데이터가 아닌 모든 .js, .css, `tests/`, `server/`)은 31개 학교 저장소가 똑같고 이 템플릿이 원본이다. 학교마다 다른 것은 `school.js`(셔틀 `SCHOOL.shuttle` 포함), `content/*.json`, `campus.json`, `campus-traffic.js`(선택), `tools/`, 문서, 학교 전용 모듈(예: 바다)뿐이다. 엔진을 고치면 `python3 gen/sync.py <학교 폴더들>`로 모든 저장소에 옮긴다. 학교 이름은 넣지 말고 `window.SCHOOL`에서 읽는다.
+- 엔진(학교 데이터가 아닌 모든 .js, .css, `tests/`, `server/`)은 31개 학교 저장소가 똑같고 이 템플릿이 원본이다. 학교마다 다른 것은 `school.js`(셔틀 `SCHOOL.shuttle` 포함), `content/*.json`, `campus.json`, `campus-traffic.js`(선택), `tools/site.json`(지도 설정: 건물 번호 규칙, 바다, 손질), 문서, 학교 전용 모듈(예: 바다)뿐이다. 지도 도구 `tools/build_campus.py`도 공용이라 학교 차이는 site.json 키로 넣는다. 엔진을 고치면 `python3 gen/sync.py <학교 폴더들>`로 모든 저장소에 옮긴다. 학교 이름은 넣지 말고 `window.SCHOOL`에서 읽는다.
 - 게임 고리는 `docs/GRAPHICS.md`의 KRPG API. 새 기능은 새 파일 + `KRPG.onBuilt` / `KRPG.onFrame` / `KRPG.on(이벤트)`로 붙인다. `index.html`은 통째로 덮어쓰지 말고 `<script>` 한 줄씩 더한다.
 
 ## 글쓰기

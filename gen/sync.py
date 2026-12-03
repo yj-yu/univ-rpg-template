@@ -1,5 +1,5 @@
 """sync.py: 학교 저장소를 이 템플릿의 공용 엔진과 똑같이 맞춘다. 학교마다 남는 것은 데이터뿐이다.
-  school.js, content/*.json, campus.json, campus-traffic.js(선택), tools/site.json, 문서, 그리고 학교 전용 모듈(<id>-*.js, food.js 같은 것)
+  school.js, content/*.json, campus.json, campus-traffic.js(선택), tools/site.json(지도 설정, 학교마다 다른 이름 규칙과 바다도 여기), 문서, 그리고 학교 전용 모듈(<id>-*.js, food.js 같은 것)
 여러 번 돌려도 같다. 사용: python3 gen/sync.py <저장소 폴더>...   (--dry 는 바꿀 것만 보여 준다)
 
 옛 구조(campus-gta.js / <id>-gta.js + <id>-traffic.js)를 쓰던 저장소는 이렇게 옮긴다.
@@ -14,7 +14,7 @@ DRY = '--dry' in sys.argv
 # 학교마다 다른 파일(엔진이 아님)
 SCHOOL_FILES = {'school.js', 'campus-traffic.js', 'campus.json', 'index.html'}
 SKIP_DIRS = {'.git', 'gen', 'skills', 'docs', 'content', 'tools', 'node_modules', '.wrangler', 'models', 'logos', 'screenshots'}
-ENGINE_EXTRA = ['content/vehicles/distance.json', 'tools/fetch_osm.py']
+ENGINE_EXTRA = ['content/vehicles/distance.json', 'tools/fetch_osm.py', 'tools/build_campus.py', 'tools/apply_names.py']
 
 
 def engine_files():
