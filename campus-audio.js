@@ -101,6 +101,9 @@
     ambGain.gain.setTargetAtTime(v ? .03 : .07, t, .5);
     rainGain.gain.setTargetAtTime(wk === "rain" ? (K.inside ? .015 : v ? .03 : .05) : 0, t, .8);
     if (wet) nextChirp = Math.max(nextChirp, t + 1); // 비나 눈이 오면 새와 풀벌레는 쉰다
+    // 풀벌레는 따뜻한 철(실제 달력 4~10월, 10°C 넘을 때)에만 운다. 겨울밤은 조용하다
+    const mo = new Date().getMonth(), tp = K.weather?.temp;
+    if (night && (mo < 3 || mo > 9 || (Number.isFinite(tp) && tp < 10))) nextChirp = Math.max(nextChirp, t + 1);
     if (t > nextChirp) {
       if (night) { for (let i = 0; i < 3; i++) setTimeout(() => blip(4200 + Math.random() * 300, .05, "sine", .025), i * 70); nextChirp = t + .8 + Math.random() * 1.2; }
       else { const f = 2200 + Math.random() * 1400; blip(f, .09, "sine", .03, f * 1.3); setTimeout(() => blip(f * 1.1, .07, "sine", .025, f * .9), 120); nextChirp = t + 2 + Math.random() * 5; }
