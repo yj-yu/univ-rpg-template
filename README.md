@@ -17,6 +17,7 @@
 | `school.js` | `window.SCHOOL`: id(저장 키), 짧은 이름 [한, 영], 정식 이름, 캠퍼스 이름, 시작 자리, 바라보는 방향, 칭호, 학교 퀘스트, 색 |
 | `content/roles.json` | 명소와 역할 4개의 이야기(한국어와 영어) |
 | `content/facts.json` | 학교 이야기(공개 자료로 확인한 것만, 출처는 docs/CONTENT.md)와 건물 종류별 장면 |
+| `content/lore.json` | 걷는 사람 대사, 건물 근처 대사, 달마다 바뀌는 학교 행사(한국어와 영어) |
 
 4. `index.html`의 `<title>`, 설명, 로딩 글씨를 학교 이름으로 바꾼다.
 5. 확인: `node tests/run.js tests/boot.js /tmp/out`(데스크톱과 휴대폰 부팅), `node tests/run.js tests/gtatest.js /tmp/out`(차가 생기고, 타고, 달리는지).
