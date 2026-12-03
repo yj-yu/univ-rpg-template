@@ -97,7 +97,26 @@ def build_index(d, tmpl):
     if late: out = out.replace('<script src="main.js"></script>', ''.join(f'<script src="{s}"></script>\n' for s in late) + '<script src="main.js"></script>', 1)
     # 학교 자체 학식 모듈이 있으면 공용 학식은 뺀다
     if os.path.exists(f'{d}/food.js'): out = out.replace('<script src="campus-food.js"></script>\n', '')
-    return out
+    return add_meta(d, out)
+
+
+PAGES_NAME = {'uos-rpg': 'UOS-rpg'}  # GitHub 저장소 이름이 대문자인 곳
+
+
+def add_meta(d, out):
+    """탭 아이콘(favicon.svg)과 링크 미리보기(og.jpg, gen/og.py가 만든다) meta를 description 다음에 넣는다."""
+    head = []
+    if os.path.exists(f'{d}/favicon.svg'): head.append('<link rel="icon" href="favicon.svg" type="image/svg+xml">')
+    if os.path.exists(f'{d}/og.jpg'):
+        name = os.path.basename(d); url = f'https://yj-yu.github.io/{PAGES_NAME.get(name, name)}/'
+        t = re.search(r'<title>(.*?)</title>', out); m = re.search(r'<meta name="description" content="([^"]*)"', out)
+        head += ['<meta property="og:type" content="website">', f'<meta property="og:url" content="{url}">',
+                 f'<meta property="og:title" content="{t.group(1) if t else ""}">', f'<meta property="og:description" content="{m.group(1) if m else ""}">',
+                 f'<meta property="og:image" content="{url}og.jpg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                 '<meta name="twitter:card" content="summary_large_image">']
+    if not head: return out
+    m = re.search(r'<meta name="description"[^>]*>\n', out) or re.search(r'</title>\n', out)
+    return out[:m.end()] + '\n'.join(head) + '\n' + out[m.end():]
 
 
 def sync(d):

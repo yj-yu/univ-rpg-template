@@ -73,3 +73,8 @@
   - `sea: true` 해안선 왼쪽이 땅(해양대, campus.json sea는 0/1 문자열), `sea: {floor}` 해안선 오른쪽이 바다(목포해양대).
   - `campus_poly`, `campus_ways_extra`, `area_buildings`, `as_buildings`, `overrides`(이름 또는 way id), `overrides_osm`.
 - 열 곳에서 옛 스크립트와 새 스크립트를 같은 OSM으로 돌려 campus.json이 똑같이 나오는 것을 확인했다.
+
+## 링크 미리보기와 탭 아이콘(2026-12-03)
+- `python3 gen/og.py <학교 폴더>`: `gen/og-shot.js`로 시작 자리 화면(1200x630, 화면 단추 숨김, 학교 색 띠)을 찍어 `og.jpg`, 학교 색과 영어 약칭으로 `favicon.svg`를 만든다. 학교 파일이다(엔진 아님).
+- `gen/sync.py`가 index.html을 만들 때 두 파일이 있으면 아이콘 link와 og, twitter meta를 description 다음에 넣는다. 주소는 `https://yj-yu.github.io/<저장소>/`(대문자 저장소는 PAGES_NAME).
+- 시작 자리나 그래픽이 크게 바뀌면 og.py를 다시 돌린다.
