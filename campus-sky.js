@@ -21,7 +21,9 @@
         "void main(){ vec3 d = normalize(vDir); float y = max(d.y, 0.0);",
         " vec3 c = mix(uHorizon, uZenith, pow(y, 0.55));",
         " float s = max(dot(d, normalize(uSunDir)), 0.0);",
-        " c += vec3(1.0, 0.78, 0.5) * (pow(s, 12.0) * 0.28 + pow(s, 600.0) * 0.9) * uSun;",
+        // 해는 낮게 뜰수록 붉고, 지평선 가까이 퍼지는 빛무리가 넓다
+        " float sy = normalize(uSunDir).y; vec3 sc = mix(vec3(1.0, 0.42, 0.18), vec3(1.0, 0.82, 0.58), smoothstep(0.0, 0.35, sy));",
+        " c += sc * (pow(s, mix(5.0, 12.0, smoothstep(0.0, 0.3, sy))) * 0.28 + pow(s, 600.0) * 0.9) * uSun;",
         // 지평선 아래는 안개 색뿐이라 별과 구름 계산을 건너뛴다. 별과 달은 밤에만, 하늘이 구름으로 덮이면(비, 눈, 흐림) 가려진다
         " if (y > 0.0) {",
         "  float st = 0.0, un = uNight * (1.0 - smoothstep(0.6, 0.85, uCover)); if (un > 0.0) { vec3 q = floor(d * 380.0); st = step(0.9965, h(q)) * smoothstep(0.08, 0.35, y) * un;",
