@@ -42,6 +42,7 @@
 | `campus-treasure.js`, `campus-carstyle.js` | 같음 | 여섯째 묶음(2026-12-03). 깜짝 보물: 노는 동안 6~9분마다 150~350m 밖에 상자, 2분 안에 가면 120 XP와 보상 상자. 위쪽 칩이 카메라 기준 화살표, 자동 테스트와 `?treasure=off`에서는 저절로 안 나온다. 차 꾸미기: 업적으로 차 밑 네온 4색, 안테나 학교 깃발, 초보운전 스티커. 내가 탄 차에만 붙이고 내리면 뗀다. 👕 창이 `K.emit("stylecard", {card})`를 내면 "내 차" 줄을 붙인다. 저장 `<id>.treasure`, `<id>.carstyle` |
 | `campus-gacha.js` | 굿즈 뽑기: 주운 코인 8개로 학교 굿즈 20종 뽑기(흔함/드묾/아주 드묾/전설), 식당 카드 단추. K.gacha |
 | `campus-fishing.js` | 물가 낚시: 연못(K.nature.inPond)이나 바다(K.waterAt) 옆에서 찌 던지기, 챔질, 초록 칸 맞춰 당기기. 연못 13종, 바다 8종, 쓰레기 3종, 잡고 놓아주기. 물 없는 캠퍼스는 단추 없음. K.fishing |
+| `campus-buddy.js` | 같이 다니는 고양이: 숨은 고양이 찾기에서 만난 고양이를 👕 창에서 골라 데리고 다님, E로 쓰다듬기, 하루 400m 같이 걸으면 코인 3개(K.gacha.give). K.buddy |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
