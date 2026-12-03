@@ -108,4 +108,5 @@
 - index.html 에서 campus-wind.js 보다 앞이어야 한다(K.trees.leaf 를 바람 모듈이 흔든다). 잔디, 덤불, 침엽수는 같은 바람 세기(K.wind.strength), 눈 쌓임(K.weather.snow)을 따른다.
 - 땅 재질 onBeforeCompile 은 앞 고리를 부르고 이어 붙인다(구름 그림자, 눈과 같이 쓴다). 그리기 호출 +9 정도, 휴대폰(low)은 개수와 잔디 반경을 줄인다. 테스트 `tests/naturetest.js`.
 - 친구 쪽지(✉️, campus-friends.js): ChatHub `{t:"dm", to, text}`. 받는 사람이 보낸 사람을 친구로 둔 경우에만, 지금 접속한 곳으로만 간다(저장 안 함, 채팅과 같은 속도 제한). 보낸 쪽은 `{t:"dmSent", ok}`. 이번 접속 동안의 쪽지만 `K.friends.dms`에.
+- 하이파이브(방 사람 목록, 4m 안): room.js `social kind:"five", to` 받는 사람에게만. 6초 안에 서로 청하면 성공, 10 XP 하루 5번.
 - 단체 사진(📸, campus-social.js): room.js `social kind:"photo"`(15초에 한 번) → 60m 안 사람들 화면에 3초 세기, 40m 안 사람 머리 위 🎉, 각자 `K.photo.shoot()`로 사진첩에 한 장. 둘 이상 함께면 20 XP(하루 3번).

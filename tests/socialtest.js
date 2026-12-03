@@ -49,6 +49,17 @@ const { chromium } = require("playwright");
     await a.page.evaluate(() => window.__g.style && window.__g.style.wear("cap"));
     await until(b.page, () => [...window.__g.net.peers.values()].some(p => p.lookKey === "cap"));
     await until(b.page, () => !document.querySelector("#campus-social .cs-together").hidden);
+    // 하이파이브: 둘 다 시작 자리 근처라 4m 안이다(멀면 건너뜀)
+    const near = await a.page.evaluate(() => { const [p] = window.__g.net.peers.values(); return Math.hypot(p.position.x - window.__g.player.pos.x, p.position.z - window.__g.player.pos.z); });
+    if (near <= 4) {
+      const [ida, idb] = [await a.page.evaluate(() => window.__g.net.id), await b.page.evaluate(() => window.__g.net.id)];
+      await a.page.evaluate(id => window.__g.social.five(id), idb);
+      await until(b.page, () => document.getElementById("toasts").innerText.includes("하이파이브"));
+      await new Promise(r => setTimeout(r, 800));
+      await b.page.evaluate(id => window.__g.social.five(id), ida);
+      await until(b.page, () => /님과 (하이파이브|짝)/.test(document.body.innerText));
+      console.log("five ok, dist", near.toFixed(1));
+    } else console.log("five skipped, dist", near.toFixed(1));
     // 단체 사진: a가 찍자고 하면 b도 세고 사진첩에 한 장
     const before = await b.page.evaluate(() => window.__g.photo.album.length);
     await a.page.evaluate(() => window.__g.social.groupPhoto());
