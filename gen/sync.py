@@ -64,8 +64,9 @@ def move_gta(d):
         # 학교 전용 장면 코드(바다, 실습선)는 따로 남긴다
         if 'buildShips' in src:
             local = cut_local(src)
-            print(f'  keep sea code -> {sid}-sea.js')
-            if not DRY: open(f'{d}/{sid}-sea.js', 'w').write(local)
+            out = f'{sid}-sea.js' if not os.path.exists(f'{d}/{sid}-sea.js') else f'{sid}-water.js'  # 이미 있는 학교 파일(해양대 배, 낚시)은 덮지 않는다
+            print(f'  keep sea code ->', out)
+            if not DRY: open(f'{d}/{out}', 'w').write(local)
         print('  remove', g)
         git(d, 'rm', '-q', '-f', g)
 
@@ -87,9 +88,10 @@ def build_index(d, tmpl):
     eng = set(re.findall(r'<script src="([^"]+)"', tmpl))
     extra = [s for s in re.findall(r'<script src="([^"]+)"', h) if s not in eng and not re.search(r'(gta|traffic)\.js$', s)]
     sid = os.path.basename(d).replace('-rpg', '')
-    if os.path.exists(f'{d}/{sid}-sea.js') and f'{sid}-sea.js' not in extra: extra.insert(0, f'{sid}-sea.js')
+    # 옛 gta에서 떼어 낸 바다 판정 파일(길, 물 판정을 바꿈)은 player.js 앞. 원래 index에 있던 학교 파일은 원래 자리(뒤)에 둔다
+    before_player = lambda f: f in h and h.index(f'"{f}"') < h.index('"player.js"')
+    early = [f for f in (f'{sid}-sea.js', f'{sid}-water.js') if os.path.exists(f'{d}/{f}') and (f not in extra or before_player(f))]
     pre = '<script src="campus-traffic.js"></script>\n' if os.path.exists(f'{d}/campus-traffic.js') else ''
-    early = [s for s in extra if s.endswith('-sea.js')]  # 바다처럼 길, 물 판정을 바꾸는 학교 파일은 player.js 앞
     out = out.replace('<script src="school-routes.js"></script>', pre + '<script src="school-routes.js"></script>' + ''.join(f'\n<script src="{s}"></script>' for s in early), 1)
     late = [s for s in extra if s not in early]
     if late: out = out.replace('<script src="main.js"></script>', ''.join(f'<script src="{s}"></script>\n' for s in late) + '<script src="main.js"></script>', 1)
