@@ -15,7 +15,7 @@
       near = (j.near || []).filter(o => o && o.t && o.rx).map(o => { try { return Object.assign({ re: new RegExp(o.rx) }, o); } catch (e) { return null; } }).filter(Boolean);
     }).catch(() => {});
   }
-  K.onBuilt(() => (window.requestIdleCallback || setTimeout)(load, 1500));
+  K.onBuilt(() => setTimeout(load, 1500));
   // B: 말 거는 곳 가까운 건물(없으면 null). 학교 대사 두 줄과 가까운 건물 이야기를 돌려준다
   K.loreLines = function (B) {
     const out = pick(talk, 2).map(txt);
