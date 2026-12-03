@@ -10,7 +10,7 @@ module.exports = async ({ browser, base, out }) => {
     await page.evaluate(() => { __g.closeCard && __g.closeCard(); __g.clock.setTime(15, 0); });
     await page.waitForFunction(() => KRPG.blobs.count > 0 || !KRPG.blobs.mesh.visible, null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(800);
-    res[gfx] = await page.evaluate(() => ({ n: KRPG.blobs.count, vis: KRPG.blobs.mesh.visible }));
+    res[gfx] = await page.evaluate(() => ({ n: KRPG.blobs.count, vis: KRPG.blobs.mesh.visible, trees: KRPG.blobs.treeCount, tv: KRPG.blobs.trees.visible }));
     if (gfx === "low") await page.screenshot({ path: `${out}/blobs-low.png` });
     if (errs.length) throw Error(errs.join("\n"));
     await page.close();
