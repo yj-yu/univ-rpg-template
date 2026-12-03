@@ -50,6 +50,7 @@
 | `campus-soccer.js` | 운동장 공차기: OSM 네모 운동장(긴 변 40m 이상) 70m 안에 공과 골대 둘, 몸으로 차서 골. 하루 10골까지 XP. K.soccer |
 | `campus-fireworks.js` | 불꽃놀이: 🎆 단추, 하루 한 발 공짜 그다음 코인 3개, 카메라 앞 36m에 쏘아 올림. Points 하나에 불꽃 넷까지. K.fireworks |
 | `campus-kite.js` | 연날리기: 🪁 단추, 학교 색 방패연, 바람(K.wind)과 바람 안고 걷기로 높이 오름, 건물에 걸리면 떨어짐, 30m에 XP. K.kite |
+| `campus-riddle.js` | 수수께끼 보물 지도: 실제 주마다 건물 종류를 빗댄 수수께끼 넷, 답 건물 12m 안에 가면 다음(지도를 펴 본 뒤에만), 힌트는 방위와 거리. 다 풀면 250 XP, 코인 5, 보상 상자. K.riddle |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
