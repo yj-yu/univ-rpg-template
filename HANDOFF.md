@@ -43,6 +43,7 @@
 | `campus-gacha.js` | 굿즈 뽑기: 주운 코인 8개로 학교 굿즈 20종 뽑기(흔함/드묾/아주 드묾/전설), 식당 카드 단추. K.gacha |
 | `campus-fishing.js` | 물가 낚시: 연못(K.nature.inPond)이나 바다(K.waterAt) 옆에서 찌 던지기, 챔질, 초록 칸 맞춰 당기기. 연못 13종, 바다 8종, 쓰레기 3종, 잡고 놓아주기. 물 없는 캠퍼스는 단추 없음. K.fishing |
 | `campus-buddy.js` | 같이 다니는 고양이: 숨은 고양이 찾기에서 만난 고양이를 👕 창에서 골라 데리고 다님, E로 쓰다듬기, 하루 400m 같이 걸으면 코인 3개(K.gacha.give). K.buddy |
+| `campus-quiz.js` | 캠퍼스 OX 퀴즈: content/facts.json으로 하루 5문제, 틀린 문장은 숫자 하나를 바꿔(월, 일, 역사 사건 표기는 건드리지 않음) 만든다. 도서관 카드. K.quiz |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
