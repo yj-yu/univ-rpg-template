@@ -139,6 +139,7 @@
 - 술래잡기(campus-tag.js): 🙌 창 🏃. room.js social `tagStart`(걸어서, 방에 2명 이상, 30초에 한 번 시작) → 90초, 시작한 사람이 술래. 술래 화면이 2.4m 안 사람에게 `tagHit`를 보내면 서버가 2.8m 안인지, 둘 다 걸어 다니는지, 방금 술래였던 사람(3초)이 아닌지 보고 `{kind:"tag", it, from, left}`. 늦게 들어온 사람은 welcome 뒤 지금 술래를 받는다. 술래가 나가면 남은 사람에게. 살아남기 12XP 하루 3번, 잡기 3XP 하루 10번(`<학교>.tag`). 시험 `node tests/tagtest.js`.
 - 깃발 경주(campus-dash.js): 🙌 창 🚩. 부른 사람 화면이 120~320m 떨어진 이름 있는 건물 앞 자리를 골라 room.js social `dash {x,z,label}`(30초에 한 번, 2명 이상, 2분). 6m 안이면 `dashDone`, 서버가 pose로 8m 안인지 보고 순서대로 `dashRank {n}`. 늦게 온 사람은 welcome 뒤 `late`로 깃발을 받는다. 1등 30, 2등 20, 3등 10, 그 뒤 5XP(하루 5판, `<학교>.dash`). 시험 `node tests/dashtest.js`.
 - 미니맵 고리 `K.miniHooks.push((g, pos, k, R) => ...)`(ui.js drawMini): 쪽지(노란 네모), 술래(빨간 동그라미), 깃발(빨간 세모, 멀면 테두리) 표시에 쓴다.
+- 친구 방 초대(📨 부르기, campus-friends.js): 내가 방에 있고 친구가 접속 중이면 친구 줄에 버튼. `{t:"dm", inv:1}`이면 서버가 보낸 사람의 지금 방을 `inv`로 붙인다(클라이언트가 방 이름을 못 꾸민다). 받는 쪽은 `#cf-invite` 카드(같이 놀기, 나중에, 30초), 보내기는 30초에 한 번. 방 놀이가 끝나면 `K.chat.sys(글)`로 채팅 창에 내 화면에만 결과 한 줄.
 - 채팅 빠른 말(.cc-quick): 휴대폰에서 글자 없이 다섯 마디. 쪽지가 있는 캠퍼스에 들어오면 한 번 "쪽지 N장" 알림.
 - /presence에 `plaza`(캠퍼스별 광장 방 인원, 친구끼리 방은 안 셈). 허브 카드에 "👥 광장에 N명, 같이 들어가기"(`?room=plaza&autojoin=1`).
 - 서버를 다른 저장소 화면으로 시험: `STATIC_ROOT=<폴더> node server/index.js`(KAIST 소셜 시험이 쓴다).
