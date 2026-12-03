@@ -97,3 +97,5 @@
 - 홈 화면 앱(PWA): `python3 gen/pwa.py <학교 폴더>`가 favicon.svg로 `icon-192.png`, `icon-512.png`, `icon-maskable.png`와 `manifest.webmanifest`(전체 화면, 학교 색)를 만든다(학교 파일). sync.py가 index.html에 manifest, theme-color, apple-touch-icon을 넣는다.
 - `sw.js`(엔진): campus-mobile.js가 첫 화면 4초 뒤 등록(https, 자동 테스트 아님, `?sw=off`면 등록 해제). pages.yml이 붙인 `?v=<커밋>` 주소는 캐시 먼저(다시 올 때 campus.json, 스크립트를 내려받지 않음), 그 밖은 네트워크 먼저. 새 v가 오면 옛 v를 지운다. 다른 출처(서버, 날씨)는 건드리지 않는다.
 - 첫 화면: 먼 차 실루엣 `content/vehicles/distance.json`(130KB gzip)은 세계가 선 뒤 쉬는 틈에 받는다(fleet-adapter.js).
+- 친구(`campus-friends.js`, 🙌 창 아래): 친구 코드는 여권 id. 코드나 초대 링크(`?friend=코드&fname=이름`)로 더하면 채팅 서버가 `{t:"friends", pids}`(40개, 2초에 한 번)를 받고 `{t:"where", list:[[pid,이름,학교,방]]}`로 친구가 지금 어디 있는지 알려 준다(친구가 움직이면 다시). 같은 캠퍼스면 그 방에 들어가고, 다른 캠퍼스면 그 캠퍼스의 같은 방으로 여행. 목록 localStorage `univ.friends`, 숨기기 `univ.friends.hide`(채팅 접속 `hide=1`, `hello {hide}`). 코드를 아는 사람만 위치를 본다.
+- 꾸미기 소품 멀티: 서버 `{t:"look", look:[id 최대 3]}`(0.5초에 한 번)을 players()의 `look`으로 싣는다. 클라이언트는 `K.net.look(K.style.worn())`(style 이벤트와 접속 때), 남의 것은 campus-social.js가 0.5초마다 `peer.pose.look`을 보고 `K.style.make(id)`를 그 사람 몸통에 붙인다.
