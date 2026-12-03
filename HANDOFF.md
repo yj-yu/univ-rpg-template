@@ -48,6 +48,7 @@
 | `campus-band.js` | 동아리방 합주: 동아리 건물 카드에서 30초 4줄 리듬 놀이(D F J K, 휴대폰은 톡), 날마다 곡이 바뀜, 캔버스 하나. K.band |
 | `campus-snowroll.js` | 눈사람 만들기: 눈 쌓인 날(weather.snow > .3) G나 ⛄ 단추로 눈덩이를 굴려 몸통과 머리를 쌓는다. 크기만큼 XP, 이번 접속 동안 남음. K.snowroll |
 | `campus-soccer.js` | 운동장 공차기: OSM 네모 운동장(긴 변 40m 이상) 70m 안에 공과 골대 둘, 몸으로 차서 골. 하루 10골까지 XP. K.soccer |
+| `campus-fireworks.js` | 불꽃놀이: 🎆 단추, 하루 한 발 공짜 그다음 코인 3개, 카메라 앞 36m에 쏘아 올림. Points 하나에 불꽃 넷까지. K.fireworks |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
