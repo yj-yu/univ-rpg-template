@@ -86,3 +86,11 @@
 - 서버 `room.js`의 `{t:"social", kind:"emote", e:0~15}`와 `{kind:"ping", x, z}`를 같은 방에만 돌린다. 0.7초에 한 번, ping은 8초에 한 번, 자리(pose)가 있어야 한다. 클라이언트는 `K.net.social(m)`, 받으면 `K.emit("netSocial", m)`.
 - 서버 `GET /presence`(CORS 열림, 15초 캐시): `{n, schools, week:{id, visits, total}}`. 채팅에 붙은 사람 수와 이번 주 방문 수(ChatHub DO의 SQLite `visit` 표, 4주 보관, 여권 id가 캠퍼스마다 한 번, 접속 주소마다 한 주 30번). campus-chat.js가 채팅 접속 때 `pid`(여권 id)를 보낸다. 허브 카드, 지도, 이번 주 축제가 읽는다. 순위는 두지 않는다(사용자 결정).
 - 테스트 `node tests/socialtest.js`(로컬 서버를 띄워 두 브라우저), `npm test --prefix server`.
+## 휴대폰 화면과 홈 화면 앱(2026-12-03)
+- `campus-mobile.js`, `campus-mobile.css`: 손가락 기기면 body에 `mb-touch`, 가로로 낮은 화면은 `mb-land`, 세로는 `mb-port`. 데스크톱(마우스)은 그대로.
+  - 아래 행동 줄은 메뉴, 지도, 퀘스트, 채팅(없으면 역할)과 ⋯ 만 남긴다. 나머지 단추는 ⋯ 판(`#mb-sheet`)으로 옮긴다(id, 배지, 클릭 동작 그대로). 뒤늦게 붙는 단추(K.addButton)도 따라 옮긴다. 원래 `#hx-more`(설정)는 줄에 숨겨 두고(다른 모듈의 insertBefore 기준) 판에 '설정'을 따로 단다. 판에는 전체 화면, 앱으로 설치(beforeinstallprompt), iPhone 홈 화면 추가 안내.
+  - 가로: 줄은 아이콘만, 막대와 E, 주먹은 아래 모서리(주먹은 E 왼쪽), 오른쪽 지도 판은 날짜와 시계 조절을 숨겨 짧게. 세로: 알림을 위 판들 아래로. 긴 카드의 아래 단추는 sticky.
+  - 새 화면 판을 넣을 때는 `tests/mobiletest.js`(세로 390x844, 360x640, 가로 844x390에서 줄이 화면 안, 조작 단추가 판과 안 겹침, ⋯ 판 열고 닫기, 데스크톱 그대로)로 확인.
+- 홈 화면 앱(PWA): `python3 gen/pwa.py <학교 폴더>`가 favicon.svg로 `icon-192.png`, `icon-512.png`, `icon-maskable.png`와 `manifest.webmanifest`(전체 화면, 학교 색)를 만든다(학교 파일). sync.py가 index.html에 manifest, theme-color, apple-touch-icon을 넣는다.
+- `sw.js`(엔진): campus-mobile.js가 첫 화면 4초 뒤 등록(https, 자동 테스트 아님, `?sw=off`면 등록 해제). pages.yml이 붙인 `?v=<커밋>` 주소는 캐시 먼저(다시 올 때 campus.json, 스크립트를 내려받지 않음), 그 밖은 네트워크 먼저. 새 v가 오면 옛 v를 지운다. 다른 출처(서버, 날씨)는 건드리지 않는다.
+- 첫 화면: 먼 차 실루엣 `content/vehicles/distance.json`(130KB gzip)은 세계가 선 뒤 쉬는 틈에 받는다(fleet-adapter.js).

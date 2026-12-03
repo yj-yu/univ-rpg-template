@@ -20,7 +20,8 @@
 | `content/lore.json` | 걷는 사람 대사, 건물 근처 대사, 달마다 바뀌는 학교 행사(한국어와 영어) |
 
 4. `index.html`의 `<title>`, 설명, 로딩 글씨를 학교 이름으로 바꾼다.
-5. 확인: `node tests/run.js tests/boot.js /tmp/out`(데스크톱과 휴대폰 부팅), `node tests/run.js tests/gtatest.js /tmp/out`(차가 생기고, 타고, 달리는지).
+   그다음 `python3 gen/og.py <학교 폴더>`(링크 그림, 탭 아이콘), `python3 gen/pwa.py <학교 폴더>`(홈 화면 앱 아이콘과 manifest), `python3 gen/sync.py <학교 폴더>`(index.html에 link를 넣는다).
+5. 확인: `node tests/run.js tests/boot.js /tmp/out`(데스크톱과 휴대폰 부팅), `node tests/run.js tests/gtatest.js /tmp/out`(차가 생기고, 타고, 달리는지), `node tests/run.js tests/mobiletest.js /tmp/out`(휴대폰 세로, 가로 배치).
 
 차 노선과 셔틀 정류장은 `school-routes.js`가 `campus.json`의 차길에서 고리를 찾아 자동으로 만든다. 학교마다 따로 그릴 필요가 없다.
 

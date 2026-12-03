@@ -114,6 +114,12 @@ def add_meta(d, out):
                  f'<meta property="og:title" content="{t.group(1) if t else ""}">', f'<meta property="og:description" content="{m.group(1) if m else ""}">',
                  f'<meta property="og:image" content="{url}og.jpg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
                  '<meta name="twitter:card" content="summary_large_image">']
+    if os.path.exists(f'{d}/manifest.webmanifest'):  # 홈 화면 앱(gen/pwa.py)
+        import json
+        theme = json.load(open(f'{d}/manifest.webmanifest')).get('theme_color', '#1d3557')
+        head += ['<link rel="manifest" href="manifest.webmanifest">', f'<meta name="theme-color" content="{theme}">',
+                 '<link rel="apple-touch-icon" href="icon-192.png">', '<meta name="mobile-web-app-capable" content="yes">',
+                 '<meta name="apple-mobile-web-app-capable" content="yes">', '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">']
     if not head: return out
     m = re.search(r'<meta name="description"[^>]*>\n', out) or re.search(r'</title>\n', out)
     return out[:m.end()] + '\n'.join(head) + '\n' + out[m.end():]
