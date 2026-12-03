@@ -53,6 +53,7 @@
 | `campus-riddle.js` | 수수께끼 보물 지도: 실제 주마다 건물 종류를 빗댄 수수께끼 넷, 답 건물 12m 안에 가면 다음(지도를 펴 본 뒤에만), 힌트는 방위와 거리. 다 풀면 250 XP, 코인 5, 보상 상자. K.riddle |
 | `campus-advent.js` | 12월 어드벤트 달력: 12월 1~25일(또는 ?advent=on) 시작 자리 가까이 트리(원뿔 셋, 별, 전구 InstancedMesh, 120m 밖 숨김). 트리 7m 안에서 E나 🎮 놀거리로 25칸 달력, 오늘까지의 칸을 열면 XP와 코인, 다섯 칸이면 숨은 업적 advent5와 산타 모자. K.advent |
 | `campus-vending.js` | 자판기 음료: campus-street.js의 K.streetVend 자리 2.5m 안에서 E, 코인 1~2개로 음료 여섯 가지(K.speedMul 빨리 걷기, 체력, XP), 7%로 한 캔 더, 하루 8캔. 여섯 가지 다 마시면 업적 vend6. 자판기가 없으면 아무것도 안 함. K.vending |
+| `campus-plane.js` | 종이비행기: Y 키나 🎮 놀거리로 카메라가 보는 쪽으로 던진다. 활공(phugoid) 물리와 바람(K.wind), 건물에 부딪히면 떨어짐. 하루 최고 거리, 40m 넘기면 하루 한 번 XP, 100m 업적 plane100. 빙고에 종이비행기, 자판기 칸 추가. K.plane (P는 사진 키라 Y) |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
