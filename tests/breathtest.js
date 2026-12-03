@@ -7,7 +7,8 @@ module.exports = async ({ browser, base, out }) => {
   await page.route(/open-meteo/, r => r.fulfill({ contentType: "application/json", body: JSON.stringify({ current: { temperature_2m: -3, weather_code: 0, cloud_cover: 10 } }) }));
   await page.goto(base + "index.html?server=off&weather=on", { waitUntil: "commit" });
   await page.waitForFunction(() => window.__g && window.__g.player && window.KRPG && KRPG.breath && KRPG.weather && KRPG.weather.temp === -3, null, { timeout: 90000 });
-  await page.waitForTimeout(2500);
+  // 시작 연출이 끝나 캐릭터가 보일 때까지 기다린 뒤 첫 입김을 본다
+  await page.waitForFunction(() => KRPG.breath.on && KRPG.breath.live > 0, null, { timeout: 20000 }).catch(() => {});
   const cold = await page.evaluate(() => ({ on: KRPG.breath.on, live: KRPG.breath.live }));
   await page.screenshot({ path: `${out}/breath.png` });
   await page.evaluate(() => { KRPG.weather.temp = 15; });
