@@ -80,3 +80,9 @@
 - `python3 gen/og.py <학교 폴더>`: `gen/og-shot.js`로 시작 자리 화면(1200x630, 화면 단추 숨김, 학교 색 띠)을 찍어 `og.jpg`, 학교 색과 영어 약칭으로 `favicon.svg`를 만든다. 학교 파일이다(엔진 아님).
 - `gen/sync.py`가 index.html을 만들 때 두 파일이 있으면 아이콘 link와 og, twitter meta를 description 다음에 넣는다. 주소는 `https://yj-yu.github.io/<저장소>/`(대문자 저장소는 PAGES_NAME).
 - 시작 자리나 그래픽이 크게 바뀌면 og.py를 다시 돌린다.
+
+## 같은 방 사람들과 어울리기(2026-12-03)
+- `campus-social.js`: V 또는 🙌 단추로 감정표현 8가지(숫자 1~8). 내 머리 위에 뜨고 같은 방 사람에게도 보인다. 📍 여기로 모여: 내 자리에 빛기둥(60초), 방 사람에게 알림, 남의 기둥 8m 안에 닿으면 15 XP(하루 5번). 방 사람 목록에서 찾아가기: 그 사람에게 초록 빛기둥, 화면 위에 남은 거리. 같은 학교, 같은 방의 채팅은 그 사람 머리 위 말풍선(campus-chat.js가 `K.emit("chatMsg", m)`). 방에 다른 사람이 있을 때 첫 감정표현 10 XP(한 번).
+- 서버 `room.js`의 `{t:"social", kind:"emote", e:0~15}`와 `{kind:"ping", x, z}`를 같은 방에만 돌린다. 0.7초에 한 번, ping은 8초에 한 번, 자리(pose)가 있어야 한다. 클라이언트는 `K.net.social(m)`, 받으면 `K.emit("netSocial", m)`.
+- 서버 `GET /presence`(CORS 열림, 15초 캐시): `{n, schools, week:{id, visits, total}}`. 채팅에 붙은 사람 수와 이번 주 방문 수(ChatHub DO의 SQLite `visit` 표, 4주 보관, 여권 id가 캠퍼스마다 한 번, 접속 주소마다 한 주 30번). campus-chat.js가 채팅 접속 때 `pid`(여권 id)를 보낸다. 허브 카드, 지도, 이번 주 축제가 읽는다. 순위는 두지 않는다(사용자 결정).
+- 테스트 `node tests/socialtest.js`(로컬 서버를 띄워 두 브라우저), `npm test --prefix server`.
