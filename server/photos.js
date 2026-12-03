@@ -7,7 +7,7 @@
 //   - 지우기: 올린 사람은 받은 지우기 토큰으로, 관리자는 PHOTO_ADMIN 비밀값(Cloudflare 변수, 저장소에 쓰지 않음)으로
 //   - 신고: 서로 다른 주소 3곳이 신고하면 목록에서 숨긴다(관리자는 ?all=1로 본다)
 export const LIMITS = { bytes: 600 * 1024, gapMs: 30000, perDay: 15, allDay: 1500, keep: 3000, hideAt: 3, caption: 80, name: 12, place: 40 };
-const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, "").replace(/·/g, ",").trim().slice(0, n);
+const clean = (s, n) => String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, n);
 const ID = /^[a-z0-9-]{2,24}$/;
 const DAY = 86400000;
 
