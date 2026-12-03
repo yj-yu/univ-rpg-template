@@ -110,7 +110,8 @@
       }
       const fog = W.kind === "fog";
       // 이른 아침 물안개: 6시 반쯤 가장 짙고 9시면 걷힌다(안개 날씨가 아닐 때). 안개 거리만 줄여 비용이 없다
-      const h = K.clock?.hour ?? 12, mist = fog ? 0 : Math.max(0, Math.min((h - 4.8) / 1.7, (9 - h) / 2.5, 1));
+      // 아침 물안개에 더해 비는 먼 곳을 조금, 눈은 꽤 흐리게 한다(0..1, 안개 거리만 줄인다)
+      const h = K.clock?.hour ?? 12, mist = fog ? 0 : Math.max(0, Math.min((h - 4.8) / 1.7, (9 - h) / 2.5, 1), W.kind === "snow" ? .75 : W.kind === "rain" ? .45 : 0);
       if (scene.fog && (fog !== fogOn || Math.abs(mist - mistOn) > .02)) {
         fogOn = fog; mistOn = mist;
         scene.fog.near = fog ? 35 : near0 * (1 - .6 * mist); scene.fog.far = fog ? 220 : far0 * (1 - .55 * mist);
