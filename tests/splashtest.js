@@ -10,11 +10,14 @@ module.exports = async ({ browser, base, out }) => {
   await page.evaluate(() => __g.closeCard && __g.closeCard());
   await page.waitForFunction(() => KRPG.splash.live > 3, null, { timeout: 20000 }).catch(() => {});
   const wet = await page.evaluate(() => KRPG.splash.live);
+  // 걸으면 발밑에서도 튄다
+  await page.keyboard.down("w"); await page.waitForFunction(() => KRPG.splash.steps > 1, null, { timeout: 15000 }).catch(() => {}); await page.keyboard.up("w");
+  const steps = await page.evaluate(() => KRPG.splash.steps);
   await page.screenshot({ path: `${out}/splash.png` });
   await page.evaluate(() => { KRPG.weather.kind = "clear"; });
   await page.waitForFunction(() => KRPG.splash.live === 0, null, { timeout: 20000 }).catch(() => {});
   const dry = await page.evaluate(() => KRPG.splash.live);
-  console.log("INFO", JSON.stringify({ wet, dry }));
-  if (!(wet > 3) || dry !== 0) throw Error("splash wrong " + JSON.stringify({ wet, dry }));
+  console.log("INFO", JSON.stringify({ wet, dry, steps }));
+  if (!(wet > 3) || dry !== 0 || !(steps > 1)) throw Error("splash wrong " + JSON.stringify({ wet, dry, steps }));
   if (errs.length) throw Error(errs.join("\n"));
 };
