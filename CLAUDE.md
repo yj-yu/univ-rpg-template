@@ -1,6 +1,6 @@
 # 대학 캠퍼스 RPG 템플릿 작업 규칙
 
-관악 RPG(yj-yu/gwanak-rpg), KAIST RPG(yj-yu/kaist-rpg), 시립대 RPG(yj-yu/UOS-rpg)에서 나온 공용 엔진 템플릿. 예시 학교는 경북대. 지방거점국립대 9곳(*-rpg)이 이 엔진을 쓴다. 엔진을 고치면 `python3 gen/port.py <학교들>`로 각 저장소에 옮긴다. 새 학교는 README.md 「새 학교 더하기」.
+관악 RPG(yj-yu/gwanak-rpg), KAIST RPG(yj-yu/kaist-rpg), 시립대 RPG(yj-yu/UOS-rpg)에서 나온 공용 엔진 템플릿. 예시 학교는 경북대. 지방거점국립대 9곳(*-rpg)이 이 엔진을 쓴다. 엔진을 고치면 `python3 gen/sync.py <학교 폴더들>`로 31곳 모두에 옮긴다(지거국 9, 국립대와 과기원 20, 시립대가 모두 같은 엔진). 새 학교는 README.md 「새 학교 더하기」.
 
 ## 커밋, 배포
 - 작업이 끝나면 문법 검사(아래)와 필요하면 `node tests/run.js tests/boot.js /tmp/out` 한 번만 하고 `main`에 바로 커밋, push한다. PR이나 확인 질문은 필요 없다.
@@ -9,9 +9,7 @@
 - 여러 세션이 같이 push할 수 있다. push 전에 `git pull --rebase`.
 
 ## 구조
-- 엔진 파일(`world.js`, `player.js`, `rpg.js`, `ui.js`, `roles.js`, `main.js`, `i18n.js`, `ui.css`, `tests/`)은 지거국 9개 저장소가 똑같다. 학교마다 다른 것은 `school.js`, `content/*.json`, `tools/site.json`, `campus.json`, 문서뿐이다. 엔진을 고치면 학교 이름을 넣지 말고 `window.SCHOOL`에서 읽게 하고, 다른 저장소에도 같은 변경을 옮긴다.
-- 엔진 파일(`world.js`, `player.js`, `rpg.js`, `ui.js`, `roles.js`, `main.js`, `i18n.js`, `ui.css`, `tests/`)은 지거국 9개 저장소가 똑같다. 학교마다 다른 것은 `school.js`, `content/*.json`, `tools/site.json`, `campus.json`, 문서뿐이다. 엔진을 고치면 학교 이름을 넣지 말고 `window.SCHOOL`에서 읽게 하고, 다른 저장소에도 같은 변경을 옮긴다.
-- 엔진 파일(`world.js`, `player.js`, `rpg.js`, `ui.js`, `roles.js`, `main.js`, `i18n.js`, `ui.css`, `tests/`)은 지거국 9개 저장소가 똑같다. 학교마다 다른 것은 `school.js`, `content/*.json`, `tools/site.json`, `campus.json`, 문서뿐이다. 엔진을 고치면 학교 이름을 넣지 말고 `window.SCHOOL`에서 읽게 하고, 다른 저장소에도 같은 변경을 옮긴다.
+- 엔진(학교 데이터가 아닌 모든 .js, .css, `tests/`, `server/`)은 31개 학교 저장소가 똑같고 이 템플릿이 원본이다. 학교마다 다른 것은 `school.js`(셔틀 `SCHOOL.shuttle` 포함), `content/*.json`, `campus.json`, `campus-traffic.js`(선택), `tools/`, 문서, 학교 전용 모듈(예: 바다)뿐이다. 엔진을 고치면 `python3 gen/sync.py <학교 폴더들>`로 모든 저장소에 옮긴다. 학교 이름은 넣지 말고 `window.SCHOOL`에서 읽는다.
 - 게임 고리는 `docs/GRAPHICS.md`의 KRPG API. 새 기능은 새 파일 + `KRPG.onBuilt` / `KRPG.onFrame` / `KRPG.on(이벤트)`로 붙인다. `index.html`은 통째로 덮어쓰지 말고 `<script>` 한 줄씩 더한다.
 
 ## 글쓰기

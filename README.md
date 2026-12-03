@@ -43,7 +43,7 @@ KAIST RPG의 멀티플레이를 그대로 옮겼다(`net.js`, `campus-session.js
 - `assemble.py`: 정문 자리와 시작 방향을 계산하고 `school.js`, `roles.json`, `facts.json`, 제목을 쓴다
 - `docs.py`: 각 학교의 README, CLAUDE.md, HANDOFF, docs를 쓴다
 - `add_multi.py`: KAIST 엔진을 따로 옮긴 학교 저장소(국립대 20곳 등)에 멀티플레이만 넣는다. `python3 gen/add_multi.py . ../ut-rpg ...`
-- `port.py`: 이 템플릿의 엔진 파일(플레이어, 차, 수배, 셔틀, 화면)을 학교 저장소들에 복사한다. 엔진을 고친 뒤 `python3 gen/port.py kyungpook pnu ...`
+- `sync.py`: 학교 저장소를 이 템플릿의 공용 엔진과 똑같이 맞춘다(엔진 파일 복사, index.html 다시 짜기, 옛 gta 연결부를 데이터로 옮기기). 엔진을 고친 뒤 `python3 gen/sync.py ../kyungpook-rpg ../pnu-rpg ...`. 학교에 남는 것은 school.js, content/, campus.json, campus-traffic.js(선택), tools/site.json, 문서, 학교 전용 모듈뿐이다.
 
 ## 지켜야 할 것
 - 공개 자료만 쓴다. 로그인해야 보이는 게시판은 긁지 않는다. 실존 인물 이름, 교수 실명은 넣지 않는다.

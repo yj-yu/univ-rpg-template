@@ -58,3 +58,11 @@
 
 ## 캠퍼스 랜드마크
 - `campus-landmarks.js` + `SCHOOL.landmarks`: 정문, 시계탑, 석탑, 조형물 등 대표 랜드마크를 실제 OSM 자리에. 자세한 것은 `docs/LANDMARKS.md`.
+
+## 엔진 하나로 합치기(2026-12-03)
+- 그동안 엔진이 두 갈래였다: 지거국 9곳과 템플릿(school-routes.js, 관악식 메뉴) / 국립대, 과기원 20곳과 시립대(학교마다 <id>-gta.js, KAIST식 HP와 수배 화면). 이제 31곳 모두 이 템플릿 엔진 하나를 쓴다.
+- 합친 것: KAIST 판 ui.js(HP, 차 내구도, 수배 별, 셔틀 노선도, 조작법 표), 관악식 메뉴와 패널, KAIST 프레임 박자(dt, end, wallDt), 카메라가 건물 벽을 뚫지 않게 당기기, 건물 수가 적은 캠퍼스의 발견 퀘스트 목표 줄이기.
+- 학교마다 다른 셔틀, 차길은 데이터다. `campus-traffic.js`(window.CampusTraffic, 손으로 고른 차도 고리, 선택)와 `school.js`의 `SCHOOL.shuttle = { loop, stops, name }`. 둘 다 없으면 school-routes.js가 campus.json 차길 그래프에서 캠퍼스 건물에 가까운 고리를 골라 셔틀 노선과 정류장을 만든다(캠퍼스 밖 상가, 교회 이름은 정류장이 되지 않는다).
+- campus.json에 바다 격자(`sea`, "0/1" 글자열)가 있으면 school-routes.js가 K.waterAt을 만든다(해양대). 실습선처럼 학교에만 있는 장면은 `<id>-sea.js` 같은 학교 파일로 둔다.
+- 동기화: `python3 gen/sync.py ../*-rpg` (gwanak, kaist 제외). 학교 전용 스크립트(kmou-sea.js, mmu-sea.js, 시립대 food.js, npc.js, landmarks.js)는 index.html에 그대로 남긴다.
+- 템플릿 저장소 자체는 Pages로 배포하지 않는다(pages.yml이 템플릿에서는 건너뛴다).

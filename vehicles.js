@@ -6,7 +6,8 @@
   const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
   const towards = (a, b, step) => a + clamp(b - a, -step, step);
   const carMaxHp = 300;
-  const shuttleSpec = {name:"교내셔틀", width:2.45, length:9.50, height:3.15, mass:7.2,
+  const SHN = ((window.SCHOOL || {}).shuttle || {}).name || [(window.SCHOOL?.short?.[0] || "교내") + " 셔틀", (window.SCHOOL?.short?.[1] || "Campus") + " campus shuttle"];
+  const shuttleSpec = {name:SHN[0], width:2.45, length:9.50, height:3.15, mass:7.2,
     max:15, accel:2.8, steer:.53, wheelbase:9.5*.64, brake:15, paint:"#17629e"};
   // Keep the campus speed range and damage model, using the donor vehicle's actual footprint and mass.
   const chassis = {
@@ -214,7 +215,7 @@
       const mesh=cloneModel(modelId);
       mesh.rotation.order="YXZ";
       const v={type,modelId,model:police ? "patrol" : atTaxiStand ? "taxi" : type,
-        name:L(spec.name,type==="shuttle" ? "Campus shuttle" : catalogue[modelId][1]),
+        name:L(spec.name,type==="shuttle" ? SHN[1] : catalogue[modelId][1]),
         spec,mesh,hinge:mesh.getObjectByName("boarding-door"),occupant:mesh.getObjectByName("driver"),
         driver:!autonomous,autonomous,police,s,hp:maxHp,maxHp,contacts:new Set(),doorOpen:0,
         speed:0,alt:0,thrust:0,boost:false,roofOpen:false,roofFraction:0,rollAngle:0,steerAngle:0,
