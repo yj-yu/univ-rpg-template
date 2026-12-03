@@ -26,7 +26,8 @@
     const hash2 = (x, z) => { let h = Math.imul(x | 0, 374761393) + Math.imul(z | 0, 668265263) + 1013904223; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
     const pip = (x, z, p) => { let ins = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const xi = p[i][0], zi = p[i][1], xj = p[j][0], zj = p[j][1]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) ins = !ins; } return ins; };
     const inCampus = (x, z) => !D.campus || !D.campus.length || D.campus.some(r => pip(x, z, r));
-    const sea = (x, z) => (K.seaAt ? K.seaAt(x, z) > .3 : false);
+    // 바다(해양대 등): 바다 격자이거나 바다 높이보다 낮은 땅에는 풀과 나무를 두지 않는다
+    const sea = (x, z) => (K.seaAt ? K.seaAt(x, z) > .3 || (K.seaLevel != null && hAt(x, z) < K.seaLevel + .3) : false);
 
     /* 땅 쓰임 지도(저해상도 캔버스 한 장): R 잔디/공원, G 숲, B 막힘(길, 건물, 물, 주차장, 운동장) */
     const MS = LOW ? 768 : 1280, ASP = (Z1 - Z0) / (X1 - X0);
