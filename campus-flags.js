@@ -1,6 +1,6 @@
 /* campus-flags.js: 본부 건물(campus.json k "admin" 가운데 가장 큰 캠퍼스 안 건물) 앞에 깃대 둘을 세우고 태극기와 교기를 단다.
    본부가 없으면 정문 랜드마크 옆에. 깃발은 바람(KRPG.wind.strength)이 셀수록 크게 펄럭인다(정점 셰이더, CPU 일 없음).
-   깃대 둘과 깃발 둘, 그리기 호출 4번이고 350m 밖이면 숨긴다. 교기는 학교 색(SCHOOL.colors)과 짧은 이름(SCHOOL.short)으로 그린다.
+   깃대, 꼭지 공, 깃발 둘로 그리기 호출 4번이고 350m 밖이면 숨긴다. 교기는 학교 색(SCHOOL.colors)과 짧은 이름(SCHOOL.short)으로 그린다.
    끄기: ?flags=off. API: KRPG.flags {at, flags} */
 (function () {
   "use strict";
@@ -77,13 +77,14 @@
     }
     const fgeo = new T.PlaneGeometry(1.8, 1.2, 14, 6).translate(.9, 0, 0);
     const group = new T.Group(); group.name = "campus-flags";
-    const pole = new T.Mesh(new T.CylinderGeometry(.05, .07, 11, 8).translate(0, 5.5, 0), new T.MeshStandardMaterial({ color: "#d8dde2", metalness: .8, roughness: .3 }));
-    const ball = new T.Mesh(new T.SphereGeometry(.12, 10, 8), new T.MeshStandardMaterial({ color: "#d9b44a", metalness: .9, roughness: .3 }));
+    // 깃대 둘, 꼭지 공 둘은 InstancedMesh 하나씩(그리기 호출 2번)
+    const pole = new T.InstancedMesh(new T.CylinderGeometry(.05, .07, 11, 8).translate(0, 5.5, 0), new T.MeshStandardMaterial({ color: "#d8dde2", metalness: .8, roughness: .3 }), 2);
+    const ball = new T.InstancedMesh(new T.SphereGeometry(.12, 10, 8), new T.MeshStandardMaterial({ color: "#d9b44a", metalness: .9, roughness: .3 }), 2);
+    pole.frustumCulled = ball.frustumCulled = false; group.add(pole, ball); const IM = new T.Matrix4();
     const flags = [];
     [korea(), school()].forEach((cv, i) => {
       const x = spot.x + spot.tx * (i ? 2.2 : -2.2), z = spot.z + spot.tz * (i ? 2.2 : -2.2), y = K.hAt ? K.hAt(x, z) : 0;
-      const p = pole.clone(); p.position.set(x, y, z); group.add(p);
-      const b = ball.clone(); b.position.set(x, y + 11.1, z); group.add(b);
+      pole.setMatrixAt(i, IM.makeTranslation(x, y, z)); ball.setMatrixAt(i, IM.makeTranslation(x, y + 11.1, z));
       const f = new T.Mesh(fgeo, flagMat(cv)); f.position.set(x, y + 10.25, z); f.name = i ? "school-flag" : "korea-flag"; group.add(f); flags.push(f);
     });
     K.scene.add(group);

@@ -7,7 +7,7 @@ module.exports = async ({ browser, base, out }) => {
   await page.goto(base + "index.html?server=off", { waitUntil: "commit" });
   await page.waitForFunction(() => window.__g && window.__g.player && window.KRPG && KRPG.flags, null, { timeout: 90000 });
   const info = await page.evaluate(() => { __g.closeCard && __g.closeCard(); const [x, z] = KRPG.flags.at; KRPG.player.pos.set(x + 20, KRPG.player.pos.y, z + 20); return { at: KRPG.flags.at, n: KRPG.flags.flags.length }; });
-  await page.evaluate(() => { const [x, z] = KRPG.flags.at, y = KRPG.hAt ? KRPG.hAt(x, z) : 0, cam = KRPG.camera; KRPG.onFrame(() => { cam.position.set(x + 9, y + 8, z + 9); cam.lookAt(x - 1, y + 10, z - 4); }); });
+  await page.evaluate(() => { const v = new KRPG.T.Vector3(); KRPG.flags.flags[0].getWorldPosition(v); const cam = KRPG.camera; KRPG.onFrame(() => { cam.position.set(v.x + 4, v.y - 1, v.z + 7); cam.lookAt(v.x + 1.5, v.y, v.z); }); });
   await page.waitForTimeout(900);
   const vis = await page.evaluate(() => KRPG.scene.getObjectByName("campus-flags").visible);
   await page.screenshot({ path: `${out}/flags.png` });
