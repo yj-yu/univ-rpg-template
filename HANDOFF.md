@@ -101,3 +101,9 @@
 - 이번 주 다 같이(🙌 창 맨 위): 서버 /presence의 모든 캠퍼스 방문 합계와 다음 단계(50, 100, 200, 300, 500, 1000...). 새 단계를 넘길 때마다 30 XP(주마다, 저장 `<id>.social` together). 순위 없음.
 - 친구(`campus-friends.js`, 🙌 창 아래): 친구 코드는 여권 id. 코드나 초대 링크(`?friend=코드&fname=이름`)로 더하면 채팅 서버가 `{t:"friends", pids}`(40개, 2초에 한 번)를 받고 `{t:"where", list:[[pid,이름,학교,방]]}`로 친구가 지금 어디 있는지 알려 준다(친구가 움직이면 다시). 같은 캠퍼스면 그 방에 들어가고, 다른 캠퍼스면 그 캠퍼스의 같은 방으로 여행. 목록 localStorage `univ.friends`, 숨기기 `univ.friends.hide`(채팅 접속 `hide=1`, `hello {hide}`). 코드를 아는 사람만 위치를 본다.
 - 꾸미기 소품 멀티: 서버 `{t:"look", look:[id 최대 3]}`(0.5초에 한 번)을 players()의 `look`으로 싣는다. 클라이언트는 `K.net.look(K.style.worn())`(style 이벤트와 접속 때), 남의 것은 campus-social.js가 0.5초마다 `peer.pose.look`을 보고 `K.style.make(id)`를 그 사람 몸통에 붙인다.
+
+## 자연(2026-12-03, campus-nature.js)
+- world.js 기본 나무를 바꾸고 둘레를 채운다: 나무 8종(참나무, 느티, 은행, 벚, 단풍, 목련, 소나무, 메타세쿼이아), 캠퍼스 길 가로수, 건물 둘레 화단(회양목, 철쭉, 개나리), 꽃 무더기, 바위, 플레이어 둘레 잔디 포기, 연못 물 셰이더(땅을 조금 파서 물가), 지도 밖 먼 산 세 겹(바다 쪽은 낮춘다), 땅 잔디 얼룩.
+- 계절은 게임 날짜(campus-clock.js) 달을 따른다. 🌸 단추로 봄, 여름, 가을, 겨울, 자동을 돌린다(저장 `<id>.season.v1`), `?season=spring` 등. `?nature=off` 끄기.
+- index.html 에서 campus-wind.js 보다 앞이어야 한다(K.trees.leaf 를 바람 모듈이 흔든다). 잔디, 덤불, 침엽수는 같은 바람 세기(K.wind.strength), 눈 쌓임(K.weather.snow)을 따른다.
+- 땅 재질 onBeforeCompile 은 앞 고리를 부르고 이어 붙인다(구름 그림자, 눈과 같이 쓴다). 그리기 호출 +9 정도, 휴대폰(low)은 개수와 잔디 반경을 줄인다. 테스트 `tests/naturetest.js`.
