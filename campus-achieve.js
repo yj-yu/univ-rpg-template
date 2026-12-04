@@ -76,6 +76,7 @@
     { id: "reflex250", icon: "🔔", t: ["번개 손", "Lightning hands"], d: ["종소리 반응 평균 250ms 안", "Average under 250 ms in Bell reflex"], xp: 120, goal: 1, val: () => K.reflex && K.reflex.state.best && K.reflex.state.best <= 250 ? 1 : 0 },
     { id: "bricks500", icon: "📄", t: ["할 일 다 끝냈다", "Inbox zero"], d: ["과제 벽돌깨기 500점", "Score 500 in To-do breakout"], xp: 120, goal: 500, val: () => K.bricks ? K.bricks.state.best : 0 },
     { id: "tetris4", icon: "🗓️", t: ["공강 확보", "Free day secured"], d: ["시간표 블록 누적 100줄", "Clear 100 rows in Timetable blocks"], xp: 150, goal: 100, val: () => K.timetable ? K.timetable.state.lines : 0 },
+    { id: "golfpar", icon: "⛳", t: ["잔디 위 프로", "Lawn pro"], d: ["잔디 퍼팅 세 홀을 기준타(9타) 안에", "Finish Lawn putting at par (9) or better"], xp: 120, goal: 1, val: () => K.golf && K.golf.state.best && K.golf.state.best <= 9 ? 1 : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
     { id: "farmer10", icon: "🌱", t: ["캠퍼스 농부", "Campus farmer"], d: ["텃밭에서 열 번 거두기", "Harvest the garden 10 times"], xp: 150, goal: 10, val: () => K.garden ? K.garden.state.harvest : 0 },
