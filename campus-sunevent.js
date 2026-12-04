@@ -19,6 +19,8 @@
       if (last === day) return; try { localStorage.setItem(key + kind, day); } catch (e) {}
       const W = K.weather || {}, dull = ["rain", "snow", "fog", "cloudy"].includes(W.kind), tm = hm(kind === "rise" ? st.rise : st.set);
       state.last = kind;
+      const nd = new Date(), first = kind === "rise" && nd.getMonth() === 0 && nd.getDate() === 1; // 1월 1일 첫 해돋이
+      if (first) K.toast?.(dull ? L(`🌥️ 새해 첫 해가 구름 뒤에서 떠요(${tm}). 올해도 잘 부탁해요`, `🌥️ The first sunrise of the year is behind the clouds (${tm}). Here's to a good year`) : L(`🌅 새해 첫 해가 떠요(${tm}). 소원 하나 빌어 볼까요?`, `🌅 The first sunrise of the new year (${tm}). Make a wish?`), true); else
       K.toast?.(kind === "rise"
         ? (dull ? L(`🌥️ 구름 뒤로 해가 떠요(오늘 해돋이 ${tm})`, `🌥️ The sun is rising behind the clouds (sunrise today ${tm})`) : L(`🌅 해가 떠요(오늘 해돋이 ${tm})`, `🌅 The sun is coming up (sunrise today ${tm})`))
         : (dull ? L(`🌥️ 구름 뒤로 해가 져요(오늘 해넘이 ${tm})`, `🌥️ The sun is setting behind the clouds (sunset today ${tm})`) : L(`🌇 해가 져요(오늘 해넘이 ${tm})`, `🌇 The sun is going down (sunset today ${tm})`)));
