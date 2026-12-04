@@ -101,8 +101,12 @@
     function shower() {
       const now = new Date(); let hit = null;
       for (const s of SHOWERS) { if (SHOW_ON === s[0]) { hit = s; break; } const pk = new Date(now.getFullYear(), s[1] - 1, s[2]); if (Math.abs(now - pk) < 2.5 * 864e5) hit = s; }
-      met.shower = hit ? hit[0] : ""; return hit ? { id: hit[0], ra: hit[3], dec: hit[4], ko: hit[5], en: hit[6], where: hit[7] } : null;
+      met.shower = hit ? hit[0] : "";
+      // 다가오는 극대(3~10일 뒤): KRPG.meteors.next {ko, en, inDays}
+      met.next = null; for (const t of SHOWERS) { for (const y of [now.getFullYear(), now.getFullYear() + 1]) { const dd = Math.round((new Date(y, t[1] - 1, t[2]) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5); if (dd >= 3 && dd <= 10 && (!met.next || dd < met.next.inDays)) met.next = { ko: t[5], en: t[6], inDays: dd }; } }
+      return hit ? { id: hit[0], ra: hit[3], dec: hit[4], ko: hit[5], en: hit[6], where: hit[7] } : null;
     }
+    shower(); // 시작할 때 한 번(다가오는 극대 알림용)
     function radiant(sh) { // 별자리와 같은 식(항성시 KRPG.stars.lst, 캠퍼스 위도)
       const lst = K.stars?.lst; if (lst == null) return null; const lat = (K.D?.origin?.[1] ?? 36) * Math.PI / 180, H = (lst - sh.ra) * Math.PI / 12, de = sh.dec * Math.PI / 180, cd = Math.cos(de);
       return new T.Vector3(-cd * Math.sin(H), Math.sin(lat) * Math.sin(de) + Math.cos(lat) * cd * Math.cos(H), Math.sin(lat) * cd * Math.cos(H) - Math.cos(lat) * Math.sin(de)).normalize();
