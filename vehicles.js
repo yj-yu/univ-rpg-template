@@ -237,7 +237,7 @@
     // A fixed, vacant starter car close to the SCHOOL start, identical on every
     // client. Do not base its network slot or position on a player's saved position.
     // Test the whole parking rectangle, slope and driver's door clearance.
-    const starterSpot=()=>{
+    const starterSpot=(extra=()=>true)=>{
       const st=window.SCHOOL.start||[0,0], spec=vehicleSpec("avante"), choices=[];
       const valid=(p)=>{
         if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||!Number.isFinite(p.yaw))return false;
@@ -255,7 +255,7 @@
         return true;
       };
       const explicit=CTR.parked&&{x:CTR.parked.x,z:CTR.parked.z,yaw:CTR.parked.yaw??0};
-      if(valid(explicit))return explicit;
+      if(valid(explicit)&&extra(explicit))return explicit;
       const widths={residential:6.5,unclassified:6,service:5,living_street:5,tertiary:8,secondary:9};
       for(const road of K.D.r){
         const w=widths[road.t];if(!w||road.tu)continue;
@@ -273,9 +273,9 @@
         }
       }
       choices.sort((a,b)=>a.dist-b.dist||a.x-b.x||a.z-b.z);
-      for(const p of choices)if(valid(p))return {x:p.x,z:p.z,yaw:p.yaw};
+      for(const p of choices)if(valid(p)&&extra(p))return {x:p.x,z:p.z,yaw:p.yaw};
       const p=routePose(forecourt,0,spec.length);
-      for(const sd of [1,-1]){const q={...local(p.x,p.z,p.yaw,sd*3.6,0),yaw:p.yaw};if(valid(q))return q;}
+      for(const sd of [1,-1]){const q={...local(p.x,p.z,p.yaw,sd*3.6,0),yaw:p.yaw};if(valid(q)&&extra(q))return q;}
       return null;
     };
     const starterPosition=starterSpot();
@@ -313,6 +313,19 @@
       for (const [id,fraction] of slots) spawn(id,route,route.length*fraction);
     }
     for (const f of [.2,.21]) { const p=routePose(north,north.length*f,5); spawn("sonata",north,0,{x:p.x,z:p.z,yaw:p.yaw},true); }
+    // Check actual model door arc and other spawned traffic before committing the
+    // deterministic starter parking position. Never disable collision/ownership.
+    const originalStarter={x:starter.x,z:starter.z,yaw:starter.yaw};
+    const checkedStarter=starterSpot(p=>{
+      Object.assign(starter,{x:p.x,z:p.z,yaw:p.yaw});place(starter);
+      const side=starter.mesh.userData.doorSide,along=starter.mesh.userData.handleZ-.12;
+      const q=local(p.x,p.z,p.yaw,side*(starter.spec.width/2+.65),along);
+      return !fleet.some(o=>o!==starter&&intersects(starter,p.x,p.z,p.yaw,o,.5))&&
+        clearFoot(starter,q.x,q.z)&&canOpen(starter,side)&&!!landing(starter);
+    });
+    Object.assign(starter,checkedStarter||originalStarter);
+    if(checkedStarter){starter.driver=false;starter.occupant.visible=false;starter.starter=true;starter.mode="parked";starter.speed=0;}
+    starter.lastWheelPose={x:starter.x,z:starter.z,yaw:starter.yaw};place(starter);
 
     function local(x,z,yaw,side,along) {
       return {x:x+Math.cos(yaw)*side+Math.sin(yaw)*along,z:z-Math.sin(yaw)*side+Math.cos(yaw)*along};
@@ -998,6 +1011,7 @@
       }
       return true;
     }
+    let entryStatus=null;
     function beginEntry(v) {
       const side=v.mesh.userData.doorSide, handle=v.mesh.userData.handleZ;
       const outside=(gap,along) => local(v.x,v.z,v.yaw,side*(v.spec.width/2+gap),along);
@@ -1008,7 +1022,9 @@
       const path=entryPath(v,side,stance);
       const curbY=bus ? K.walkHeightAt(stance.x,stance.z) : v.mesh.position.y;
       const pullClear=!v.driver || [retreat,drop].every(p=>clearFoot(v,p.x,p.z,curbY));
-      if (!path || !canOpen(v,side) || !pullClear) {
+      const doorClear=canOpen(v,side);
+      entryStatus={model:v.modelId,path:!!path,doorClear,pullClear};
+      if (!path || !doorClear || !pullClear) {
         K.toast?.(L("차문을 열 공간이 필요합니다.","Leave room beside the door."));
         return;
       }
@@ -1503,7 +1519,7 @@
       v.speed=speed; collide(v,v.x,v.z,v.yaw,o,true); v.speed=previous;
     }
     K.vehicles={ cloneModel, setCabRiders, exitCab, clonePatrol: () => cloneModel("ioniq5police"), setSpecial, poseSpecial, setSharedCondition, resumeAmbientCar, reportedCrash, hurtSharedCar:(v,n)=>loseCondition(v,n,0,1), bodyPoint, hitBody, birdImpact, fleet, shuttle, shuttles, stops, get active() { return active || passenger; }, get passenger() { return passenger; }, get transition() { return transition; },
-      starter, starterNearby, prompt, interact, animateEntry, drive, occupiedAt, update, createPatrol, movePatrol, removePatrol, releasePlayer,
+      starter, starterNearby, get entryStatus(){return entryStatus;}, prompt, interact, animateEntry, drive, occupiedAt, update, createPatrol, movePatrol, removePatrol, releasePlayer,
       dispatchShuttle, shuttleDoorTime, setDoorOpen, canOpenDoor: v=>canOpen(v,v.mesh.userData.doorSide) };
     // If an abandoned car occupies a lane, move out and rejoin gradually.
     // A manoeuvre is checked against the mapped carriageway before it starts.
