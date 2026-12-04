@@ -70,6 +70,7 @@
     { id: "deadline", ev: "deadline", goal: 1, i: "✏️", t: ["마감 막기 한 판", "Play Deadline defense"] },
     { id: "maze", ev: "maze", goal: 1, i: "🔦", t: ["지하 강의동 탈출", "Escape the basement"] },
     { id: "chosung", ev: "chosung", goal: 1, i: "🔡", t: ["초성 퀴즈 한 판", "Play the Initials quiz"] },
+    { id: "todaypuzzle", ev: "todaypuzzle", goal: 1, i: "🧠", t: ["오늘의 퍼즐 다섯 다 풀기", "Solve all of today's puzzles"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
