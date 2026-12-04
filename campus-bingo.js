@@ -89,6 +89,7 @@
     { id: "simon", ev: "simon", goal: 1, i: "🎼", t: ["종탑 멜로디 한 판", "Play Bell tower melody"] },
     { id: "mancala", ev: "mancala", goal: 1, i: "🫘", t: ["콩알 만칼라 한 판", "Play Bean mancala"] },
     { id: "darts", ev: "darts", goal: 1, i: "🎯", t: ["축제 다트 한 판", "Play Festival darts"] },
+    { id: "skyline", ev: "skyline", goal: 1, i: "🏙️", t: ["캠퍼스 스카이라인 한 판", "Solve a Campus skyline"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },

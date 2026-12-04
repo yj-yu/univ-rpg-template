@@ -109,6 +109,7 @@
     { id: "simon15", icon: "🎼", t: ["절대 음감", "Perfect pitch"], d: ["종탑 멜로디 15음 따라 하기", "Follow 15 notes in Bell tower melody"], xp: 150, goal: 15, val: () => K.simon ? K.simon.state.best : 0 },
     { id: "mancalah", icon: "🫘", t: ["곳간 부자", "Full granary"], d: ["콩알 만칼라 어려움에서 이기기", "Beat the senior at Bean mancala on Hard"], xp: 150, goal: 1, val: () => K.mancala ? K.mancala.state.hard : 0 },
     { id: "darts250", icon: "🎯", t: ["부스 명사수", "Booth sharpshooter"], d: ["축제 다트 9발 250점", "Score 250 with 9 festival darts"], xp: 150, goal: 250, val: () => K.darts ? K.darts.state.best : 0 },
+    { id: "skyline5", icon: "🏙️", t: ["스카이라인 설계사", "Skyline planner"], d: ["캠퍼스 스카이라인 5x5 다섯 판", "Solve 5 Campus skyline puzzles at 5x5"], xp: 150, goal: 5, val: () => K.skyline ? K.skyline.state.w5 : 0 },
     { id: "gold5", icon: "🥇", t: ["금메달 다섯 개", "Five golds"], d: ["내 기록장에서 금메달 다섯 개", "Earn 5 gold medals in My records"], xp: 200, goal: 5, val: () => K.records && K.records.golds ? K.records.golds() : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
