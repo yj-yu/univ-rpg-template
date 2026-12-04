@@ -52,6 +52,9 @@
         // 무지개: 비가 막 그친 뒤 해가 있으면 해 반대쪽 42도 둘레에 옅은 일곱 빛 띠(uBow가 0이면 건너뛴다)
         "  if (uBow > 0.0) { float ba = acos(clamp(dot(d, -normalize(uSunDir)), -1.0, 1.0)); float bt = (ba - 0.69) / 0.045;",
         "   if (bt > 0.0 && bt < 1.0) { vec3 bc = clamp(abs(fract(vec3(0.0, 0.667, 0.333) + (1.0 - bt) * 0.75) * 6.0 - 3.0) - 1.0, 0.0, 1.0); c = mix(c, c + bc * 0.32, uBow * sin(bt * 3.14159) * smoothstep(0.0, 0.15, y)); } }",
+        // 지구 그림자와 비너스 띠: 해가 지평선 언저리일 때 해 반대쪽 지평선 위에 푸르스름한 그림자 띠, 그 위로 분홍 띠
+        "  if (uGlow > 0.0) { float aw = pow(max(dot(normalize(d.xz + 1e-4), -normalize(uSunDir.xz + 1e-4)), 0.0), 2.0) * uGlow; float sh = 1.0 - smoothstep(0.03, 0.09, y), belt = smoothstep(0.05, 0.1, y) * (1.0 - smoothstep(0.12, 0.26, y));",
+        "   c = mix(c, vec3(0.34, 0.38, 0.52), sh * aw * 0.45); c += vec3(0.26, 0.1, 0.15) * belt * aw * 0.6; }",
         // 구름: 하늘을 위쪽 평면에 펼쳐 놓고 잡음을 깐다. 지평선 가까이는 안개에 묻히게 흐린다
         "  vec2 uv = d.xz / (y + 0.12) * 1.6 + uCOff;",
         "  float th = 0.66 - uCover * 0.36; float cl = smoothstep(th, th + 0.2, fbm(uv)) * smoothstep(0.0, 0.25, y);",
