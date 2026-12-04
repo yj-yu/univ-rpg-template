@@ -2,7 +2,7 @@
    비, 눈은 캐릭터 둘레 입자(휴대폰 160개, 그 밖 360개, 그리기 호출 1번), 흐리면 해를 어둡게, 안개면 시야를 줄인다.
    시계(campus-clock.js)가 K.weather.light, K.weather.cloud를 읽어 하늘색과 햇빛에 섞는다. 위치는 campus.json origin.
    끄기: 주소에 ?weather=off. 자동 테스트(navigator.webdriver)에서는 ?weather=on 일 때만 받는다.
-   API: KRPG.weather {code, temp, feels(체감 기온), alert("cold" 한파, "heat" 폭염, "tropical" 열대야, ""), kind, windKmh, windDir(불어오는 방위각), light(0..1 햇빛 배율), cloud(0..1), cloudLow, cloudHigh(0..1, 모르면 null), vis(가시거리 m), sleet(진눈깨비), wet(0..1 땅 젖음), snow(0..1 눈 쌓임), frost(0..1 새벽 서리), soon(두 시간 안 비, 눈 소식 {kind, inH, prob}), haze(0..1 미세먼지, 황사), pm10, dust, label()} */
+   API: KRPG.weather {code, temp, feels(체감 기온), alert("cold" 한파, "heat" 폭염, "tropical" 열대야, ""), kind, windKmh, windDir(불어오는 방위각), light(0..1 햇빛 배율), cloud(0..1), cloudLow, cloudHigh(0..1, 모르면 null), vis(가시거리 m), hail(우박), sleet(진눈깨비), wet(0..1 땅 젖음), snow(0..1 눈 쌓임), frost(0..1 새벽 서리), soon(두 시간 안 비, 눈 소식 {kind, inH, prob}), haze(0..1 미세먼지, 황사), pm10, dust, label()} */
 (function () {
   "use strict";
   const K = window.KRPG, L = (a, b) => I18N.L(a, b);
@@ -115,12 +115,16 @@
       m.customProgramCacheKey = function () { return prevKey.call(this) + (roads ? "|snow-ground" : "|snow-roof"); }; m.needsUpdate = true;
     };
     let snowReady = false, wob = 0;
+    let hailT = 0, hailSaid = false;
     K.onFrame(function (dt) {
       const P = K.player; if (!P) return;
       const wet = W.kind === "rain" || W.kind === "snow";
       // 진눈깨비: 비인데 기온이 1.5°C 아래이거나 어는 비(코드 66, 67)면 빗줄기에 흰 알갱이가 섞인다
       W.sleet = W.kind === "rain" && ((Number.isFinite(W.temp) && W.temp <= 1.5) || W.code === 66 || W.code === 67);
-      drops.visible = (W.kind === "snow" || W.sleet) && !K.inside; streaks.visible = W.kind === "rain" && !K.inside;
+      W.hail = W.kind === "rain" && (W.code === 96 || W.code === 99); // 우박 동반 뇌우: 굵은 흰 알갱이가 섞이고 따닥따닥 소리
+      if (W.hail && !K.inside && (hailT -= dt) <= 0) { hailT = .08 + Math.random() * .25; K.audio?.blip?.(1800 + Math.random() * 1600, .02, "square", .012, -600);
+        if (!hailSaid) { hailSaid = true; K.toast?.(L("🧊 우박이 떨어져요! 잠깐 건물 안으로 피해요", "🧊 Hail! Duck into a building for a bit"), true); } }
+      drops.visible = (W.kind === "snow" || W.sleet || W.hail) && !K.inside; streaks.visible = W.kind === "rain" && !K.inside;
       W.wet = Math.max(0, Math.min(1, W.wet + (W.kind === "rain" ? dt / 60 : -dt / 180)));
       if (g0 && Math.abs(W.wet - wetShown) > .01) {
         wetShown = W.wet; gm.color.copy(g0.c).multiplyScalar(1 - .3 * W.wet); gm.roughness = g0.r - .4 * W.wet;
@@ -156,7 +160,7 @@
           // 이슬비(코드 51~57)는 성기고 옅게, 센 비와 뇌우는 짙게
           const drz = W.code >= 51 && W.code <= 57, heavy = [65, 67, 82, 95, 96, 99].includes(W.code);
           sGeo.setDrawRange(0, drz ? count : count * 2); sMat.opacity = drz ? .3 : heavy ? .58 : .42;
-          if (W.sleet) { drops.position.copy(streaks.position); mat.size = .07; mat.color.set(0xf4f8ff); geo.setDrawRange(0, count >> 1); geo.attributes.position.needsUpdate = true; }
+          if (W.sleet || W.hail) { drops.position.copy(streaks.position); mat.size = W.hail ? .12 : .07; mat.color.set(0xf4f8ff); geo.setDrawRange(0, W.hail ? (count / 3 | 0) : count >> 1); geo.attributes.position.needsUpdate = true; }
         }
       }
       const fog = W.kind === "fog";
