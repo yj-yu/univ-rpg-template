@@ -83,6 +83,7 @@
     { id: "parade20", icon: "🚩", t: ["홍보왕", "Recruiting star"], d: ["동아리 홍보 행렬 20점", "Score 20 in Club parade"], xp: 120, goal: 20, val: () => K.parade ? K.parade.state.best : 0 },
     { id: "sudoku10", icon: "🎒", t: ["정리의 달인", "Packing master"], d: ["가방 정리 스도쿠 열 판", "Solve 10 bag sudokus"], xp: 120, goal: 10, val: () => K.sudoku ? K.sudoku.state.w : 0 },
     { id: "trophy1", icon: "🏆", t: ["명문 동아리", "Famous club"], d: ["동아리방에 대회 트로피 들이기", "Put a contest trophy in your club room"], xp: 150, goal: 1, val: () => K.clubroom ? K.clubroom.state.own[5] : 0 },
+    { id: "frisbee12", icon: "🥏", t: ["원반 명사수", "Frisbee sharpshooter"], d: ["원반 던지기 12점", "Score 12 in Lawn frisbee"], xp: 120, goal: 12, val: () => K.frisbee ? K.frisbee.state.best : 0 },
     { id: "gold5", icon: "🥇", t: ["금메달 다섯 개", "Five golds"], d: ["내 기록장에서 금메달 다섯 개", "Earn 5 gold medals in My records"], xp: 200, goal: 5, val: () => K.records && K.records.golds ? K.records.golds() : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
