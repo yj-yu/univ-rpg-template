@@ -9,8 +9,8 @@
   const hm = h => { const m = Math.round(((h % 24) + 24) % 24 * 60); return (m / 60 | 0) + ":" + String(m % 60).padStart(2, "0"); };
   K.onBuilt(function () {
     let t = 0, prev = null;
-    K.onFrame(function (dt) {
-      if ((t += dt) < 1) return; t = 0;
+    K.onFrame(function (dt, end, wallDt) {
+      if ((t += wallDt || dt) < 1) return; t = 0; // 실제 시간으로 1초마다
       const st = K.clock?.sun, h = K.clock?.hour; if (!st || h == null) return;
       const p = prev; prev = h; if (p == null || h < p || h - p > .5) return; // 시계를 건너뛰거나 날이 바뀌면 다음부터
       let kind = ""; if (p < st.rise && h >= st.rise) kind = "rise"; else if (p < st.set && h >= st.set) kind = "set";
