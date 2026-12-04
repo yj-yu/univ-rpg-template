@@ -42,9 +42,10 @@
         "    lit = 0.035 + 0.965 * smoothstep(-0.06, 0.06, side - cos(6.2832 * ph) * sqrt(max(0.0, 1.0 - mvv * mvv))); }",
         "   float glow = (0.25 + 0.75 * (1.0 - cos(6.2832 * uPhase)) * 0.5) * smoothstep(-0.05, 0.1, uMoonDir.y);",
         // 은하수: 달빛이 약한 맑은 밤에만 하늘을 가로지르는 옅은 띠(별을 조금 더 촘촘히)
-        "   float gal = exp(-pow(dot(d, normalize(vec3(0.45, 0.35, -0.82))) / 0.16, 2.0)) * (1.0 - glow) * smoothstep(0.1, 0.4, y);",
+        "   float gal = exp(-pow(dot(d, uGal.xyz) / 0.16, 2.0)) * (1.0 - glow) * smoothstep(0.1, 0.4, y) * uGal.w;", // 은하수 띠 둘레 잔별(띠 자리는 아래 은하수와 같은 실제 은하 북극)
         "   if (gal > 0.01) { float gn = n2(d.xz * 18.0 + d.y * 7.0) * 0.6 + n2(d.zy * 41.0) * 0.4; c += vec3(0.08, 0.085, 0.115) * gal * gn * un; st = max(st, step(0.993, h(q)) * gal * un); }",
-        "   c += (vec3(0.92, 0.94, 1.0) * disk * lit * (0.82 + 0.18 * n2(d.xz * 900.0)) + vec3(0.55, 0.6, 0.75) * pow(max(m, 0.0), 260.0) * 0.18 * glow) * um; st *= 1.0 - disk;",
+        "   vec3 mcol = mix(vec3(1.0, 0.68, 0.38), vec3(0.92, 0.94, 1.0), smoothstep(0.02, 0.22, uMoonDir.y));", // 막 떠오르거나 질 때 달은 누렇게, 높이 오르면 희게
+        "   c += (mcol * disk * lit * (0.82 + 0.18 * n2(d.xz * 900.0)) + vec3(0.55, 0.6, 0.75) * pow(max(m, 0.0), 260.0) * 0.18 * glow) * um; st *= 1.0 - disk;",
         // 별똥별: 맑은 밤 가끔 하늘에 짧은 빛줄기가 긋는다(uMet.y가 0이면 건너뛴다). A에서 B로 가는 큰 원 위의 꼬리 달린 선분
         "   if (uMet.y > 0.0) { vec3 mn = normalize(cross(uMA, uMB)); vec3 mh = normalize(mix(uMA, uMB, uMet.x)), mt = normalize(mix(uMA, uMB, max(0.0, uMet.x - 0.3)));",
         "    float off = abs(dot(d, mn)); if (off < 0.004 && dot(cross(mt, d), mn) > 0.0 && dot(cross(d, mh), mn) > 0.0) { float a = acos(clamp(dot(mt, d), -1.0, 1.0)) / max(1e-4, acos(clamp(dot(mt, mh), -1.0, 1.0)));",
