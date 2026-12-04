@@ -74,6 +74,13 @@ def check(d):
         if f.get('find') and f['find'] not in fids: print(d, f.get('id'), '없는 find', f['find']); bad += 1
         if place(f.get('at')): fk += 1
         else: print(d, f.get('id'), '이야기 사람 자리 못 찾음', f.get('at'))
+    cl = T.get('clubs')
+    if cl is not None:
+        if not isinstance(cl, list) or len(cl) > 6: print(d, 'clubs는 6개까지 배열'); bad += 1
+        else:
+            for i, c in enumerate(cl):
+                if c and (not c.get('n') or not (c.get('en') or {}).get('n') or (c.get('d') and not c['en'].get('d'))): print(d, 'clubs', i, 'n, en 없음'); bad += 1
+            print(f"  {d} 동아리 {sum(1 for c in cl if c)}/6")
     if T.get('folks'): print(f"  {d} 이야기 사람 {fk}/{len(T['folks'])}")
     if fo < 6: print(d, '찾은 명물이 여섯보다 적음'); bad += 1
     return bad
