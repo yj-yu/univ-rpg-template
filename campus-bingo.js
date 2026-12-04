@@ -62,6 +62,7 @@
     { id: "lightsout", ev: "lightsout", goal: 1, i: "🌙", t: ["강의실 불 다 끄기", "Turn all the lights out"] },
     { id: "parade", ev: "parade", goal: 1, i: "🚩", t: ["동아리 홍보 행렬 한 판", "Lead a club parade"] },
     { id: "sudoku", ev: "sudoku", goal: 1, i: "🎒", t: ["가방 정리 스도쿠 한 판", "Solve a bag sudoku"] },
+    { id: "clubroom", ev: "clubroom", goal: 5, i: "🔥", t: ["동아리방 살림 다섯 개 들이기", "Furnish the club room 5 times"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
