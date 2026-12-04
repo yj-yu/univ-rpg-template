@@ -65,6 +65,7 @@
 | `campus-idcard.js` | 캠퍼스 학생증: 카메라를 잠깐 앞으로 돌려 얼굴을 찍고 학교 색 학생증 JPEG(여권 이름, 레벨과 칭호, 건물, 업적, 도감 %, 최고 기록, 바코드 무늬). 내려받기, 처음 +20 XP. K.idcard |
 | `campus-slidepuzzle.js` | 풍경 밀기 퍼즐: 지금 보이는 WebGL 화면을 정사각형으로 찍어 3x3 또는 4x4로 섞고(빈칸 무작위 이동이라 늘 풀림) 밀어서 맞춘다. 최고 수, 하루 첫 완성 XP(30, 80). 놀거리 미니게임 탭. K.slidepuzzle |
 | `campus-hoops.js` | 농구 골대: 시작 자리 가까운 빈 땅(건물, 길, 물 피함)에 골대 하나. 9m 안에서 🏀 단추나 U 키로 힘 막대, 다시 눌러 슛. 거리별 알맞은 속도(ideal)에 힘 0.5가 딱 맞고, 공이 림을 위에서 아래로 지나면 골. 하루 10골까지 XP, 연속 골 기록(업적 hoops5, 빙고 hoop). 그리기 호출 5번, 120m 밖 숨김. K.hoops |
+| `campus-memory.js` | 학식 짝맞추기: 4x4 카드(학식, 간식 8쌍) 기억력 놀이. 하루 첫 완성 XP(적게 뒤집을수록 더, 20~80), 최고 기록 갱신 때 코인 1개, 업적 memory10, 빙고 memory. DOM만 쓴다. K.memory |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
