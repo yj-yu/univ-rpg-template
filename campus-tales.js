@@ -37,7 +37,7 @@
     if (!at) return null;
     const D = K.D || {};
     if (at.near) { const re = rx(at.near), B = re && bestB(re); if (B) return { x: B.c[0], z: B.c[1], r: 12, B }; }
-    if (at.area) { const re = rx(at.area), a = re && (D.a || []).find(a => a.n && re.test(a.n)); if (a) return { x: cen(a.p)[0], z: cen(a.p)[1], r: 22 }; }
+    if (at.area) { const re = rx(at.area), a = re && (D.a || []).find(a => a.n && re.test(a.n)); if (a) return { x: cen(a.p)[0], z: cen(a.p)[1], r: 22, A: a }; }
     if (at.poi) { const re = rx(at.poi), p = re && (D.poi || []).find(p => p.n && re.test(p.n)); if (p) return { x: p.c[0], z: p.c[1], r: 15 }; }
     if (at.spot && K.spots && K.spots[at.spot]) { const c = K.spots[at.spot].c; if (c) return { x: c[0], z: c[1], r: 18 }; }
     if (Array.isArray(at.c)) return { x: at.c[0], z: at.c[1], r: 15 };
@@ -49,6 +49,11 @@
     const p = place(f.at, f.id); if (!p) return null;
     const r = rng(hash(SID + f.id));
     if (p.B && K.openSpot) { const q = K.openSpot(p.B, r, 3, 9); if (q) return q; }
+    // 연못, 호수 같은 물 면이면 가운데 말고 물가(꼭짓점에서 바깥으로 3m)
+    if (p.A && /water|pond|reservoir|basin|lake/.test(p.A.t || "") && p.A.p.length > 2) {
+      const v = p.A.p[Math.floor(r() * p.A.p.length)], dx = v[0] - p.x, dz = v[1] - p.z, m = Math.hypot(dx, dz) || 1;
+      return [v[0] + dx / m * 3, v[1] + dz / m * 3];
+    }
     for (let k = 0; k < 12; k++) {
       const a = r() * Math.PI * 2, d = k ? 3 + r() * 8 : 0, x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d;
       if (K.buildingAt && K.buildingAt(x, z, true)) continue;
