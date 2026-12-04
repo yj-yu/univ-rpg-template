@@ -62,6 +62,7 @@ def check(d):
         if f.get('id') in ids: print(d, '겹친 id', f.get('id')); bad += 1
         ids.add(f.get('id'))
         if not f.get('en') or not f['en'].get('n') or not f['en'].get('d'): print(d, f.get('id'), '명물 en 없음'); bad += 1
+        if f.get('h') and not (f.get('en') or {}).get('h'): print(d, f.get('id'), '명물 단서 h의 en 없음'); bad += 1
         if place(f.get('at')): fo += 1
         else: print(d, f.get('id'), '명물 자리 못 찾음', f.get('at'))
     print(f"  {d} 명물 {fo}/{len(T.get('finds', []))}")
@@ -70,6 +71,10 @@ def check(d):
     for f in T.get('folks', []):
         e = f.get('en') or {}
         if not f.get('lines') or len(e.get('lines', [])) != len(f['lines']) or not e.get('n') or (f.get('role') and not e.get('role')): print(d, f.get('id'), '이야기 사람 en(n, role, lines 같은 수) 없음'); bad += 1
+        if f.get('after'):
+            a = f['after'] if isinstance(f['after'], list) else [f['after']]; ea = e.get('after'); ea = ea if isinstance(ea, list) else [ea] if ea else []
+            if len(ea) != len(a): print(d, f.get('id'), '뒷얘기 after의 en(같은 수) 없음'); bad += 1
+            if not f.get('trail'): print(d, f.get('id'), 'after는 trail이 있어야 나옴'); bad += 1
         if f.get('trail') and f['trail'] not in tids: print(d, f.get('id'), '없는 trail', f['trail']); bad += 1
         if f.get('find') and f['find'] not in fids: print(d, f.get('id'), '없는 find', f['find']); bad += 1
         if place(f.get('at')): fk += 1
