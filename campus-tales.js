@@ -37,7 +37,7 @@
     if (!at) return null;
     const D = K.D || {};
     if (at.near) { const re = rx(at.near), B = re && bestB(re); if (B) return { x: B.c[0], z: B.c[1], r: 12, B }; }
-    if (at.area) { const re = rx(at.area), a = re && (D.a || []).find(a => a.n && re.test(a.n)); if (a) return { x: cen(a.p)[0], z: cen(a.p)[1], r: 22, A: a }; }
+    if (at.area) { const re = rx(at.area), a = re && (D.a || []).find(a => a.n && re.test(a.n)); if (a) { const o = cen(a.p), R = Math.max(...a.p.map(q => Math.hypot(q[0] - o[0], q[1] - o[1]))); return { x: o[0], z: o[1], r: Math.min(90, Math.max(18, R + 6)), A: a }; } }
     if (at.poi) { const re = rx(at.poi), p = re && (D.poi || []).find(p => p.n && re.test(p.n)); if (p) return { x: p.c[0], z: p.c[1], r: 15 }; }
     if (at.spot && K.spots && K.spots[at.spot]) { const c = K.spots[at.spot].c; if (c) return { x: c[0], z: c[1], r: 18 }; }
     if (Array.isArray(at.c)) return { x: at.c[0], z: at.c[1], r: 15 };
