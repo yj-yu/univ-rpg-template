@@ -808,7 +808,7 @@
     /* ---------- 15. 건물 둘레 포장(물받이 띠), 모서리 빗물 홈통, 길가 소화전 ---------- */
     {
       const AW_ = 1.1, AY = FY + .006, APC = new T.Color("#d3d0c8"), PLC = new T.Color("#8f8c86");
-      let aprons = 0, pipes = 0;
+      let aprons = 0, pipes = 0, gasN = 0;
       const nearB = (K.buildings || []).filter(B => near(B.c[0], B.c[1], LOW || MOB ? 360 : R)).sort((a, b) => Math.hypot(a.c[0] - SX, a.c[1] - SZ) - Math.hypot(b.c[0] - SX, b.c[1] - SZ)).slice(0, LOW ? 50 : 260);
       for (const B of nearB) {
         const p = B.p, n = p.length; if (!p || n < 3) continue;
@@ -844,7 +844,20 @@
           put(box(.16, .1, .32), "#8a8f93", [x, y, z, Math.atan2(vn[i][0], vn[i][1])], [0, .08, .12]);
           pipes++;
         }
+        // 가스 계량기와 노란 가스관: 가장 긴 변이 아닌 옆 변 하나(입구에서 떨어진 곳)
+        if (gasN < (LOW ? 12 : 90)) for (let j = 1; j < n; j++) {
+          const i = (li + j) % n, a = p[i], c = p[(i + 1) % n], Lg = Math.hypot(c[0] - a[0], c[1] - a[1]); if (Lg < 8) continue;
+          const t = .25 + ((i * 7) % 5) * .1, ex = en[i][0], ez = en[i][1], x = a[0] + (c[0] - a[0]) * t + ex * .2, z = a[1] + (c[1] - a[1]) * t + ez * .2;
+          if (bAt(x + ex * .3, z + ez * .3) || onOther(x, z, null, .3) || entrances.some(e => Math.hypot(e.x - x, e.z - z) < 6)) continue;
+          const W = [x, gY(x, z), z, Math.atan2(ex, ez)];
+          put(box(.5, .62, .26), "#a7acaf", W, [0, 1.05, .02]); put(box(.3, .16, .02), "#e8eef0", W, [0, 1.12, .16]);
+          put(cyl(.035, .035, 1, 6), "#e0b21c", W, [-.12, .37, .05], null, [1, .74, 1]);
+          put(cyl(.035, .035, 1, 6), "#e0b21c", W, [.14, 2.1, .05], null, [1, 1.5, 1]);
+          put(cyl(.035, .035, 1, 6), "#e0b21c", W, [.14 + .6, 2.85, .05], [0, 0, PI / 2], [1, 1.2, 1]);
+          gasN++; (K.gasMeters = K.gasMeters || []).push({ x, z, y: W[1], nx: ex, nz: ez }); break;
+        }
       }
+      stats.gas = gasN;
       // 소화전: 차도 가장자리 인도 위, 100m 남짓마다
       let hyd = 0; const hmax = LOW ? 10 : 50, hyds = [];
       for (const r of D.r || []) {
