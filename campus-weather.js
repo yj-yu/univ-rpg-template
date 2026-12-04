@@ -2,7 +2,7 @@
    비, 눈은 캐릭터 둘레 입자(휴대폰 160개, 그 밖 360개, 그리기 호출 1번), 흐리면 해를 어둡게, 안개면 시야를 줄인다.
    시계(campus-clock.js)가 K.weather.light, K.weather.cloud를 읽어 하늘색과 햇빛에 섞는다. 위치는 campus.json origin.
    끄기: 주소에 ?weather=off. 자동 테스트(navigator.webdriver)에서는 ?weather=on 일 때만 받는다.
-   API: KRPG.weather {code, temp, feels(체감 기온), uv(자외선 지수), alert("cold" 한파, "heat" 폭염, "tropical" 열대야, ""), kind, windKmh, windDir(불어오는 방위각), light(0..1 햇빛 배율), cloud(0..1), cloudLow, cloudHigh(0..1, 모르면 null), vis(가시거리 m), hail(우박), sleet(진눈깨비), wet(0..1 땅 젖음), snow(0..1 눈 쌓임), frost(0..1 새벽 서리), soon(두 시간 안 비, 눈 소식 {kind, inH, prob}), haze(0..1 미세먼지, 황사), pm10, dust, label()} */
+   API: KRPG.weather {code, temp, feels(체감 기온), uv(자외선 지수), alert("cold" 한파, "heat" 폭염, "tropical" 열대야, ""), kind, windKmh, windDir(불어오는 방위각), light(0..1 햇빛 배율), cloud(0..1), cloudLow, cloudHigh(0..1, 모르면 null), vis(가시거리 m), hail(우박), sunshower(여우비), sleet(진눈깨비), wet(0..1 땅 젖음), snow(0..1 눈 쌓임), frost(0..1 새벽 서리), soon(두 시간 안 비, 눈 소식 {kind, inH, prob}), haze(0..1 미세먼지, 황사), pm10, dust, label()} */
 (function () {
   "use strict";
   const K = window.KRPG, L = (a, b) => I18N.L(a, b);
@@ -36,6 +36,10 @@
         // 바람(km/h, 불어오는 방위각). 세기와 방향은 campus-wind.js가 KRPG.wind로 넘긴다
         W.windKmh = Number.isFinite(c.wind_speed_10m) ? c.wind_speed_10m : null; W.windDir = Number.isFinite(c.wind_direction_10m) ? c.wind_direction_10m : null;
         W.kind = SNOW.includes(W.code) ? "snow" : RAIN.includes(W.code) ? "rain" : [45, 48].includes(W.code) ? "fog" : W.cloud > .65 ? "cloudy" : W.cloud > .25 ? "partly" : "clear";
+        // 여우비: 비가 오는데 하늘이 반 넘게 열려 있다(약한 비, 소나기). 해가 떠 있으면 하루 한 번 알림
+        W.sunshower = W.kind === "rain" && W.cloud < .55 && ![65, 67, 82, 95, 96, 99].includes(W.code);
+        if (W.sunshower && (K.clock?.isDay ?? true)) { const key = (window.SCHOOL?.id || "campus") + ".foxrain", day = new Date().toDateString(); let last = ""; try { last = localStorage.getItem(key) || ""; } catch (e) {}
+          if (last !== day) { try { localStorage.setItem(key, day); } catch (e) {} K.toast?.(L("🌦 해가 났는데 비가 와요, 여우비예요. 해를 등지고 무지개를 찾아봐요", "🌦 Sun and rain at once, a sun shower. Turn your back to the sun and look for a rainbow")); } }
         W.light = 1 - W.cloud * .45 - (W.kind === "rain" || W.kind === "snow" ? .15 : 0);
         // 곧 올 비나 눈: 앞으로 두 시간 안에 강수 확률 60% 넘고 비, 눈 날씨 코드면 W.soon {kind, inH, prob}. 지금 이미 오면 없다
         // 자외선(지금 시각 UV 지수): 8 넘는 한낮이면 하루 한 번 알림
