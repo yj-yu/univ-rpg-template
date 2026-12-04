@@ -112,6 +112,12 @@
   function choose(b, ctx) {
     const F = (window.SCHOOL && window.SCHOOL.facades) || {};
     if (b.fs && IDX[b.fs] != null) return b.fs;
+    // OSM building:material 이 있으면 그대로
+    const MAT = { brick: "brick", glass: "glass", concrete: "ribbon", stone: "stone", granite: "stone", metal: "glass", plaster: "ribbon", cement_block: "ribbon" };
+    if (b.mat && MAT[b.mat]) return MAT[b.mat];
+    const bt = b.bt || "";
+    if (bt === "dormitory") return "dorm";
+    if (bt === "greenhouse") return "glass";
     if (b.in) {
       for (const [re, st] of F.names || []) { try { if (b.n && new RegExp(re).test(b.n)) return typeof st === "string" ? st : pick(st, ctx.r); } catch (e) {} }
       const k = b.k || "other";
@@ -125,7 +131,13 @@
       if (ctx.h > 28) return pick({ glass: .45, stone: .35, ribbon: .2 }, ctx.r);
       return pick(KIND[k] || KIND.other, ctx.r);
     }
-    // 캠퍼스 밖 동네
+    // 캠퍼스 밖 동네: OSM building 값이 있으면 먼저(한국 OSM 은 낮은 다세대도 apartments 로 붙이는 일이 많아 높이로 가른다)
+    if (/^(apartments|residential)$/.test(bt)) return ctx.h >= 18 ? "apt" : ctx.roadD < 22 && ctx.r < .4 ? "shop" : "villa";
+    if (/^(house|detached|semidetached_house|terrace|bungalow|farm|hut|cabin)$/.test(bt)) return "villa";
+    if (/^(commercial|retail|office|supermarket|kiosk)$/.test(bt)) return ctx.h >= 22 ? (ctx.r < .5 ? "glass" : "stone") : ctx.area > 2500 ? "ribbon" : "shop";
+    if (/^(school|university|college|kindergarten|industrial|warehouse|factory|manufacture|garage|garages|parking|sports_hall|train_station|transportation)$/.test(bt)) return ctx.r < .25 ? "brick" : "ribbon";
+    if (/^(church|chapel)$/.test(bt)) return ctx.r < .6 ? "brick" : "stone";
+    if (/^(hospital|government|public|civic|hotel|bank|courthouse|townhall|fire_station|police)$/.test(bt)) return ctx.h >= 25 && ctx.r < .4 ? "glass" : "stone";
     if (ctx.h >= 30) return ctx.long > 2.2 || ctx.r < .6 ? "apt" : "stone"; // 15층 넘는 판상형은 아파트
     if (ctx.h >= 20) return ctx.roadD < 30 ? (ctx.r < .6 ? "stone" : "shop") : ctx.long > 2.4 ? "apt" : (ctx.r < .5 ? "villa" : "shop");
     if (ctx.roadD < 22 && ctx.area > 70) return ctx.r < .8 ? "shop" : "villa"; // 큰길가는 1층 가게

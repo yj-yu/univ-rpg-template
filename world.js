@@ -149,7 +149,9 @@
       const cr = col.r, cg = col.g, cb = col.b, seed = Math.floor(r * 997) / 997;
       const bay = FK.bay(st) * (b.in ? [1, .9, 1.12][Math.floor(r * 31) % 3] : 1), fh = FK.floorH(st);
       // 경사 지붕: 캠퍼스 밖 작은 집과 빌라 중 직사각형에 가까운 것(일부는 평지붕 옥상으로 둔다)
-      const pitched = !b.in && ob && rect > .8 && area < 420 && (b.h || 8) <= 11 && (st === "villa") && r * 13 % 1 < (area < 160 ? .85 : .45);
+      // OSM roof:shape(rs) 가 박공, 모임지붕이면 캠퍼스 안이어도 얹는다. 단독주택(bt house)은 더 자주
+      const tagged = /^(gabled|hipped|pyramidal|half-hipped|gambrel|mansard|saltbox)$/.test(b.rs || ""), house = /^(house|detached|semidetached_house|bungalow|farm|hut|cabin)$/.test(b.bt || "");
+      const pitched = ob && rect > .72 && (tagged ? area < 3000 : !b.in && rect > .8 && area < 420 && (b.h || 8) <= 11 && st === "villa" && r * 13 % 1 < (house ? .95 : area < 160 ? .8 : .4));
       // 6m 넘는 건물(캠퍼스 밖은 휴대폰이 아닐 때만)은 지붕 가장자리에 낮은 난간(파라펫)을 같은 벽 메시에 덧붙인다(그리기 호출 그대로)
       const para = !pitched && (b.h || 8) >= 6 && (b.in || TIER !== "low") ? (b.in ? .7 : .9) : 0, pr = cr * .8, pg = cg * .8, pb = cb * .8;
       let run = 0;
@@ -168,9 +170,9 @@
       }
       if (pitched) { // 박공(긴 변 따라 용마루) 또는 모임지붕(정사각형에 가까우면)
         const { ux, uz } = ob, vx = -uz, vz = ux, o = .45; let u0 = ob.u0 - o, u1 = ob.u1 + o, v0 = ob.v0 - o, v1 = ob.v1 + o;
-        const along = sideA >= sideB, span = (along ? sideB : sideA), rise = Math.min(3.2, span * .32);
+        const along = sideA >= sideB, span = (along ? sideB : sideA), rise = Math.min(tagged ? 6 : 3.2, span * .32);
         const P = (u, v, y) => [u * ux + v * vx, y, u * uz + v * vz];
-        const yE = top, yR = top + rise, hip = Math.max(sideA, sideB) / Math.max(1, span) < 1.35;
+        const yE = top, yR = top + rise, hip = /hipped|pyramidal/.test(b.rs || "") || (!/gabled/.test(b.rs || "") && Math.max(sideA, sideB) / Math.max(1, span) < 1.35);
         col.set(PITCH[Math.floor(r * 53) % PITCH.length]);
         const tri = (A, B, C, cc) => { const e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
           let n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; const l = Math.hypot(...n) || 1; n = n.map(v => v / l); if (n[1] < 0) { n = n.map(v => -v); [B, C] = [C, B]; }
