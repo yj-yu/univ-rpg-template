@@ -24,7 +24,7 @@
       if (water(P.x, P.z) != null) return false;
       const [fx, fz] = facing(); return water(P.x + fx * 3, P.z + fz * 3) != null || water(P.x + fx * 5, P.z + fz * 5) != null;
     }
-    function ring(x, y, z, big) { const m = rings[ri++ % rings.length]; m.position.set(x, y + .02, z); m.userData.t = 0; m.userData.s = big ? 1.6 : 1; m.visible = true; }
+    function ring(x, y, z, big) { K.emit?.("splash", { x, z }); const m = rings[ri++ % rings.length]; m.position.set(x, y + .02, z); m.userData.t = 0; m.userData.s = big ? 1.6 : 1; m.visible = true; }
     function go() {
       if (!canThrow()) return false;
       const P = K.player.pos, [fx, fz] = facing(), sp = 11 + Math.random() * 3;
