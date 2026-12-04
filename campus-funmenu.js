@@ -1,6 +1,6 @@
 /* campus-funmenu.js: 🎮 놀거리 모음. 놀이 모듈이 아래 단추 줄에 하나씩 단추를 달면 휴대폰에서 줄이 너무 길어져서,
    놀이 단추는 여기 한 창에 모은다. 창에는 아이콘, 이름, 한 줄 설명, 오늘 상태(있으면)가 보인다.
-   다른 모듈보다 먼저 읽는다(index.html에서 campus-coins.js 앞). API: K.fun {add({id, icon, t, d, fn, badge, ok, cat}), open(tab), items} .
+   다른 모듈보다 먼저 읽는다(index.html에서 campus-coins.js 앞). API: K.fun {add({id, icon, t, d, fn, badge, ok, cat}), open(tab), items, before(창 열기 직전에 부를 함수 목록)} .
    위에 갈래 탭(전체, 오늘, 미니게임, 밖에서, 키우기). 배지(오늘 할 거리)가 있는 놀이가 앞에, 오늘 끝낸 놀이는 뒤에 온다. 모듈이 cat을 안 주면 아래 CAT 표를 따른다. 고른 탭은 "<학교id>.funtab"에 기억. */
 (function () {
   "use strict";
@@ -10,7 +10,9 @@
     arcade: "mini", band: "mini", sugang: "mini", fireworks: "out", fishing: "out", fourcut: "out", hoops: "out", kite: "out", plane: "out", cattreat: "grow", gacha: "grow", garden: "grow" };
   let tab = "all"; try { tab = localStorage.getItem(TKEY) || "all"; } catch (e) {}
   function add(it) { if (!it || !it.id || items.some(x => x.id === it.id)) return; items.push(it); }
+  const before = [];
   function open(t) {
+    for (const f of before) { try { f(); } catch (e) { console.warn(e); } } // 다른 모듈이 칸을 꾸밀 기회(추천 놀이 ⭐ 등)
     const card = document.getElementById("card"); if (!card) return;
     if (t && TABS.some(x => x[0] === t)) { tab = t; try { localStorage.setItem(TKEY, t); } catch (e) {} }
     card.innerHTML = `<h2>🎮 ${L("놀거리", "Things to do")}</h2><div class="pl-tabs" role="tablist"></div><div class="pl-list"></div><div class="row"></div>`;
@@ -47,5 +49,5 @@
     document.head.append(css);
     if (K.addButton) K.addButton("funmenu", "🎮", L("놀거리", "Play"), open);
   });
-  K.fun = { add, open, items };
+  K.fun = { add, open, items, before };
 })();
