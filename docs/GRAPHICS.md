@@ -33,3 +33,8 @@ KRPG.player.setLook(obj3d);   // 내 캐릭터 모양 바꾸기(발이 y=0, 앞�
 - 텍스처는 1024px 이하 JPEG. 거리뷰, 지도 앱 3D 화면을 본떠 만들지 않기(약관). 사진은 재사용 허가된 것만, 출처는 `docs/CREDITS.md`.
 - 일반 시야(데스크톱 700m, 휴대폰 450m) 안에서는 건물 부품을 숨기지 않기. LOD는 그 밖에서만.
 - 확인: `node tests/run.js tests/boot.js /tmp/out` 가 통과하고 스크린샷(`/tmp/out/*.png`)이 정상인지.
+
+## 건물 외벽 종류 (campus-facades.js, 2026-12-04)
+- `KRPG.facadeKit`이 건물마다 외벽 종류를 고른다: ribbon(콘크리트 띠창), brick(붉은 벽돌), glass(커튼월), dorm(기숙사), villa(빌라, 1층 필로티), shop(근생 상가, 층마다 간판), apt(아파트), stone(화강석). 무늬는 4x4 아틀라스 한 장, 셰이더가 정점 속성 `fsd`(종류, 씨앗)로 칸을 고르므로 그리기 호출은 그대로 2번.
+- 학교 설정 `SCHOOL.facades = { mix, kind, names: [[정규식, 종류]], tint, roof }`, OSM 건물 하나는 site.json overrides `"fs"`. 캠퍼스 밖은 높이, 면적, 큰길 거리로 고르고 작은 직사각형 빌라는 박공, 모임지붕을 얹는다. 평지붕 동네 옥상은 초록 방수 색.
+- 밤 창 불빛과 노을 반사는 무늬의 유리(b > r) 자리에서만, 간판(자홍 #ff00ff 자리)은 칸마다 다른 색. 결과 `KRPG.buildingStyles.count`, 건물마다 `KRPG.buildings[i].style`. 시험 `tests/facadetest.js`.
