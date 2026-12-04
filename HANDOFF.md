@@ -80,6 +80,7 @@
 | `campus-raceghost.js` | 달리기 유령: campus-race.js는 고치지 않고 K.race.active(run.t, run.mode)와 "race" 이벤트만 본다. 달리는 동안 0.2초마다 자리를 적고, 최고 기록이면 오늘 날짜:방식 키로 저장. 다시 달리면 반투명 캡슐이 그 길을 run.t에 맞춰 따라가고 위에 앞섬, 뒤짐 초를 보여 준다. 오늘 것만 남김. K.raceghost |
 | `campus-postcard.js` | 캠퍼스 엽서: 지금 화면을 3:2로 찍어 960x640 엽서(흰 테두리, 학교 이름, 60m 안 가장 가까운 건물 이름, 학교 색 날짜 소인, 내가 쓴 한 줄 40자)를 만들고 내려받기. 하루 첫 장 XP 25, 서로 다른 건물 수(업적 postcard5), 빙고 postcard. 기기 밖으로 보내지 않음. K.postcard |
 | `campus-cheer.js` | 응원 따라하기: 응원단장이 보여 주는 동작(📣 🙌 👏 💃) 순서를 기억해 누르기, 화살표, WASD로 따라 한다. 맞힐 때마다 하나씩 늘고 빨라짐. 최고 단계, 하루 첫 판 XP(최대 80), 5단계에서 🎉 감정표현. 업적 cheer8, 빙고 cheer. 창이 열린 동안만 화살표를 잡음. K.cheer |
+| `campus-whack.js` | 알림 두더지: 3x3 칸에 튀어나오는 시험 기간 알림(알람, 공지, 과제 마감, 단톡, 메일)을 30초 동안 눌러 끈다. ☕ 쉬는 시간, 🍀 장학금 소식은 누르면 -5. 콤보로 점수 늘어남. 하루 첫 판 XP(최대 70), 40점 넘으면 하루 코인 1. 업적 whack50, 빙고 whack. K.whack |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
