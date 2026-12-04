@@ -52,3 +52,5 @@ description: "새 대학 캠퍼스 RPG(*-rpg)를 univ-rpg-template으로 한 번
 ## 9. 기록
 - HANDOFF.md에 남은 일, 프로젝트 메모리 national-univ-rpg에 한 줄.
 - 사용자는 모든 승인을 미리 줬다. 묻지 말고 끝까지 진행한다.
+## 필수 복제 우선 검사 / Copy-first gate
+작업 전 저장소의 `docs/COPY-FIRST.md`를 읽는다. 이미 구현된 엔진 및 공용 기능의 원본 SHA, 복제 대상, 지역별 차이와 테스트를 기록한다. 접근 제한이나 구현 누락을 이유로 기존 기능을 새로 작성하지 않고 검증된 호환판과 최소 어댑터를 우선 사용한다.
