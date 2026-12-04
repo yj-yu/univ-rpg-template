@@ -55,6 +55,7 @@
     { id: "timetable", ev: "timetable", goal: 1, i: "🗓️", t: ["시간표 블록 한 판", "Play Timetable blocks"] },
     { id: "golf", ev: "golf", goal: 1, i: "⛳", t: ["잔디 퍼팅 완주", "Finish Lawn putting"] },
     { id: "pingpong", ev: "pingpong", goal: 1, i: "🏓", t: ["탁구 한 판", "Play ping-pong"] },
+    { id: "wordsearch", ev: "wordsearch", goal: 1, i: "📝", t: ["건물 이름 낱말 찾기", "Finish a word search"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
