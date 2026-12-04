@@ -260,3 +260,5 @@ Second actual input regression 47372997585 delivered E (act count 1), but no boa
 
 ## Shared character rig v2
 Fixed below-hip rotation pivot, added connected pelvis, ankle counterrotation and analytical stance/swing knee IK. Retained public rig API and movement/collision, adapted existing seated and landing choreography. JS syntax parsed in tool runtime. New numerical regression workflow pending; browser/vehicle/crowd QA and rollout are not yet confirmed. CC0 retargeting candidates documented in docs/CHARACTER-RIG.md; no external model import claimed.
+
+Rig numerical check: corrected torso yaw compensation sign. Evaluated the actual factory with vendored Three.js r160 in JS tool runtime; {"poses":975,"waist":1.1443916996305594e-16,"knee":1.1102230246251565e-16,"hip":0.10762032085561499,"minY":0.048663101604277836,"three":"160"}. Joint transforms pass tolerance. Full browser playtest not performed by this check.

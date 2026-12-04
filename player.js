@@ -128,7 +128,7 @@
     function leanAtWaist(r,pitch,twist=0){
       r.torso.rotation.set(pitch,twist,0,"YXZ");
       r.torso.position.set(0,.75*(1-Math.cos(pitch)),-.75*Math.sin(pitch));
-      r.torso.position.x=-r.torso.position.z*Math.sin(twist);
+      r.torso.position.x=r.torso.position.z*Math.sin(twist);
       r.torso.position.z*=Math.cos(twist);
     }
     K.humanSeatPose=(mesh,knee,stride=0)=>{
