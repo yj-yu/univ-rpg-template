@@ -422,3 +422,14 @@ test("hide treasure gives a direction hint only in the last minute", () => {
   s.tick(61000); b.send({ t: "social", kind: "sniff" });
   const m = b.messages.findLast(m => m.kind === "sniff"); assert.ok(Math.abs(Math.abs(m.dir) - Math.PI) < .02); // 보물은 남쪽(-z)
 });
+
+test("풍선 단계: 다 터뜨리면 띄운 사람만 10초 안에 다음 단계, 3단계에서 끝", () => {
+  const s=scene(), a=s.enter("가"), b=s.enter("나"); a.pose(0,0); b.pose(0,0);
+  const P=[[10,0],[20,0],[30,0],[40,0]], popAll=()=>P.forEach((q,i)=>{ b.pose(q[0],q[1]); b.send({t:"social",kind:"pop",i}); });
+  a.send({t:"social",kind:"balloons",pts:P}); assert.equal(b.latest("social").wave,1);
+  popAll(); let e=b.latest("social"); assert.deepEqual([e.done,e.more],[true,true]);
+  b.pose(0,0); b.send({t:"social",kind:"balloons",pts:P,wave:true}); assert.equal(a.latest("social").done,true); // 남은 못 부름
+  a.send({t:"social",kind:"balloons",pts:P,wave:true}); assert.deepEqual([b.latest("social").start,b.latest("social").wave],[true,2]);
+  popAll(); a.send({t:"social",kind:"balloons",pts:P,wave:true}); assert.equal(b.latest("social").wave,3);
+  popAll(); e=b.latest("social"); assert.deepEqual([e.done,!!e.more,e.by["나"]],[true,false,12]);
+});
