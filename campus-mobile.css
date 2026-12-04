@@ -135,8 +135,8 @@ body.mb-port #hud #coin-chip,body.mb-port #hud #hide-chip{top:calc(var(--gk-map-
 body.mb-port #hud #hide-chip{top:calc(var(--gk-map-bottom,270px) + 66px)}
 body.mb-port #hud #toasts{top:calc(var(--gk-map-bottom,270px) + 104px)}
 /* 가로 휴대폰: 놀이 단추는 주먹 왼쪽, 코인과 술래 칩은 오른쪽 지도 판 왼쪽 */
-body.mb-land #hoops-btn,body.mb-land #skipstone-btn,body.mb-land #snowroll-btn{right:calc(150px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-body.mb-land #hoops-meter{right:calc(212px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));height:96px}
+body.mb-land #hoops-btn,body.mb-land #skipstone-btn,body.mb-land #snowroll-btn{right:calc(150px + env(safe-area-inset-right,0px));bottom:calc(var(--hud-bar-h,56px) + 14px + env(safe-area-inset-bottom,0px))}
+body.mb-land #hoops-meter{right:calc(212px + env(safe-area-inset-right,0px));bottom:calc(var(--hud-bar-h,56px) + 10px + env(safe-area-inset-bottom,0px));height:96px}
 body.mb-land #hud #coin-chip,body.mb-land #hud #hide-chip{left:auto;right:calc(118px + env(safe-area-inset-right,0px));top:8px}
 body.mb-land #hud #hide-chip{top:44px}
 body.mb-land #hud #toasts{max-width:calc(100vw - 470px)}
