@@ -71,6 +71,7 @@
     { id: "guess4k", icon: "🗺️", t: ["걸어 다니는 지도", "Walking map"], d: ["어디서 찍었게? 4000점", "Score 4000 in Where was this?"], xp: 150, goal: 4000, val: () => K.guess ? K.guess.state.best : 0 },
     { id: "omok5", icon: "⚫", t: ["오목 고수", "Omok master"], d: ["동아리방 오목 다섯 번 이기기", "Win 5 games of omok"], xp: 150, goal: 5, val: () => K.omok ? K.omok.state.w : 0 },
     { id: "dodge30", icon: "🏐", t: ["피구왕", "Dodgeball ace"], d: ["운동장 피구 30점", "Score 30 in Field dodgeball"], xp: 120, goal: 30, val: () => K.dodge ? K.dodge.state.best : 0 },
+    { id: "flap20", icon: "🐦", t: ["캠퍼스 하늘길", "Campus skyway"], d: ["비둘기 날갯짓 20점", "Score 20 in Pigeon flap"], xp: 120, goal: 20, val: () => K.flap ? K.flap.state.best : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
     { id: "farmer10", icon: "🌱", t: ["캠퍼스 농부", "Campus farmer"], d: ["텃밭에서 열 번 거두기", "Harvest the garden 10 times"], xp: 150, goal: 10, val: () => K.garden ? K.garden.state.harvest : 0 },

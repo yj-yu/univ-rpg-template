@@ -48,6 +48,7 @@
     { id: "guess", ev: "guess", goal: 1, i: "🗺️", t: ["어디서 찍었게? 한 판", "Play Where was this?"] },
     { id: "omok", ev: "omok", goal: 1, i: "⚫", t: ["오목 한 판", "Play a game of omok"] },
     { id: "dodge", ev: "dodge", goal: 1, i: "🏐", t: ["운동장 피구 한 판", "Play Field dodgeball"] },
+    { id: "flap", ev: "flap", goal: 1, i: "🐦", t: ["비둘기 날갯짓 한 판", "Play Pigeon flap"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
