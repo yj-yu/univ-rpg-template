@@ -4,6 +4,18 @@
 
 이 저장소에 들어 있는 학교는 예시로 넣은 경북대 대구캠퍼스입니다. 같은 엔진을 쓰는 학교: 경북대, 부산대, 전남대, 전북대, 충남대, 강원대, 경상국립대, 충북대, 제주대(yj-yu/*-rpg).
 
+## 도시와 마을 만들기 / Build a city or neighborhood
+
+에타버스는 대학뿐 아니라 실제 마을과 도시를 같은 엔진으로 연결하는 오픈월드 프로젝트입니다. 새 세계를 만들거나 기존 세계를 이식할 때 [도시 제작 스킬](skills/add-city-rpg/SKILL.md), [실제 공간 재현 스킬](skills/real-world-reconstruction/SKILL.md), [에이전트 지침](AGENTS.md)을 먼저 읽으세요.
+
+- [용암동 설정 예제](examples/city-world.json): 실제 공개 지역 좌표와 기능 정책을 담은 확장 규격입니다.
+- `python3 tools/validate_world.py examples/city-world.json`으로 설정을 검사할 수 있습니다.
+- 도시 기능 플래그와 school.js 호환 어댑터의 연결은 개발 중입니다. 설정 파일만으로 도시가 자동 생성되는 것은 아닙니다.
+- 공용 엔진 개선은 템플릿에 기여하고, 지역별 지도와 콘텐츠는 각 세계에 유지합니다. [통합 허브](https://yj-yu.github.io/univ-rpg/)와 기존 여권 및 여행 규격을 사용합니다.
+- 새로운 세계를 배포하기 전에 자료 이용 조건, 실제 플레이, 모바일 성능과 지역별 안전 정책을 확인합니다.
+
+Cities and neighborhoods share the campus engine. The example manifest and validation tool are available now; runtime feature gating and automated city generation are not yet implemented. Read the linked agent skills before contributing.
+
 ## 새 학교 더하기
 
 1. GitHub에서 **Use this template**으로 `<학교>-rpg` 저장소를 만든다(Public).
