@@ -112,7 +112,7 @@ export class Room {
   ballDrop(why) {
     const b = this.ball; this.ball = null;
     const t = this.peers.get(b.to);
-    this.broadcast({ t: "social", kind: "ball", drop: true, by: b.to, name: t ? t.name : "", combo: b.combo, why, ids: [...b.ids].slice(0, 30) });
+    this.broadcast({ t: "social", kind: "ball", drop: true, by: b.to, name: t ? t.name : "", combo: b.combo, score: b.score, why, ids: [...b.ids].slice(0, 30) });
   }
   pollEnd() {
     const o = this.poll; this.poll = null;
@@ -380,14 +380,14 @@ export class Room {
         const t = this.peers.get(m.to);
         if (!t.pose || t.pose.vehicle || Math.hypot(t.pose.x - p.pose.x, t.pose.z - p.pose.z) > 20) return;
         p.nextThrow = now + 1000;
-        const b = this.ball || { combo: 0, ids: new Set() }; b.ids.add(p.id);
-        Object.assign(b, { holder: null, from: p.id, to: t.id, at: now }); this.ball = b;
+        const b = this.ball || { combo: 0, score: 0, ids: new Set() }; b.ids.add(p.id);
+        Object.assign(b, { holder: null, from: p.id, to: t.id, at: now, d: Math.hypot(t.pose.x - p.pose.x, t.pose.z - p.pose.z) }); this.ball = b;
         this.broadcast({ t: "social", kind: "ball", throw: true, from: p.id, fromName: p.name, to: t.id, toName: t.name, fx: p.pose.x, fz: p.pose.z, tx: t.pose.x, tz: t.pose.z, combo: b.combo });
       } else if (m.kind === "catch" && this.ball && this.ball.to === p.id) {
         const b = this.ball, dt = now - b.at;
         if (dt < 900) return; // 아직 날아오는 중
-        b.combo++; b.ids.add(p.id); b.holder = p.id; b.to = null; b.at = now;
-        this.broadcast({ t: "social", kind: "ball", caught: true, by: p.id, name: p.name, combo: b.combo });
+        b.combo++; b.score += 1 + Math.floor(b.d / 5); b.ids.add(p.id); b.holder = p.id; b.to = null; b.at = now; // 멀리 던진 공일수록 점수가 크다(5m마다 1점 더)
+        this.broadcast({ t: "social", kind: "ball", caught: true, by: p.id, name: p.name, combo: b.combo, score: b.score, d: Math.round(b.d) });
       } else if (m.kind === "pollStart" && !this.poll && now >= (p.nextPoll || 0) && this.players().length >= 2 && Array.isArray(m.opts) && m.opts.length >= 2 && m.opts.length <= 4
         && m.opts.every(o => o && typeof o.n === "string" && o.n.length && o.n.length <= 40 && typeof o.en === "string" && o.en.length <= 60 && onMap(o.x, o.z))) {
         // 어디로 갈까 투표: 20초 동안 한 사람 한 표(바꿀 수 있다). 끝나면 가장 많은 곳(같으면 제비뽑기)을 모두에게.

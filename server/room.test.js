@@ -396,7 +396,7 @@ test("catch ball chains catches within the window and drops on a miss", () => {
   a.send({ t: "social", kind: "throw", to: b.member.id });
   assert.ok(b.messages.findLast(m => m.kind === "ball").throw);
   b.send({ t: "social", kind: "catch" }); assert.equal(s.room.ball.combo, 0); // 너무 일찍
-  s.tick(1000); b.send({ t: "social", kind: "catch" }); assert.equal(a.messages.findLast(m => m.kind === "ball").combo, 1);
+  s.tick(1000); b.send({ t: "social", kind: "catch" }); assert.equal(a.messages.findLast(m => m.kind === "ball").combo, 1); assert.equal(a.messages.findLast(m => m.kind === "ball").score, 3); // 10m는 1+2점
   b.send({ t: "social", kind: "throw", to: a.member.id }); s.tick(2700);
   const d = c.messages.findLast(m => m.kind === "ball");
   assert.ok(d.drop); assert.equal(d.combo, 1); assert.equal(d.name, "가"); assert.equal(s.room.ball, null);
