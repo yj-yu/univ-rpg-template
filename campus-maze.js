@@ -25,7 +25,7 @@
     const exit = (N - 2) * N + N - 2, pool = far.filter(i => i !== exit), keys = new Set([pick(pool), pick(pool), pick(pool)]), bats = new Set([pick(pool), pick(pool)]);
     G = { lv, n, N, g, p: N + 1, exit, keys, bats, got: 0, vis: new Set([N + 1]), light: 0, moves: 0, over: false, t0: performance.now() }; look(); draw(); return G;
   }
-  const rad = () => G.light > 0 ? 4.5 : 2.6;
+  const rad = () => G.light > 0 ? 5.5 : 3.3;
   function look() { const { N, p } = G, px = p % N, py = Math.floor(p / N), R = Math.ceil(rad()); for (let y = py - R; y <= py + R; y++) for (let x = px - R; x <= px + R; x++) if (x >= 0 && y >= 0 && x < N && y < N && Math.hypot(x - px, y - py) <= rad()) G.vis.add(y * N + x); }
   function move(dx, dy) {
     if (!G || G.over) return false; const { N } = G, n = G.p + dy * N + dx; if (G.g[n]) return false;
