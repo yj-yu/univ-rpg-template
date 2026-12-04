@@ -371,7 +371,8 @@ test("word chain links last letters, allows initial sound rule, and ends after 2
   s.tick(900); b.send({ t: "social", kind: "wcSay", w: "스님" }); assert.equal(a.messages.findLast(m => m.kind === "wc").n, 1);
   s.tick(900); a.send({ t: "social", kind: "wcSay", w: "님비" }); s.tick(900); b.send({ t: "social", kind: "wcSay", w: "스님" });
   assert.equal(b.messages.findLast(m => m.kind === "wcNo").why, "used");
-  s.tick(19000); assert.ok(!a.messages.findLast(m => m.kind === "wc").done);
+  assert.equal(a.messages.findLast(m => m.kind === "wc").left, 19000); // 두 번째부터 0.5초씩 짧아진다
+  s.tick(18000); assert.ok(!a.messages.findLast(m => m.kind === "wc").done);
   s.tick(1500); const d = a.messages.findLast(m => m.kind === "wc");
   assert.ok(d.done); assert.equal(d.n, 2); assert.deepEqual(d.by, { 나: 1, 가: 1 });
 });

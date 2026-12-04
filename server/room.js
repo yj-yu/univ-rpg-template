@@ -408,9 +408,10 @@ export class Room {
         p.nextSay = now + 800;
         const w = wcWord(m.w), why = !w ? "bad" : this.wc.used.has(w) ? "used" : !wcHeads(this.wc.last).has(w[0]) ? "head" : "";
         if (why) { p.send({ t: "social", kind: "wcNo", w: typeof m.w === "string" ? m.w.slice(0, 14) : "", why }); return; }
-        const c = this.wc; c.used.add(w); c.last = w; c.n++; c.by[p.name] = (c.by[p.name] || 0) + 1; c.ids.add(p.id); c.until = now + 20000;
+        const c = this.wc; c.used.add(w); c.last = w; c.n++; c.by[p.name] = (c.by[p.name] || 0) + 1; c.ids.add(p.id);
+        const span = Math.max(10000, 20000 - c.n * 500); c.until = now + span; // 길어질수록 1개에 0.5초씩 빨라진다(10초까지)
         if (c.used.size > 300) return this.wcEnd();
-        this.broadcast({ t: "social", kind: "wc", w, id: p.id, name: p.name, n: c.n, left: 20000 });
+        this.broadcast({ t: "social", kind: "wc", w, id: p.id, name: p.name, n: c.n, left: span });
       } else if (m.kind === "oxStart" && p.pose && !p.pose.vehicle && onMap(p.pose.x, p.pose.z) && !this.ox && this.players().length >= 2
         && (this.oxSet ? this.oxSet.by === p.id && m.series : now >= (p.nextOx || 0))
         && typeof m.ok === "boolean" && m.q && m.real && [m.q.t, m.q.en, m.real.t, m.real.en].every(v => typeof v === "string" && v.length > 0 && v.length <= 300)) {
