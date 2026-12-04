@@ -414,3 +414,11 @@ test("golden bell OX series keeps the circles, knocks out wrong answers and ends
   assert.deepEqual(d.alive, []); assert.ok(d.final); assert.equal(s.room.oxSet, null); // 비는 틀렸고 씨는 이미 탈락
   ask(true); assert.equal(s.room.ox, null); // 끝난 뒤 바로 또 열 수 없다(45초)
 });
+
+test("hide treasure gives a direction hint only in the last minute", () => {
+  const s = scene(), a = s.enter("숨김"), b = s.enter("찾기"); a.pose(0, 0); b.pose(0, 50);
+  a.send({ t: "social", kind: "hideStart" }); a.pose(100, 100);
+  b.send({ t: "social", kind: "sniff" }); assert.equal(b.messages.findLast(m => m.kind === "sniff").dir, undefined);
+  s.tick(61000); b.send({ t: "social", kind: "sniff" });
+  const m = b.messages.findLast(m => m.kind === "sniff"); assert.ok(Math.abs(Math.abs(m.dir) - Math.PI) < .02); // 보물은 남쪽(-z)
+});

@@ -433,7 +433,11 @@ export class Room {
         if (d <= 3) {
           const h = this.peers.get(this.treasure.by); this.treasure = null;
           this.broadcast({ t: "social", kind: "hide", found: true, id: p.id, name: p.name, by: h ? h.id : "", byName: h ? h.name : "", left: 0 });
-        } else p.send({ t: "social", kind: "sniff", lvl: d < 12 ? 4 : d < 30 ? 3 : d < 60 ? 2 : d < 120 ? 1 : 0 });
+        } else {
+          // 1분이 지나면(남은 1분) 방향 힌트: 찾는 사람에서 보물 쪽 각도(라디안, atan2(dx, dz)). 자리는 여전히 안 준다.
+          const hint = this.treasure.until - now <= 60000 ? Math.round(Math.atan2(this.treasure.x - p.pose.x, this.treasure.z - p.pose.z) * 100) / 100 : undefined;
+          p.send({ t: "social", kind: "sniff", lvl: d < 12 ? 4 : d < 30 ? 3 : d < 60 ? 2 : d < 120 ? 1 : 0, dir: hint });
+        }
       } else if (m.kind === "ping" && onMap(m.x, m.z) && now >= (p.nextPing || 0)) {
         p.nextPing = now + 8000;
         this.broadcast({ t: "social", kind: "ping", id: p.id, name: p.name, x: Math.round(m.x * 10) / 10, z: Math.round(m.z * 10) / 10 }, p);
