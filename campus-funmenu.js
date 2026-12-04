@@ -9,6 +9,9 @@
   const CAT = { advent: "daily", bingo: "daily", fortune: "daily", photohunt: "daily", quiz: "daily", race: "daily", riddle: "daily", plogging: "daily",
     arcade: "mini", band: "mini", sugang: "mini", fireworks: "out", fishing: "out", fourcut: "out", hoops: "out", kite: "out", plane: "out", cattreat: "grow", gacha: "grow", garden: "grow" };
   let tab = "all"; try { tab = localStorage.getItem(TKEY) || "all"; } catch (e) {}
+  // 아직 한 번도 안 열어 본 놀이에 '새로' 표시. 이 기능이 처음 돌 때 이미 있던 놀이는 본 것으로 친다(그 뒤 새로 생긴 놀이만 표시).
+  const SKEY = window.SCHOOL.id + ".funseen"; let seen = null; try { seen = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) {}
+  const saveSeen = () => { try { localStorage.setItem(SKEY, JSON.stringify(seen)); } catch (e) {} };
   function add(it) { if (!it || !it.id || items.some(x => x.id === it.id)) return; items.push(it); }
   const before = [];
   function open(t) {
@@ -24,6 +27,7 @@
       b.textContent = `${L(ko, en)} ${n}`; b.onclick = () => open(id); tabs.append(b);
     }
     const list = card.querySelector(".pl-list");
+    if (!seen && (!K.funlazy || K.funlazy.done)) { seen = items.map(x => x.id); saveSeen(); }
     // 오늘 할 거리(배지가 있는 것)를 앞으로, 끝난 것(끝, 완료, ✓)은 뒤로, 나머지는 넣은 순서대로
     const bd = it => { try { return it.badge ? it.badge() || "" : ""; } catch (e) { return ""; } };
     const rank = b => !b ? 1 : /끝|완료|✓|✔|done|Done|Finished|Complete/.test(b) ? 2 : 0;
@@ -38,14 +42,15 @@
       tx.append(n, d);
       b.append(i, tx);
       if (badge) { const g = document.createElement("em"); g.className = "pl-b"; g.textContent = badge; b.append(g); }
-      b.onclick = () => { K.closeCard(); it.fn(); }; list.append(b);
+      if (seen && !seen.includes(it.id)) { const nw = document.createElement("em"); nw.className = "pl-new"; nw.textContent = L("새로", "New"); n.append(nw); }
+      b.onclick = () => { if (seen && !seen.includes(it.id)) { seen.push(it.id); saveSeen(); } K.closeCard(); it.fn(); }; list.append(b);
     }
     const c = document.createElement("button"); c.type = "button"; c.id = "c-close"; c.textContent = L("닫기", "Close"); c.onclick = () => K.closeCard(); card.querySelector(".row").append(c);
     card.hidden = false;
   }
   K.onBuilt(() => {
     const css = document.createElement("style");
-    css.textContent = ".pl-tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 2px;scrollbar-width:none}#hud #card .pl-tab,.pl-tab{flex:none;min-height:0;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font-size:12.5px;box-shadow:none}#hud #card .pl-tab.on{background:#ffd447;color:#1a1a1a;border-color:#ffd447;font-weight:700}.pl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:8px 0;max-height:58vh;overflow:auto}#hud #card .pl-it,.pl-it{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:inherit;font:inherit;cursor:pointer;box-shadow:none}#hud #card .pl-it:hover{background:rgba(255,255,255,.15)}.pl-i{font-size:24px;line-height:1;flex:none}.pl-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.pl-tx b{font-size:14px}.pl-tx small{font-size:11.5px;opacity:.8;line-height:1.3}.pl-b{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;background:#ffd447;color:#1a1a1a;font-weight:700;flex:none}";
+    css.textContent = ".pl-tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 2px;scrollbar-width:none}#hud #card .pl-tab,.pl-tab{flex:none;min-height:0;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font-size:12.5px;box-shadow:none}#hud #card .pl-tab.on{background:#ffd447;color:#1a1a1a;border-color:#ffd447;font-weight:700}.pl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin:8px 0;max-height:58vh;overflow:auto}#hud #card .pl-it,.pl-it{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:inherit;font:inherit;cursor:pointer;box-shadow:none}#hud #card .pl-it:hover{background:rgba(255,255,255,.15)}.pl-i{font-size:24px;line-height:1;flex:none}.pl-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.pl-tx b{font-size:14px}.pl-tx small{font-size:11.5px;opacity:.8;line-height:1.3}.pl-new{font-style:normal;font-size:10px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px;background:#e0533c;color:#fff;vertical-align:1px}.pl-b{font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;background:#ffd447;color:#1a1a1a;font-weight:700;flex:none}";
     document.head.append(css);
     if (K.addButton) K.addButton("funmenu", "🎮", L("놀거리", "Play"), open);
   });
