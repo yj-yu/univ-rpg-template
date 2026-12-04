@@ -105,7 +105,7 @@
 | `campus-funlazy.js` | 카드 미니게임 늦게 받기: memory, 2048, cook, spotdiff, typing, cheer, whack, stack, guess, omok, flap, sweeper, reflex, bricks는 index.html에 없고 이 파일의 LIST로 세계가 선 뒤 쉬는 틈에 붙인다(첫 화면 내려받기 줄이기). 붙인 뒤 K.onBuilt는 바로 실행으로 바뀐다. 새 카드 놀이도 LIST에. 테스트는 K.funlazy.done을 기다린다. K.funlazy |
 | `campus-records.js` | 내 기록장: 미니게임 20가지의 내 최고 기록을 한 창에(다른 사람과 비교 없음). 칸을 누르면 그 놀이를 연다. 기록 있는 놀이 10, 20개에 한 번씩 XP. 새 미니게임은 DEF에 [놀거리 id, 모듈, 값, 단위]를, MEDAL에 [동, 은, 금, 낮을수록?] 기준을 더한다. 메달은 처음 딸 때 XP(10, 25, 60), 15초마다 확인해 한 번에 묶어 알림. 업적 gold5. K.records |
 | `campus-picks.js` | 오늘의 추천 놀이: 날짜로 미니게임 셋을 골라(모두 같은 셋) 놀거리 '오늘' 탭에. 각 모듈 이벤트(hoop, memory, g2048, cook, rope, spotdiff, typing, bubbles, cheer, whack, stack, slide, band, arcade, sugang)로 세고, 셋 다 하면 하루 한 번 XP 60, 코인 2. 새 미니게임은 POOL에 [이벤트, 놀거리 id]를 더한다. 업적 picks7. K.picks |
-| `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
+| `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 2026-12-04: 이름, 설명으로 찾는 칸(영어도), 🎲 뭐 하지?(보이는 것 중 아무거나 하나 열기). |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
 ## 지도 메모
