@@ -36,5 +36,5 @@ KRPG.player.setLook(obj3d);   // 내 캐릭터 모양 바꾸기(발이 y=0, 앞�
 
 ## 건물 외벽 종류 (campus-facades.js, 2026-12-04)
 - `KRPG.facadeKit`이 건물마다 외벽 종류를 고른다: ribbon(콘크리트 띠창), brick(붉은 벽돌), glass(커튼월), dorm(기숙사), villa(빌라, 1층 필로티), shop(근생 상가, 층마다 간판), apt(아파트), stone(화강석). 무늬는 4x4 아틀라스 한 장, 셰이더가 정점 속성 `fsd`(종류, 씨앗)로 칸을 고르므로 그리기 호출은 그대로 2번.
-- 학교 설정 `SCHOOL.facades = { mix, kind, names: [[정규식, 종류]], tint, roof }`, OSM 건물 하나는 site.json overrides `"fs"`. 캠퍼스 밖은 높이, 면적, 큰길 거리로 고르고 작은 직사각형 빌라는 박공, 모임지붕을 얹는다. 평지붕 동네 옥상은 초록 방수 색.
+- 학교 설정 `SCHOOL.facades = { mix, kind, names: [[정규식, 종류]], tint, roof, brick }`(brick은 벽돌 자체 색, 노란 벽돌처럼 tint 곱하기로 안 나오는 색), OSM 건물 하나는 site.json overrides `"fs"`. 캠퍼스 밖은 높이, 면적, 큰길 거리로 고르고 작은 직사각형 빌라는 박공, 모임지붕을 얹는다. 평지붕 동네 옥상은 초록 방수 색.
 - 밤 창 불빛과 노을 반사는 무늬의 유리(b > r) 자리에서만, 간판(자홍 #ff00ff 자리)은 칸마다 다른 색. 결과 `KRPG.buildingStyles.count`, 건물마다 `KRPG.buildings[i].style`. 시험 `tests/facadetest.js`.

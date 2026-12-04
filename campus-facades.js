@@ -6,6 +6,7 @@
        kind: {dorm:"dorm", library:"glass"},   kind(lecture lab dorm food library club admin other)별 종류 또는 섞기
        names: [["본관|대학본부","stone"], ["도서관","glass"]],  건물 이름 정규식 -> 종류(앞에서부터 처음 맞는 것)
        tint: {brick:"#b06048"},                종류별 기본 색(정점 색, 무늬에 곱함)
+       brick: "#c9a45c",                       캠퍼스 벽돌 자체 색(노란 벽돌, 밤색 벽돌처럼 곱하기로 안 되는 색). 아틀라스를 그릴 때 쓴다
        roof: "green" }                         캠퍼스 밖 평지붕 색 기본(green 초록 방수 페인트, gray)
    OSM 건물 하나만 고치려면 tools/site.json overrides 에 "fs":"glass" 를 둔다(campus.json 건물의 fs).
    캠퍼스 밖 건물은 크기와 높이, 큰길과의 거리로 집(경사 지붕), 빌라, 상가, 아파트, 사무동을 고른다.
@@ -82,8 +83,10 @@
     tile(0, () => { R(0, 0, 256, 256, "#d9d6cf"); grain(700, .035); R(0, 66, 256, 112, "#5c6873"); for (let i = 0; i < 4; i++) { glass(i * 64 + 4, 70, 58, 104); R(i * 64, 70, 4, 104, "#b9bdc1"); } R(0, 70, 256, 4, "#b9bdc1"); R(0, 104, 256, 4, "#b9bdc1"); sill(0, 178, 256); slab("#cdc9c1", 226); for (let i = 0; i < 256; i += 64) R(i, 190, 2, 36, "rgba(0,0,0,.08)"); });
     tile(1, () => { R(0, 0, 256, 256, "#cfccc4"); grain(600, .04); R(0, 40, 256, 200, "#4e5a64"); for (let i = 0; i < 4; i++) { glass(i * 64 + 5, 46, 54, 194, true); R(i * 64, 40, 5, 200, "#a9afb5"); } R(0, 40, 256, 5, "#a9afb5"); R(0, 120, 256, 4, "#a9afb5"); R(0, 0, 256, 34, "#c4c0b8"); R(0, 30, 256, 6, "rgba(0,0,0,.2)"); R(0, 244, 256, 12, "#8d8b86"); });
     // 1 brick: 붉은 벽돌, 콘크리트 인방과 창턱 있는 펀치 창
-    tile(2, () => { bricks(0, 256, "#a5533d"); R(52, 46, 152, 12, "#d8d4cb"); frameWin(60, 62, 136, 112, { transom: true, frame: "#e2e0da" }); sill(54, 178, 148); R(0, 230, 256, 8, "#cfc8bc"); R(0, 238, 256, 3, "rgba(0,0,0,.18)"); });
-    tile(3, () => { bricks(0, 256, "#9d4c37"); R(40, 30, 176, 12, "#d8d4cb"); frameWin(48, 46, 160, 160, { transom: true, frame: "#e2e0da" }); R(0, 214, 256, 42, "#a19c94"); for (let i = 0; i < 256; i += 64) R(i, 214, 2, 42, "rgba(0,0,0,.18)"); R(0, 214, 256, 3, "rgba(255,255,255,.3)"); });
+    const BRK = ((window.SCHOOL && window.SCHOOL.facades) || {}).brick;
+    const dim = (h, k) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * k).toString(16).padStart(2, "0")).join("");
+    tile(2, () => { bricks(0, 256, BRK || "#a5533d"); R(52, 46, 152, 12, "#d8d4cb"); frameWin(60, 62, 136, 112, { transom: true, frame: "#e2e0da" }); sill(54, 178, 148); R(0, 230, 256, 8, "#cfc8bc"); R(0, 238, 256, 3, "rgba(0,0,0,.18)"); });
+    tile(3, () => { bricks(0, 256, BRK ? dim(BRK, .94) : "#9d4c37"); R(40, 30, 176, 12, "#d8d4cb"); frameWin(48, 46, 160, 160, { transom: true, frame: "#e2e0da" }); R(0, 214, 256, 42, "#a19c94"); for (let i = 0; i < 256; i += 64) R(i, 214, 2, 42, "rgba(0,0,0,.18)"); R(0, 214, 256, 3, "rgba(255,255,255,.3)"); });
     // 2 glass: 유리 커튼월, 세로 멀리언과 층 사이 불투명 패널
     tile(4, () => { glass(0, 0, 256, 256, true); R(0, 0, 256, 8, "#3a4652"); R(0, 206, 256, 50, "#3c4a56"); R(0, 206, 256, 3, "#8e979f"); for (const m of [0, 128]) R(m, 0, 6, 256, "#8e979f"); R(0, 70, 256, 3, "#7f8890"); });
     tile(5, () => { glass(0, 0, 256, 256); R(0, 0, 256, 14, "#56626c"); for (const m of [0, 64, 128, 192]) R(m, 0, 5, 256, "#9aa3aa"); R(0, 60, 256, 4, "#9aa3aa"); x.fillStyle = "rgba(255,226,170,.18)"; x.fillRect(0, 64, 256, 192); R(96, 120, 64, 136, "#7f9fc0"); R(96, 120, 64, 4, "#cfd5da"); R(126, 120, 4, 136, "#cfd5da"); R(0, 248, 256, 8, "#7a7f84"); });
