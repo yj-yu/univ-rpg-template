@@ -68,6 +68,7 @@
 | `campus-memory.js` | 학식 짝맞추기: 4x4 카드(학식, 간식 8쌍) 기억력 놀이. 하루 첫 완성 XP(적게 뒤집을수록 더, 20~80), 최고 기록 갱신 때 코인 1개, 업적 memory10, 빙고 memory. DOM만 쓴다. K.memory |
 | `campus-2048.js` | 학점 쌓기: 2048식 4x4 퍼즐, 칸 이름이 출석부터 기말, B, A, A+, 장학금, 졸업. 창이 열려 있을 때 화살표, WASD 캡처, 휴대폰은 판 위 밀기. 하루 한 번 점수 XP(최대 80), 처음 A+면 코인 3개, 업적 aplus, 빙고 g2048. K.g2048 |
 | `campus-timecapsule.js` | 타임캡슐: 놀거리에서 쪽지(80자)를 지금 자리에 묻고 7일(실제 날짜) 뒤 그 자리에서 E로 연다. 최대 5개, 은빛 캡슐 InstancedMesh 하나(80m 밖 숨김). 열면 지난 날수만큼 XP(최대 150)와 코인 2개, 업적 capsule1. 쪽지는 이 기기 localStorage에만. K.capsule |
+| `campus-cook.js` | 학식 배식 알바: 45초 동안 줄 선 손님(최대 3명) 주문대로 반찬 2~3개를 식판에 담는다(단추나 1~6 키, 순서 상관없음, 틀리면 식판 비움). 기다림 막대, 연속 보너스. 하루 첫 판 XP(최대 80), 10그릇이면 코인 2개, 업적 cook10, 빙고 cook. start({fast})는 시험용. K.cook |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
