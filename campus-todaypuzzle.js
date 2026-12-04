@@ -1,6 +1,6 @@
 /* campus-todaypuzzle.js: 오늘의 퍼즐. 날짜로 정한 같은 판(모든 사람이 같은 문제)을 다섯 가지 퍼즐(스도쿠, 전선 잇기, 미로 탈출, 불 끄기, 숫자야구)로 낸다.
    이 창에서 연 판을 풀면 하나에 XP 15, 다섯 다 풀면 XP 40과 코인 1(하루 한 번). 순위는 없다. 판은 각 모듈의 start(seed)를 그대로 쓰고,
-   풀었는지는 그 모듈 이벤트가 올 때 지금 판이 이 창에서 연 판(game 객체가 같음)인지로 본다. 저장 "<학교id>.todaypuzzle" {day, done:[], all} .
+   풀었는지는 그 모듈 이벤트가 올 때 지금 판이 이 창에서 연 판(game 객체가 같음)인지로 본다. 저장 "<학교id>.todaypuzzle" {day, done:[], all, allN(다 푼 날 수)} .
    API: K.todaypuzzle {open(), play(id), seed(), LIST, state} . */
 (function () {
   "use strict";
@@ -26,7 +26,7 @@
   LIST.forEach(([id, mod, ev, , ko, en, , ok]) => K.on(ev, e => {
     fresh(); const m = K[mod]; if (!m || !live[id] || m.game !== live[id] || !ok(e) || st.done.includes(id)) return; live[id] = null;
     st.done.push(id); K.rpg.addXP(15, L("오늘의 퍼즐", "Today's puzzles")); let msg = L(`🧠 오늘의 퍼즐 ${st.done.length}/${LIST.length} (${ko}) +15 XP`, `🧠 Today's puzzles ${st.done.length}/${LIST.length} (${en}) +15 XP`);
-    if (st.done.length >= LIST.length && st.all !== today()) { st.all = today(); K.rpg.addXP(40, L("오늘의 퍼즐", "Today's puzzles")); if (K.gacha) K.gacha.give(1); msg = L("🧠 오늘의 퍼즐 다섯 다 풀었다! +40 XP, 코인 1", "🧠 All of today's puzzles solved! +40 XP, 1 coin"); K.emit("todaypuzzle", { all: true }); }
+    if (st.done.length >= LIST.length && st.all !== today()) { st.all = today(); st.allN = (st.allN || 0) + 1; K.rpg.addXP(40, L("오늘의 퍼즐", "Today's puzzles")); if (K.gacha) K.gacha.give(1); msg = L("🧠 오늘의 퍼즐 다섯 다 풀었다! +40 XP, 코인 1", "🧠 All of today's puzzles solved! +40 XP, 1 coin"); K.emit("todaypuzzle", { all: true }); }
     save(); setTimeout(() => K.toast(msg, st.done.length >= LIST.length), 1600);
   }));
   function open() {
