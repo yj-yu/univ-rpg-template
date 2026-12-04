@@ -88,6 +88,7 @@
 | `campus-flap.js` | 비둘기 날갯짓: 눌러서(스페이스) 날갯짓하며 가로등 사이 틈을 지나는 캔버스 2D 놀이. 🍞 2점, 하늘색은 K.clock.hour. 하루 첫 판 XP(최대 60), 15점이면 하루 코인 1. 창이 열린 동안만 스페이스를 잡음. 업적 flap20, 빙고 flap, 추천 놀이 POOL. K.flap |
 | `campus-sweeper.js` | 비 온 뒤 잔디밭: 9x9 지뢰찾기(물웅덩이 10개). 첫 칸과 둘레는 언제나 안전. 깃발은 모드 단추, 길게 누르기, 오른쪽 클릭. 하루 첫 성공 XP 70, 최고 시간. 업적 sweeper5, 빙고 sweeper, 추천 놀이 POOL. K.sweeper |
 | `campus-reflex.js` | 종소리 반응: 빨강에서 1.2~3.8초 뒤 초록으로 바뀌면 누르기(스페이스), 다섯 번 평균 ms. 먼저 누르면 그 회 다시. 하루 첫 판 XP(15~60, 빠를수록), 평균 250ms 안이면 하루 코인 1. 업적 reflex250, 빙고 reflex, 추천 POOL, 기록장 DEF. K.reflex |
+| `campus-bricks.js` | 과제 벽돌깨기: 7x5 할 일 벽돌(과제, 퀴즈, 보고서, 발표, 점수 다름) 벽돌깨기. 공 셋, ☕ 떨어지면 9초 막대 넓어짐, 다 깨면 다음 판(맨 윗줄 두 번 맞아야). 끌기, 화살표, A, D, 스페이스 발사. 충돌은 작은 걸음으로 나눔. 하루 첫 판 XP(최대 70), 300점이면 하루 코인 1. 업적 bricks500, 빙고 bricks, 추천 POOL, 기록장 DEF. K.bricks |
 | `campus-records.js` | 내 기록장: 미니게임 20가지의 내 최고 기록을 한 창에(다른 사람과 비교 없음). 칸을 누르면 그 놀이를 연다. 기록 있는 놀이 10, 20개에 한 번씩 XP. 새 미니게임은 DEF에 [놀거리 id, 모듈, 값, 단위]를 더한다. K.records |
 | `campus-picks.js` | 오늘의 추천 놀이: 날짜로 미니게임 셋을 골라(모두 같은 셋) 놀거리 '오늘' 탭에. 각 모듈 이벤트(hoop, memory, g2048, cook, rope, spotdiff, typing, bubbles, cheer, whack, stack, slide, band, arcade, sugang)로 세고, 셋 다 하면 하루 한 번 XP 60, 코인 2. 새 미니게임은 POOL에 [이벤트, 놀거리 id]를 더한다. 업적 picks7. K.picks |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
