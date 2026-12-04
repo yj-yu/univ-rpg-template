@@ -80,7 +80,6 @@
     { id: "pingpong5", icon: "🏓", t: ["탁구 동아리 에이스", "Ping-pong ace"], d: ["탁구 동아리 다섯 번 이기기", "Win 5 ping-pong games"], xp: 120, goal: 5, val: () => K.pingpong ? K.pingpong.state.w : 0 },
     { id: "sokoban6", icon: "📦", t: ["강의실 정리 반장", "Classroom tidier"], d: ["책상 밀기 여섯 판 모두", "Clear all 6 desk push levels"], xp: 150, goal: 6, val: () => K.sokoban ? K.sokoban.state.cleared.length : 0 },
     { id: "lights10", icon: "🌙", t: ["마지막 퇴근자", "Last one out"], d: ["강의실 불 끄기 열 번", "Clear Lights out 10 times"], xp: 120, goal: 10, val: () => K.lightsout ? K.lightsout.state.w : 0 },
-    { id: "parade20", icon: "🚩", t: ["홍보왕", "Recruiting star"], d: ["동아리 홍보 행렬 20점", "Score 20 in Club parade"], xp: 120, goal: 20, val: () => K.parade ? K.parade.state.best : 0 },
     { id: "sudoku10", icon: "🎒", t: ["정리의 달인", "Packing master"], d: ["가방 정리 스도쿠 열 판", "Solve 10 bag sudokus"], xp: 120, goal: 10, val: () => K.sudoku ? K.sudoku.state.w : 0 },
     { id: "trophy1", icon: "🏆", t: ["명문 동아리", "Famous club"], d: ["동아리방에 대회 트로피 들이기", "Put a contest trophy in your club room"], xp: 150, goal: 1, val: () => K.clubroom ? K.clubroom.state.own[5] : 0 },
     { id: "frisbee12", icon: "🥏", t: ["원반 명사수", "Frisbee sharpshooter"], d: ["원반 던지기 12점", "Score 12 in Lawn frisbee"], xp: 120, goal: 12, val: () => K.frisbee ? K.frisbee.state.best : 0 },

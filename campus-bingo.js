@@ -60,7 +60,6 @@
     { id: "nonogram", ev: "nonogram", goal: 1, i: "🔲", t: ["네모 그림 하나 맞추기", "Solve a picture logic"] },
     { id: "sokoban", ev: "sokoban", goal: 1, i: "📦", t: ["책상 밀기 한 판", "Clear a desk push level"] },
     { id: "lightsout", ev: "lightsout", goal: 1, i: "🌙", t: ["강의실 불 다 끄기", "Turn all the lights out"] },
-    { id: "parade", ev: "parade", goal: 1, i: "🚩", t: ["동아리 홍보 행렬 한 판", "Lead a club parade"] },
     { id: "sudoku", ev: "sudoku", goal: 1, i: "🎒", t: ["가방 정리 스도쿠 한 판", "Solve a bag sudoku"] },
     { id: "clubroom", ev: "clubroom", goal: 5, i: "🔥", t: ["동아리방 살림 다섯 개 들이기", "Furnish the club room 5 times"] },
     { id: "frisbee", ev: "frisbee", goal: 1, i: "🥏", t: ["원반 던지기 한 판", "Play lawn frisbee"] },
