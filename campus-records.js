@@ -87,5 +87,5 @@
     evs.forEach(ev => K.on(ev, () => setTimeout(() => { try { reward(rows()); chip(); } catch (e) {} }, 50)));
   });
   const golds = () => Object.keys(st.medals || {}).filter(k => k.endsWith("2")).length;
-  K.records = { rows, open, medal, MEDAL, golds, get state() { return st; } };
+  K.records = { rows, open, medal, MEDAL, golds, goal: goalText, get state() { return st; } };
 })();
