@@ -84,6 +84,7 @@
 | `campus-stack.js` | 전공책 쌓기: 좌우로 오가는 책을 눌러(스페이스) 떨어뜨려 쌓는 탑 쌓기. 삐져나온 부분은 잘리고, 딱 맞추면 완벽 콤보(3번째부터 폭 회복). 높이가 점수, 하루 첫 판 XP(최대 60), 20층이면 하루 코인 1. 캔버스 2D 하나. 창이 열린 동안만 스페이스를 잡음. 업적 stack25, 빙고 stack. K.stack |
 | `campus-guess.js` | 어디서 찍었게?: 캠퍼스 안 건물 근처 빈 땅에서 임시 카메라로 풍경을 한 번 찍어 보여 주고, 건물 윤곽 2D 지도에서 그 자리를 눌러 맞힌다. 다섯 판, 판마다 1000*exp(-거리/120). 정답과 내 자리를 선으로 보여 줌. 하루 첫 판 XP(최대 90), 4000점 넘으면 하루 코인 2. 업적 guess4k, 빙고 guess, 추천 놀이 POOL. K.guess |
 | `campus-omok.js` | 동아리방 오목: 11x11 판에서 컴퓨터 선배와 오목(흑 먼저, 금수 없음). 선배는 빈칸마다 공격, 수비 점수(열린 4, 3, 2)를 매겨 고른다. 쉬움은 가끔 수비를 덜 봄. 하루 첫 승 XP(쉬움 30, 보통 80), 보통 첫 승 코인 2. 업적 omok5, 빙고 omok, 추천 놀이 POOL. K.omok |
+| `campus-dodge.js` | 운동장 피구: 시작 자리 둘레 18m 원 밖에서 30초 동안 공이 날아온다. 낮은 공은 점프, 높은 공은 비켜서 피하고 세 번 맞으면 끝. 원 밖으로 나가면 멈춤. 공 InstancedMesh 하나, 원 Line 하나. 칩 #dodge-chip(widgettest W에 있음). 하루 첫 판 XP(최대 70), 25점이면 하루 코인 1. 업적 dodge30, 빙고 dodge, 추천 놀이 POOL. K.dodge |
 | `campus-picks.js` | 오늘의 추천 놀이: 날짜로 미니게임 셋을 골라(모두 같은 셋) 놀거리 '오늘' 탭에. 각 모듈 이벤트(hoop, memory, g2048, cook, rope, spotdiff, typing, bubbles, cheer, whack, stack, slide, band, arcade, sugang)로 세고, 셋 다 하면 하루 한 번 XP 60, 코인 2. 새 미니게임은 POOL에 [이벤트, 놀거리 id]를 더한다. 업적 picks7. K.picks |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
