@@ -23,7 +23,7 @@
   // 기능 id → 갈래. 여기 없는 새 기능은 놀거리로 간다.
   const MAP = {
     funmenu: "play", race: "play", fishing: "play", kite: "play", fireworks: "play", snowball: "play", riddle: "play",
-    photohunt: "play", bingo: "play", nupzuki: "play",
+    photohunt: "play", bingo: "play", nupzuki: "play", arcade: "play", goose: "play",
     online: "together", chat: "together", social: "together", notes: "together", gallery: "together",
     role: "me", style: "me", achieve: "me", photo: "me", travel: "me", daily: "me",
     audio: "settings", season: "settings"
