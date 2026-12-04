@@ -82,6 +82,7 @@
     { id: "bowling", ev: "bowling", goal: 1, i: "🎳", t: ["페트병 볼링 한 판", "Play a game of bottle bowling"] },
     { id: "wordle", ev: "wordle", goal: 1, i: "🔠", t: ["낱말 맞히기 한 판", "Play the campus word guess"] },
     { id: "cardgolf", ev: "cardgolf", goal: 1, i: "🃏", t: ["카드 골프 한 판", "Play a round of Card golf"] },
+    { id: "connect4", ev: "connect4", goal: 1, i: "🧳", t: ["사물함 사목 한 판", "Play a game of Locker four"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
