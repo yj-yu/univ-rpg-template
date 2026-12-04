@@ -344,12 +344,12 @@ export class Room {
         // 깃발 경주: 부른 사람이 고른 건물 앞(x, z)까지 먼저 가기. 2분. 도착은 서버가 자리(pose)로 확인한다.
         p.nextDash = now + 30000;
         const label = Array.from(String(m.label || "").replace(/[\p{C}<>]/gu, "").trim()).slice(0, 30).join("");
-        this.dash = { x: Math.round(m.x * 10) / 10, z: Math.round(m.z * 10) / 10, label, until: now + 120000, done: [] };
+        this.dash = { x: Math.round(m.x * 10) / 10, z: Math.round(m.z * 10) / 10, label, until: now + 120000, at: now, done: [] };
         this.broadcast({ t: "social", kind: "dash", id: p.id, name: p.name, x: this.dash.x, z: this.dash.z, label, left: 120000 });
       } else if (m.kind === "dashDone" && this.dashOn(now) && p.pose && !this.dash.done.includes(p.id)) {
         if (Math.hypot(p.pose.x - this.dash.x, p.pose.z - this.dash.z) > 8) return;
         this.dash.done.push(p.id);
-        this.broadcast({ t: "social", kind: "dashRank", id: p.id, name: p.name, n: this.dash.done.length, left: this.dash.until - now });
+        this.broadcast({ t: "social", kind: "dashRank", id: p.id, name: p.name, n: this.dash.done.length, ms: now - (this.dash.at || now), left: this.dash.until - now });
       } else if (m.kind === "balloons" && p.pose && Array.isArray(m.pts) && !this.balloonOn(now)
         && (m.wave && this.balloonNext ? this.balloonNext.by === p.id && now < this.balloonNext.wait : now >= (p.nextBalloon || 0))) {
         // 풍선 모으기(협동): 부른 사람 둘레 150m 안에 풍선 4~8개, 3분 안에 방 사람 모두가 힘을 합쳐 다 터뜨리기.
