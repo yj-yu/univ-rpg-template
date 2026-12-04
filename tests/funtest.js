@@ -56,7 +56,7 @@ module.exports = async ({ browser, base, out }) => {
     { const p = K.soccer && K.soccer.pitches[0]; if (p) { P.x = p.cx; P.z = p.cz; } K.kite.toggle(); const W = K.wind || { dx: 1, dz: 0 }; for (let i = 0; i < 30; i++) { P.x -= W.dx * .5; P.z -= W.dz * .5; await wait(70); } o.kite = Math.round(K.kite.alt); o.kiteOn = K.kite.on; }
     // 수수께끼 지도: 펴 보고 답 건물마다 옆에 서기
     K.riddle.open(); o.rdQ = (document.querySelector("#card .rd-q") || {}).textContent; K.closeCard();
-    for (let i = 0; i < 4 && K.riddle.target; i++) { const B = K.riddle.target, q = B.p[0]; P.x = q[0] + (q[0] - B.c[0]) * .1; P.z = q[1] + (q[1] - B.c[1]) * .1; await wait(900); }
+    for (let i = 0; i < 4 && K.riddle.target; i++) { const B = K.riddle.target, q = B.p[0]; P.x = q[0] + (q[0] - B.c[0]) * .1; P.z = q[1] + (q[1] - B.c[1]) * .1; for (let k = 0; k < 10 && K.riddle.target === B; k++) { await wait(150); K.riddle.check(); } }
     o.riddle = K.riddle.state.done;
     // 어드벤트 달력: 12월이면(아니면 건너뜀) 트리 옆에서 오늘 칸 열기
     o.vend = -1; if (K.streetVend && K.streetVend.length) { const v = K.streetVend[0]; P.x = v.x + v.nx * .8; P.z = v.z + v.nz * .8; await wait(200); K.gacha.give(5); o.vendNear = K.vending.near() != null ? 1 : 0; o.vend = K.vending.buy('coffee') ? 1 : 0; o.vendSpeed = K.speedMul; K.vending.open(); o.vendGrid = document.querySelectorAll('#card .vd').length; K.closeCard(); }

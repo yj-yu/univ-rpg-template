@@ -59,7 +59,7 @@
     { id: "relic8", icon: "🧲", t: ["캠퍼스 고고학자", "Campus archaeologist"], d: ["땅속 물건 여덟 가지 파내기", "Dig up 8 kinds of buried finds"], xp: 150, goal: 8, val: () => K.detector ? Object.keys(K.detector.state.got).length : 0 },
     { id: "rope30", icon: "🪢", t: ["줄넘기 서른 번", "Thirty skips"], d: ["줄넘기 한 판에 30번", "Skip 30 times in one go"], xp: 120, goal: 30, val: () => K.jumprope ? K.jumprope.state.best : 0 },
     { id: "clubs6", icon: "🎪", t: ["동아리 순례자", "Club hopper"], d: ["동아리 박람회 도장 여섯 개 한 주에", "Get all six club fair stamps in a week"], xp: 100, goal: 1, val: () => K.clubfair && K.clubfair.state.done ? 1 : 0 },
-    { id: "marble16", icon: "🎲", t: ["보드판 완주", "Full lap of the board"], d: ["캠퍼스 마블 하루 판에서 열여섯 칸 다 밟기", "Land on all 16 squares in one day of the board game"], xp: 100, goal: 16, val: () => K.marble ? K.marble.state.seen.length : 0 },
+    { id: "marble16", icon: "🎴", t: ["보드판 완주", "Full lap of the board"], d: ["캠퍼스 마블 하루 판에서 열여섯 칸 다 밟기", "Land on all 16 squares in one day of the board game"], xp: 100, goal: 16, val: () => K.marble ? K.marble.state.seen.length : 0 },
     { id: "eagleeye", icon: "🔎", t: ["매의 눈", "Eagle eye"], d: ["다른 그림 찾기를 한 번도 안 틀리고", "Clear spot the difference without a miss"], xp: 100, goal: 1, val: () => st.n.spotperfect || 0 },
     { id: "typist", icon: "⌨️", t: ["손이 빠른 학생", "Fast fingers"], d: ["과제 마감 타자 분당 150타", "Hit 150 chars a minute in deadline typing"], xp: 100, goal: 150, val: () => K.typing ? K.typing.state.best : 0 },
     { id: "bubble30", icon: "🫧", t: ["방울 사냥꾼", "Bubble hunter"], d: ["비눗방울 한 판에 30점", "Score 30 in one round of bubbles"], xp: 100, goal: 30, val: () => K.bubbles ? K.bubbles.state.best : 0 },
