@@ -227,3 +227,12 @@
 - 채팅 빠른 말(.cc-quick): 휴대폰에서 글자 없이 다섯 마디. 쪽지가 있는 캠퍼스에 들어오면 한 번 "쪽지 N장" 알림.
 - /presence에 `plaza`(캠퍼스별 광장 방 인원, 친구끼리 방은 안 셈). 허브 카드에 "👥 광장에 N명, 같이 들어가기"(`?room=plaza&autojoin=1`).
 - 서버를 다른 저장소 화면으로 시험: `STATIC_ROOT=<폴더> node server/index.js`(KAIST 소셜 시험이 쓴다).
+
+## 갈래 줄: 모든 학교 같은 화면 틀(2026-12-04, campus-dock.js/.css)
+- 서울대 관악 RPG 화면을 기준으로 아래 행동 줄을 큰 갈래로만 둔다: 메뉴, 지도, 퀘스트, 🎮 놀거리, 👥 함께, 🎒 내 생활, ⚙️ 설정. 데스크톱과 휴대폰이 같은 7칸이다.
+- 갈래를 누르면 판이 뜬다(데스크톱은 단추 위, 휴대폰은 아래 판). `K.addButton`으로 붙는 기능 단추는 줄에 붙자마자 자기 갈래 판으로 옮겨진다. 단추 그대로 옮기므로 배지, 숨김, 아이콘 바뀜이 그대로 살고, 판 안 배지가 있으면 갈래 단추에 점이 뜬다.
+- 갈래 표는 campus-dock.js의 MAP. 표에 없는 새 기능은 놀거리로 간다. 다른 갈래로 보내려면 `K.dock.assign(id, "together")`.
+- 놀거리 판은 놀거리 창(campus-funmenu.js, K.fun)의 탭을 바로 여는 칸과 '오늘 할 거리'(배지 있는 놀이, 즐겨찾기)를 보여 준다.
+- 판에 칸 더하기: `K.dock.section("settings", 제목, (grid, mk) => grid.append(mk(id, 아이콘, 이름, fn)))`. 휴대폰 칸(배터리, 전체 화면, 앱 설치)은 campus-mobile.js가 이걸로 설정 갈래에 넣는다(예전 ⋯ 판 대신).
+- 학교마다 다르게(school.js, 선택): `SCHOOL.ui = { pin: ["fishing"], cats: {id: 갈래}, accent: "school" }`. pin은 학교 대표 기능 둘까지 줄에 바로 꺼내 둔다(K.addButton 단추나 K.fun 항목 id). accent "school"이면 강조색이 학교 색. 학교 색(SCHOOL.colors.main)은 상태판과 줄, 판 위 테두리에, 상징물(SCHOOL.mascot.emoji)은 상태판 머리에 저절로 쓰인다.
+- 시험 tests/docktest.js(데스크톱, 휴대폰), tests/mobiletest.js도 갈래 줄 기준으로 바꿈.
