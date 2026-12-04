@@ -27,7 +27,8 @@ def engine_files():
             if rel == '.' and (f in SCHOOL_FILES or f.endswith('.md')): continue
             if rel == '.' and not re.search(r'\.(js|css)$', f): continue
             out.append(p)
-    out += ['.github/workflows/pages.yml', '.gitignore'] + ENGINE_EXTRA
+    # 검사 워크플로는 템플릿에서만 돌도록 if가 걸려 있다(학교에서는 건너뜀). 학교 사본도 같은 판으로 맞춘다.
+    out += ['.github/workflows/pages.yml', '.github/workflows/vehicle-entry.yml', '.github/workflows/character-rig.yml', '.gitignore'] + ENGINE_EXTRA
     return sorted(set(out))
 
 
