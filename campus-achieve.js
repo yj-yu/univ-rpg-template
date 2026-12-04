@@ -91,6 +91,7 @@
     { id: "maze10", icon: "🔦", t: ["정전 따위", "Power cut? No problem"], d: ["지하 강의동 열 번 탈출", "Escape the basement 10 times"], xp: 120, goal: 10, val: () => K.maze ? K.maze.state.w : 0 },
     { id: "chosung5", icon: "🔡", t: ["초성 달인", "Initials ace"], d: ["초성 퀴즈 다섯 문제 모두 맞히기", "Get all 5 right in the Initials quiz"], xp: 120, goal: 1, val: () => K.chosung && K.chosung.state.coin ? 1 : 0 },
     { id: "tiles10", icon: "🗄️", t: ["정리 정돈", "Neat and tidy"], d: ["사물함 정리 열 번", "Sort the locker 10 times"], xp: 120, goal: 10, val: () => K.tiles ? K.tiles.state.w : 0 },
+    { id: "hanoi5", icon: "🗼", t: ["사서의 손놀림", "Librarian hands"], d: ["5권 책탑을 최소 31번에 옮기기", "Move the 5-book tower in the minimum 31 moves"], xp: 150, goal: 1, val: () => K.hanoi && K.hanoi.state.best5 === 31 ? 1 : 0 },
     { id: "gold5", icon: "🥇", t: ["금메달 다섯 개", "Five golds"], d: ["내 기록장에서 금메달 다섯 개", "Earn 5 gold medals in My records"], xp: 200, goal: 5, val: () => K.records && K.records.golds ? K.records.golds() : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
