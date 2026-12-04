@@ -320,6 +320,16 @@ export class Room {
         const by = {}; for (const id of this.balloon.popped) if (id) { const who = this.peers.get(id); const nm = who ? who.name : "?"; by[nm] = (by[nm] || 0) + 1; }
         this.broadcast(this.balloonMsg(now, { pop: m.i, id: p.id, name: p.name, done: all, by: all ? by : undefined }));
         if (all) this.balloon = null;
+      } else if (m.kind === "rps" && typeof m.to === "string" && this.peers.has(m.to) && m.to !== p.id && Number.isInteger(m.c) && m.c >= 0 && m.c <= 2) {
+        // 가위바위보: 먼저 낸 사람의 손은 서버만 안다. 상대가 20초 안에 내면 둘에게만 결과.
+        const t = this.peers.get(m.to);
+        if (t.rps && t.rps.to === p.id && now < t.rps.until) {
+          const done = { t: "social", kind: "rps", done: true, a: { id: t.id, name: t.name, c: t.rps.c }, b: { id: p.id, name: p.name, c: m.c } };
+          t.rps = null; p.rps = null; t.send(done); p.send(done);
+        } else if (now >= (p.nextRps || 0)) {
+          p.nextRps = now + 3000; p.rps = { to: t.id, c: m.c, until: now + 20000 };
+          t.send({ t: "social", kind: "rps", ask: true, id: p.id, name: p.name });
+        }
       } else if (m.kind === "oxStart" && p.pose && !p.pose.vehicle && onMap(p.pose.x, p.pose.z) && !this.ox && now >= (p.nextOx || 0) && this.players().length >= 2
         && typeof m.ok === "boolean" && m.q && m.real && [m.q.t, m.q.en, m.real.t, m.real.en].every(v => typeof v === "string" && v.length > 0 && v.length <= 300)) {
         // 다 같이 OX 퀴즈: 출제자 둘레에 O, X 동그라미. 15초 뒤 선 자리로 채점. 답은 끝날 때만 보낸다.

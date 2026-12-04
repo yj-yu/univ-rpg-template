@@ -346,3 +346,17 @@ test("together OX quiz judges where people stand and hides the answer until the 
   assert.equal(s.room.ox, null);
   a.send({ t: "social", kind: "oxStart", q, real: q, ok: true }); assert.equal(s.room.ox, null); // 45초 간격
 });
+
+test("rock paper scissors keeps the first hand secret and tells only the two players", () => {
+  const s = scene(), a = s.enter("가"), b = s.enter("나"), c = s.enter("다");
+  a.send({ t: "social", kind: "rps", to: b.member.id, c: 0 });
+  const ask = b.messages.findLast(m => m.kind === "rps");
+  assert.ok(ask.ask); assert.equal(ask.c, undefined);
+  b.send({ t: "social", kind: "rps", to: a.member.id, c: 1 });
+  const done = a.messages.findLast(m => m.kind === "rps");
+  assert.ok(done.done); assert.equal(done.a.c, 0); assert.equal(done.b.c, 1);
+  assert.ok(b.messages.findLast(m => m.kind === "rps").done);
+  assert.ok(!c.messages.some(m => m.kind === "rps"));
+  a.send({ t: "social", kind: "rps", to: b.member.id, c: 2 }); // 3초 간격
+  assert.equal(a.member.rps, null);
+});
