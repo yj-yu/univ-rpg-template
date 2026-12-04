@@ -234,10 +234,53 @@
     // Car IDs are assigned by route slot, so every client sees the same car at each network index.
     // 세워 둔 차 한 대: 학교 campus-traffic.js 의 parked 자리, 없으면 forecourt 고리 시작점 길가(건물 없는 쪽).
     const CTR=window.CampusTraffic||{};
-    const kerb=()=>{ const p=routePose(forecourt,0,4.6);
-      for (const sd of [1,-1]) { const q=local(p.x,p.z,p.yaw,sd*3.6,0); if (!K.buildingAt?.(q.x,q.z,true) && !P.blocked(q.x,q.z)) return {x:q.x,z:q.z,yaw:p.yaw}; }
-      return null; };
-    spawn("avante",forecourt,0,CTR.parked ? {x:CTR.parked.x,z:CTR.parked.z,yaw:CTR.parked.yaw??0} : kerb());
+    // A fixed, vacant starter car close to the SCHOOL start, identical on every
+    // client. Do not base its network slot or position on a player's saved position.
+    // Test the whole parking rectangle, slope and driver's door clearance.
+    const starterSpot=()=>{
+      const st=window.SCHOOL.start||[0,0], spec=vehicleSpec("avante"), choices=[];
+      const valid=(p)=>{
+        if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||!Number.isFinite(p.yaw))return false;
+        const y=K.walkHeightAt(p.x,p.z);
+        for(const d of [-spec.width/2-.35,0,spec.width/2+.35])
+          for(const z of [-spec.length/2-.4,0,spec.length/2+.4]){
+            const q=local(p.x,p.z,p.yaw,d,z);
+            if(P.blocked(q.x,q.z)||Math.abs(K.walkHeightAt(q.x,q.z)-y)>.45)return false;
+          }
+        // Provide clearance on both sides; the driver door must open without a wall.
+        for(const side of [-1,1])for(const z of [-spec.length/2,0,spec.length/2]){
+          const q=local(p.x,p.z,p.yaw,side*(spec.width/2+1.55),z);
+          if(P.blocked(q.x,q.z)||Math.abs(K.walkHeightAt(q.x,q.z)-y)>.65)return false;
+        }
+        return true;
+      };
+      const explicit=CTR.parked&&{x:CTR.parked.x,z:CTR.parked.z,yaw:CTR.parked.yaw??0};
+      if(valid(explicit))return explicit;
+      const widths={residential:6.5,unclassified:6,service:5,living_street:5,tertiary:8,secondary:9};
+      for(const road of K.D.r){
+        const w=widths[road.t];if(!w||road.tu)continue;
+        for(let i=1;i<road.p.length;i++){
+          const a=road.p[i-1],b=road.p[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+          if(len<6)continue;
+          const ux=dx/len,uz=dz/len,t=Math.max(3,Math.min(len-3,(st[0]-a[0])*ux+(st[1]-a[1])*uz));
+          for(const along of [t,t-7,t+7])for(const side of [-1,1]){
+            if(along<3||along>len-3)continue;
+            const off=w/2+spec.width/2+.45,x=a[0]+ux*along-uz*off*side,z=a[1]+uz*along+ux*off*side,yaw=Math.atan2(dx,dz);
+            const dist=Math.hypot(x-st[0],z-st[1]);
+            if(dist<9||dist>150||K.roadAt(x,z))continue;
+            choices.push({x,z,yaw,dist});
+          }
+        }
+      }
+      choices.sort((a,b)=>a.dist-b.dist||a.x-b.x||a.z-b.z);
+      for(const p of choices)if(valid(p))return {x:p.x,z:p.z,yaw:p.yaw};
+      const p=routePose(forecourt,0,spec.length);
+      for(const sd of [1,-1]){const q={...local(p.x,p.z,p.yaw,sd*3.6,0),yaw:p.yaw};if(valid(q))return q;}
+      return null;
+    };
+    const starterPosition=starterSpot();
+    const starter=spawn("avante",forecourt,0,starterPosition);
+    if(starterPosition){starter.driver=false;starter.occupant.visible=false;starter.starter=true;}
     const shuttles=[0,Math.floor(stops.length/2)].map(index=>{
       const bus=spawn("shuttle",olev,stops[index].s);
       bus.wait=5; bus.nextStop=(index+1)%stops.length;
@@ -963,7 +1006,7 @@
       const drop=outside(1.13,bus ? center-.20 : handle-1.35);
       const path=entryPath(v,side,stance);
       const curbY=bus ? K.walkHeightAt(stance.x,stance.z) : v.mesh.position.y;
-      const pullClear=(bus && !v.driver) || [retreat,drop].every(p=>clearFoot(v,p.x,p.z,curbY));
+      const pullClear=!v.driver || [retreat,drop].every(p=>clearFoot(v,p.x,p.z,curbY));
       if (!path || !canOpen(v,side) || !pullClear) {
         K.toast?.(L("차문을 열 공간이 필요합니다.","Leave room beside the door."));
         return;
@@ -1459,7 +1502,7 @@
       v.speed=speed; collide(v,v.x,v.z,v.yaw,o,true); v.speed=previous;
     }
     K.vehicles={ cloneModel, setCabRiders, exitCab, clonePatrol: () => cloneModel("ioniq5police"), setSpecial, poseSpecial, setSharedCondition, resumeAmbientCar, reportedCrash, hurtSharedCar:(v,n)=>loseCondition(v,n,0,1), bodyPoint, hitBody, birdImpact, fleet, shuttle, shuttles, stops, get active() { return active || passenger; }, get passenger() { return passenger; }, get transition() { return transition; },
-      prompt, interact, animateEntry, drive, occupiedAt, update, createPatrol, movePatrol, removePatrol, releasePlayer,
+      starter, prompt, interact, animateEntry, drive, occupiedAt, update, createPatrol, movePatrol, removePatrol, releasePlayer,
       dispatchShuttle, shuttleDoorTime, setDoorOpen, canOpenDoor: v=>canOpen(v,v.mesh.userData.doorSide) };
     // If an abandoned car occupies a lane, move out and rejoin gradually.
     // A manoeuvre is checked against the mapped carriageway before it starts.
