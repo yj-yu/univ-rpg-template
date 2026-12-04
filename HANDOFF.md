@@ -74,6 +74,7 @@
 | `campus-clubfair.js` | 동아리 박람회: 시작 자리 가까운 빈 땅(골대, 트리, 텃밭에서 12m 떨어진 곳)에 천막 여섯 동. 천막 앞 E로 동아리 소개, 도장(+15 XP), 체험 단추(밴드, 농구, 네컷, 학점 쌓기, 퀴즈, 배식). 도장 판은 주마다 새로, 여섯 개면 XP 120과 코인 3개(업적 clubs6, 빙고 club). InstancedMesh 넷, 150m 밖 숨김. K.clubfair |
 | `campus-marble.js` | 캠퍼스 마블: 이 캠퍼스 이름 있는 건물 16곳으로 날마다 같은 보드판(학교마다 다름). 하루 주사위 10번, 칸마다 일 12종(장학금, 휴강 한 칸 더, 우산 깜빡 한 번 쉼, 알람 두 칸 뒤로, 셔틀 네 칸 앞 등), 출발 지나면 코인 1개, 다 굴리면 별 수로 XP(최대 100). 업적 marble16, 빙고 marble. DOM만. K.marble |
 | `campus-spotdiff.js` | 다른 그림 찾기: 지금 화면을 300x210 두 장으로 찍고 아래 그림에만 다섯 군데를 canvas 합성 모드로 바꾼다(색, 뒤집기, 지우기, 옮겨 붙이기, 어둡게, 밝게. 필터 안 씀). 다섯 번 틀리면 끝, 남은 곳 점선. 하루 첫 판 XP(60, 틀린 만큼 감소), 업적 eagleeye, 빙고 spotdiff. K.spotdiff |
+| `campus-typing.js` | 과제 마감 타자: 60초 동안 캠퍼스 생활 문장 15개 중 하나씩 그대로 쳐서 낸다(영어판은 영어 문장). 한글 조합 중엔 판정 안 하고 compositionend 뒤 비교, 틀리면 빨간 테두리. 분당 글자 최고 기록, 하루 첫 판 XP(최대 80), 업적 typist, 빙고 typing. K.typing |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
