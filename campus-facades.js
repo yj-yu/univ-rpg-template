@@ -4,7 +4,7 @@
    학교마다 school.js 에 SCHOOL.facades 를 둘 수 있다:
      { mix: {brick:.6, ribbon:.3, glass:.1},   캠퍼스 안 건물 기본 섞기(건물 kind 별 기본값을 덮는다)
        kind: {dorm:"dorm", library:"glass"},   kind(lecture lab dorm food library club admin other)별 종류 또는 섞기
-       names: [["본관|대학본부","stone"], ["도서관","glass"]],  건물 이름 정규식 -> 종류(앞에서부터 처음 맞는 것)
+       names: [["본관|대학본부","stone"], ["도서관","glass","#f0c060"]],  건물 이름 정규식 -> 종류(앞에서부터 처음 맞는 것), 셋째 칸은 그 건물만의 색(곱함)
        tint: {brick:"#b06048"},                종류별 기본 색(정점 색, 무늬에 곱함)
        brick: "#c9a45c",                       캠퍼스 벽돌 자체 색(노란 벽돌, 밤색 벽돌처럼 곱하기로 안 되는 색). 아틀라스를 그릴 때 쓴다
        roof: "green" }                         캠퍼스 밖 평지붕 색 기본(green 초록 방수 페인트, gray)
@@ -147,7 +147,9 @@
     if (ctx.area > 1500) return ctx.r < .5 ? "ribbon" : "stone"; // 큰 바닥 낮은 건물(공장, 학교, 마트)
     return ctx.r < .82 ? "villa" : "shop";
   }
-  const tint = (st, r, b) => { const F = (window.SCHOOL && window.SCHOOL.facades) || {}; if (F.tint && F.tint[st]) return F.tint[st]; const a = TINT[st] || TINT.ribbon; return a[Math.floor(r * 7919) % a.length]; };
+  const tint = (st, r, b) => { const F = (window.SCHOOL && window.SCHOOL.facades) || {};
+    if (b && b.n) for (const e of F.names || []) { if (e[2]) try { if (new RegExp(e[0]).test(b.n)) return e[2]; } catch (er) {} } // [정규식, 종류, 색]: 그 건물만 색
+    if (F.tint && F.tint[st]) return F.tint[st]; const a = TINT[st] || TINT.ribbon; return a[Math.floor(r * 7919) % a.length]; };
 
   /* 셰이더: 정점 속성 fsd(종류, 건물 씨앗). 1층(v < 1)은 아래 칸, 위층은 위 칸. 칸 경계 밉맵 이음새는 textureGrad 로 없앤다.
      밤 창: 유리(b > r) 자리만, 칸(창 한 칸 x 한 층)마다 해시로 켜짐과 꺼질 순위. 자홍 간판 자리는 칸마다 다른 간판 색, 밤엔 은은히 빛난다. */
