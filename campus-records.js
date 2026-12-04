@@ -54,6 +54,28 @@
     if (K.fun) K.fun.add({ id: "records", icon: "🏅", cat: "grow", t: ["내 기록장", "My records"], d: ["미니게임 최고 기록 모아 보기", "All your mini game bests in one place"], fn: open, badge: () => { const rs = rows(); return `🥇${rs.filter(r => r.m === 2).length} ${rs.filter(r => r.v).length}/${rs.length}`; } });
   });
   let tick = 0; K.onFrame(dt => { if ((tick += dt) < 15) return; tick = 0; try { reward(rows()); } catch (e) {} });
+  // 놀이 창 안 목표 줄: 창 제목이 기록장 놀이와 같으면 h2 아래에 "다음 메달까지" 한 줄. 판이 끝나는 이벤트에 바로 메달을 준다.
+  function goalText(id) {
+    const d = DEF.find(r => r[0] === id), m = MEDAL[id]; if (!d || !m) return ""; const mod = K[d[1]]; if (!mod) return ""; let v = 0; try { v = d[2](mod.state) || 0; } catch (e) {}
+    const k = medal(id, v), nx = k + 1, best = v ? L(`최고 ${d[3](v)}`, `best ${d[3](v)}`) : L("아직 기록 없음", "no record yet");
+    if (nx >= 3) return `🥇 ${L("금메달 달성", "Gold earned")}, ${best}`;
+    return `${k >= 0 ? MI[k] + " " : ""}${L(`다음 ${MI[nx]} ${d[3](m[nx])}${m[3] ? " 이하" : ""}`, `next ${MI[nx]} ${d[3](m[nx])}${m[3] ? " or less" : ""}`)}, ${best}`;
+  }
+  let gid = "";
+  function chip() {
+    const card = document.getElementById("card"); if (!card || card.hidden) { gid = ""; return; } const h = card.querySelector("h2"); if (!h) return;
+    const ht = h.textContent.trim(); if (!K.fun || !K.fun.items) return;
+    const it = K.fun.items.find(x => MEDAL[x.id] && DEF.some(r => r[0] === x.id) && (ht.endsWith(x.t[0]) || ht.endsWith(x.t[1]))); gid = it ? it.id : ""; if (!it) return;
+    let c = card.querySelector(".rc-goal"); if (!c) { c = document.createElement("div"); c.className = "rc-goal"; h.after(c); }
+    c.textContent = goalText(it.id);
+  }
+  K.onBuilt(() => {
+    const card = document.getElementById("card"); if (!card || !window.MutationObserver) return;
+    const s = document.createElement("style"); s.textContent = "#card .rc-goal{text-align:center;font-size:12px;color:#ffd447;margin:-4px 0 4px;opacity:.9}"; document.head.append(s);
+    new MutationObserver(() => { try { chip(); } catch (e) {} }).observe(card, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+    const evs = new Set(DEF.map(r => r[0]).concat(DEF.map(r => r[1]), ["hoop"]));
+    evs.forEach(ev => K.on(ev, () => setTimeout(() => { try { reward(rows()); chip(); } catch (e) {} }, 50)));
+  });
   const golds = () => Object.keys(st.medals || {}).filter(k => k.endsWith("2")).length;
   K.records = { rows, open, medal, MEDAL, golds, get state() { return st; } };
 })();
