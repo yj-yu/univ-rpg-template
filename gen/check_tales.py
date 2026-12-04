@@ -65,6 +65,16 @@ def check(d):
         if place(f.get('at')): fo += 1
         else: print(d, f.get('id'), '명물 자리 못 찾음', f.get('at'))
     print(f"  {d} 명물 {fo}/{len(T.get('finds', []))}")
+    fids = {f.get('id') for f in T.get('finds', [])}; tids = {t.get('id') for t in T.get('trails', [])}
+    fk = 0
+    for f in T.get('folks', []):
+        e = f.get('en') or {}
+        if not f.get('lines') or len(e.get('lines', [])) != len(f['lines']) or not e.get('n') or (f.get('role') and not e.get('role')): print(d, f.get('id'), '이야기 사람 en(n, role, lines 같은 수) 없음'); bad += 1
+        if f.get('trail') and f['trail'] not in tids: print(d, f.get('id'), '없는 trail', f['trail']); bad += 1
+        if f.get('find') and f['find'] not in fids: print(d, f.get('id'), '없는 find', f['find']); bad += 1
+        if place(f.get('at')): fk += 1
+        else: print(d, f.get('id'), '이야기 사람 자리 못 찾음', f.get('at'))
+    if T.get('folks'): print(f"  {d} 이야기 사람 {fk}/{len(T['folks'])}")
     if fo < 6: print(d, '찾은 명물이 여섯보다 적음'); bad += 1
     return bad
 
