@@ -184,9 +184,10 @@
       }
       if (met.t >= 0) { met.t += dt / .7; uni.uMet.value.set(Math.min(1, met.t), met.t < 1 ? Math.sin(Math.min(1, met.t) * Math.PI) : 0); if (met.t >= 1) { met.t = -1; uni.uMet.value.y = 0; } }
       // 무지개: 땅이 아직 젖어 있고(비 그친 뒤) 비는 그쳤으며, 해가 낮게 떠 있을 때(해 높이 42도 아래) 몇 분 동안
-      // 무리: 구름이 옅게 덮인(구름 양 .45~.8) 마른 날, 그런 날 셋에 하루꼴(날짜로 정함). ?halo=on 이면 늘
+      // 무리: 실제 높은 구름이 끼고 낮은 구름이 적은 마른 날(구름 층을 모르면 옅게 덮인 날 셋에 하루꼴). ?halo=on 이면 늘
       { const dd = Math.floor(Date.now() / 864e5), lucky = ((dd * 2654435761) >>> 0) % 3 === 0, cv = uni.uCover.value;
-        const want = HALO || (lucky && !wet && W.kind !== "fog" && cv > .45 && cv < .8) ? 1 : 0;
+        // 실제 구름 층을 알면: 높은 구름(권층운) 4할 넘고 낮은 구름 4할 아래인 마른 날. 모르면 날짜 셋에 하루꼴
+        const real = W.cloudHigh != null && W.cloudLow != null, want = HALO || (!wet && W.kind !== "fog" && (real ? W.cloudHigh >= .4 && W.cloudLow < .4 : lucky && cv > .45 && cv < .8)) ? 1 : 0;
         uni.uHalo.value += (want - uni.uHalo.value) * Math.min(1, dt * .2); K.halo = uni.uHalo.value; }
       // 빛내림: 해가 낮을 때(해 높이 17도 아래) 구름이 듬성한(.25~.75) 마른 날. ?rays=on 이면 늘
       { const sy = uni.uSunDir.value.y, cv = uni.uCover.value, want = (RAYS || (!wet && W.kind !== "fog" && cv > .25 && cv < .75 && sy > -.02 && sy < .3)) && uni.uSun.value > .1 ? 1 : 0;
