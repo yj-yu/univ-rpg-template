@@ -4,6 +4,7 @@ module.exports = async ({ browser, base, out }) => {
   page.on("pageerror", e => errs.push(e.message)); page.on("console", m => { if (m.type() === "error" && !/net::ERR_/.test(m.text())) errs.push(m.text()); }); // 바깥 주소(날씨 등)는 테스트 환경에서 막힐 수 있다
   await page.goto(base + "index.html?gfx=low&server=off", { waitUntil: "commit" });
   await page.waitForFunction(() => window.__g && window.__g.player && window.__g.coins && window.__g.race && window.__g.achieve, null, { timeout: 90000 });
+  await page.waitForFunction(() => window.__g.funlazy && window.__g.funlazy.done, null, { timeout: 30000 });
   await page.waitForTimeout(1500);
   const step = () => new Promise(r => setTimeout(r, 160));
   const r = await page.evaluate(async (step) => {
