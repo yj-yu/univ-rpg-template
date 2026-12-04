@@ -98,6 +98,7 @@
     { id: "escape", icon: "🫥", t: ["조용히 사라지기", "Quietly slipped away"], d: ["수배를 따돌리기", "Shake off a wanted level"], xp: 60, goal: 1, val: () => n("escape"), hidden: true },
     { id: "tale1", icon: "📜", t: ["이야기꾼", "Storyteller"], d: ["우리 학교 이야기 길 하나 다 걷기", "Walk one whole campus story trail"], xp: 50, goal: 1, val: () => n("tale") },
     { id: "tale3", icon: "📚", t: ["학교 전설 박사", "Campus lore expert"], d: ["이야기 길 세 개 다 걷기", "Walk three story trails"], xp: 120, goal: 3, val: () => n("tale"), hidden: true },
+    { id: "talefolk", icon: "🗣️", t: ["이야기 들으러 왔어요", "Here for the stories"], d: ["학교 이야기 사람 세 명 만나기", "Meet 3 campus story folks"], xp: 50, goal: 3, val: () => n("talefolk") },
     { id: "talefind", icon: "💎", t: ["명물 수집가", "Finds collector"], d: ["학교 명물 다섯 개 찾기", "Collect 5 campus finds"], xp: 60, goal: 5, val: () => n("talefind") },
     { id: "encounter", icon: "🎲", t: ["오늘 무슨 일이", "What a day"], d: ["돌발 사건 세 번 겪기", "Run into 3 surprise events"], xp: 60, goal: 3, val: () => n("encounter"), hidden: true },
     { id: "sunrise", icon: "🌅", t: ["밤샘의 끝", "End of an all-nighter"], d: ["새벽 5시에서 6시 사이 캠퍼스에 있기", "Be on campus between 5 and 6 a.m."], xp: 50, goal: 1, val: () => n("sunrise"), hidden: true },
