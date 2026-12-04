@@ -112,6 +112,7 @@
     { id: "skyline5", icon: "🏙️", t: ["스카이라인 설계사", "Skyline planner"], d: ["캠퍼스 스카이라인 5x5 다섯 판", "Solve 5 Campus skyline puzzles at 5x5"], xp: 150, goal: 5, val: () => K.skyline ? K.skyline.state.w5 : 0 },
     { id: "snack80", icon: "🍢", t: ["축제 먹방", "Festival feast"], d: ["축제 간식 받기 한 판 80점", "Score 80 in Festival snack catch"], xp: 150, goal: 80, val: () => K.snackcatch ? K.snackcatch.state.best : 0 },
     { id: "icepar10", icon: "⛸️", t: ["빙판 위 지름길", "Ice pathfinder"], d: ["언 연못 미끄럼을 최소 수로 10판", "Solve 10 frozen ponds in the fewest moves"], xp: 150, goal: 10, val: () => K.icepath ? K.icepath.state.par : 0 },
+    { id: "yacht1", icon: "⛵", t: ["요트 출항", "Set sail"], d: ["요트 주사위에서 요트(다섯 개 같은 눈) 한 번", "Roll a Yacht (five of a kind) in Yacht dice"], xp: 120, goal: 1, val: () => K.yacht ? K.yacht.state.yachts : 0 },
     { id: "gold5", icon: "🥇", t: ["금메달 다섯 개", "Five golds"], d: ["내 기록장에서 금메달 다섯 개", "Earn 5 gold medals in My records"], xp: 200, goal: 5, val: () => K.records && K.records.golds ? K.records.golds() : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },

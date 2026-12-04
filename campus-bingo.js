@@ -92,6 +92,7 @@
     { id: "skyline", ev: "skyline", goal: 1, i: "🏙️", t: ["캠퍼스 스카이라인 한 판", "Solve a Campus skyline"] },
     { id: "snackcatch", ev: "snackcatch", goal: 1, i: "🍢", t: ["축제 간식 받기 한 판", "Play Festival snack catch"] },
     { id: "icepath", ev: "icepath", goal: 1, i: "⛸️", t: ["언 연못 미끄럼 한 판", "Clear a frozen pond"] },
+    { id: "yacht", ev: "yacht", goal: 1, i: "⛵", t: ["요트 주사위 한 판", "Play Yacht dice"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
