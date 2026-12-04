@@ -64,6 +64,7 @@
     { id: "sudoku", ev: "sudoku", goal: 1, i: "🎒", t: ["가방 정리 스도쿠 한 판", "Solve a bag sudoku"] },
     { id: "clubroom", ev: "clubroom", goal: 5, i: "🔥", t: ["동아리방 살림 다섯 개 들이기", "Furnish the club room 5 times"] },
     { id: "frisbee", ev: "frisbee", goal: 1, i: "🥏", t: ["원반 던지기 한 판", "Play lawn frisbee"] },
+    { id: "numball", ev: "numball", goal: 1, i: "⚾", t: ["숫자야구 한 판", "Play a room number guess"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
