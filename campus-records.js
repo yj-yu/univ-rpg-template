@@ -53,7 +53,17 @@
     const css = document.createElement("style"); css.textContent = ".rc-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:5px;margin:8px 0;max-height:56vh;overflow:auto}#hud #card .rc-i{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:7px 10px;min-height:0}#hud #card .rc-i b{color:#ffd447;font-size:13px;white-space:nowrap}#hud #card .rc-i.no{opacity:.55}"; document.head.append(css);
     if (K.fun) K.fun.add({ id: "records", icon: "🏅", cat: "grow", t: ["내 기록장", "My records"], d: ["미니게임 최고 기록 모아 보기", "All your mini game bests in one place"], fn: open, badge: () => { const rs = rows(); return `🥇${rs.filter(r => r.m === 2).length} ${rs.filter(r => r.v).length}/${rs.length}`; } });
   });
-  let tick = 0; K.onFrame(dt => { if ((tick += dt) < 15) return; tick = 0; try { reward(rows()); } catch (e) {} });
+  // 판이 도는 중에 지난 최고 기록을 넘으면 그 자리에서 한 번 "최고 기록 돌파!" (점수가 클수록 좋은 놀이만)
+  let pbG = null, pbBase = 0, pbDone = false;
+  function pbCheck() {
+    if (!gid) return; const d = DEF.find(r => r[0] === gid), md = MEDAL[gid]; if (!d || (md && md[3])) return; const m = K[d[1]]; if (!m) return; let g = null; try { g = m.game; } catch (e) {} if (!g || typeof g !== "object") return;
+    if (g !== pbG) { pbG = g; pbDone = false; try { pbBase = d[2](m.state) || 0; } catch (e) { pbBase = 0; } }
+    if (pbDone || g.over || !pbBase) return; const live = typeof g.score === "number" ? g.score : typeof g.total === "number" ? g.total : null; if (live == null || live <= pbBase) return;
+    pbDone = true; K.audio?.tune?.([[784, 0, .07], [988, 80, .07], [1319, 160, .14]]);
+    const card = document.getElementById("card"), at = card && (card.querySelector(".rc-goal") || card.querySelector("h2")); if (!at) return;
+    const p = document.createElement("div"); p.className = "rc-pb"; p.textContent = L(`🎉 최고 기록 돌파! (${pbBase} 넘음)`, `🎉 New personal best! (beat ${pbBase})`); at.after(p); setTimeout(() => p.remove(), 2600);
+  }
+  let tick = 0, pbt = 0; K.onFrame(dt => { if ((pbt += dt) > .25) { pbt = 0; try { pbCheck(); } catch (e) {} } if ((tick += dt) < 15) return; tick = 0; try { reward(rows()); } catch (e) {} });
   // 놀이 창 안 목표 줄: 창 제목이 기록장 놀이와 같으면 h2 아래에 "다음 메달까지" 한 줄. 판이 끝나는 이벤트에 바로 메달을 준다.
   function goalText(id) {
     const d = DEF.find(r => r[0] === id), m = MEDAL[id]; if (!d || !m) return ""; const mod = K[d[1]]; if (!mod) return ""; let v = 0; try { v = d[2](mod.state) || 0; } catch (e) {}
@@ -71,7 +81,7 @@
   }
   K.onBuilt(() => {
     const card = document.getElementById("card"); if (!card || !window.MutationObserver) return;
-    const s = document.createElement("style"); s.textContent = "#card .rc-goal{text-align:center;font-size:12px;color:#ffd447;margin:-4px 0 4px;opacity:.9}"; document.head.append(s);
+    const s = document.createElement("style"); s.textContent = "#card .rc-goal{text-align:center;font-size:12px;color:#ffd447;margin:-4px 0 4px;opacity:.9}#card .rc-pb{text-align:center;font:700 14px system-ui;color:#fff;background:linear-gradient(90deg,#ff7a59,#ffd447);border-radius:999px;padding:3px 10px;margin:2px auto 4px;width:max-content;max-width:90%;animation:rcpb 2.6s ease forwards}@keyframes rcpb{0%{transform:scale(.6);opacity:0}12%{transform:scale(1.08);opacity:1}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}"; document.head.append(s);
     new MutationObserver(() => { try { chip(); } catch (e) {} }).observe(card, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     const evs = new Set(DEF.map(r => r[0]).concat(DEF.map(r => r[1]), ["hoop"]));
     evs.forEach(ev => K.on(ev, () => setTimeout(() => { try { reward(rows()); chip(); } catch (e) {} }, 50)));
