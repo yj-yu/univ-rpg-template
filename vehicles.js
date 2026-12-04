@@ -1063,6 +1063,7 @@
       if (rig.armL) rig.armL.rotation.x=-arms+stride*.5;
       if (rig.armR) rig.armR.rotation.x=-arms-stride*.5;
       const seated=clamp(knee/1.20,0,1);
+      if(K.humanSeatPose?.(mesh,knee,stride))return;
       if (rig.legL && rig.legR) {
         rig.legL.rotation.x=-knee+stride; rig.legR.rotation.x=-knee-stride;
         rig.legL.position.y=rig.legR.position.y=.36+.70*seated;
@@ -1141,8 +1142,10 @@
               P.mesh.visible=false; P.mesh.rotation.set(0,v.yaw,0,"YXZ");
               const rig=P.mesh.userData;
               for (const joint of [rig.armL,rig.armR,rig.legL,rig.legR]) if (joint) joint.rotation.x=0;
-              if (rig.legL && rig.legR) rig.legL.position.y=rig.legR.position.y=.36;
-              if (rig.body) { rig.body.position.y=1; rig.body.scale.y=1; }
+              if(!K.resetHumanPose?.(P.mesh)){
+                if (rig.legL && rig.legR) rig.legL.position.y=rig.legR.position.y=.36;
+                if (rig.body) { rig.body.position.y=1; rig.body.scale.y=1; }
+              }
               if (t.bus) v.occupant.children[0].material=driverJacket;
               v.occupant.visible=true;
               setPhase("close",t.bus ? shuttleDoorTime : .38);
