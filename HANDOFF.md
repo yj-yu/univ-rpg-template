@@ -244,4 +244,5 @@
 - 놀거리 판은 놀거리 창(campus-funmenu.js, K.fun)의 탭을 바로 여는 칸과 '오늘 할 거리'(배지 있는 놀이, 즐겨찾기)를 보여 준다.
 - 판에 칸 더하기: `K.dock.section("settings", 제목, (grid, mk) => grid.append(mk(id, 아이콘, 이름, fn)))`. 휴대폰 칸(배터리, 전체 화면, 앱 설치)은 campus-mobile.js가 이걸로 설정 갈래에 넣는다(예전 ⋯ 판 대신).
 - 학교마다 다르게(school.js, 선택): `SCHOOL.ui = { pin: ["fishing"], cats: {id: 갈래}, accent: "school" }`. pin은 학교 대표 기능 둘까지 줄에 바로 꺼내 둔다(K.addButton 단추나 K.fun 항목 id). accent "school"이면 강조색이 학교 색. 학교 색(SCHOOL.colors.main)은 상태판과 줄, 판 위 테두리에, 상징물(SCHOOL.mascot.emoji)은 상태판 머리에 저절로 쓰인다.
+- 학교 개성(2026-12-04 "각각 개성을 잘 살릴 수 있도록"): campus-dock.js SIGNATURE 표가 학교마다 그 학교다운 놀이 한두 개를 줄에 바로 꺼낸다(해양대 낚시와 요트, 한체대 달리기와 농구, 제주대 연날리기, 과기원은 실험실 전선 잇기나 로봇청소기 등). 판 머리에 학교 이름표, 판 배경과 줄 강조는 학교 색, 판 아래에 상징물 한마디(SCHOOL.mascot.lines), 내 생활 갈래 맨 앞 "우리 학교"(이야기 길, 상징물 만난 수, 다른 학교 여행). 바꾸려면 school.js SCHOOL.ui.pin.
 - 시험 tests/docktest.js(데스크톱, 휴대폰), tests/mobiletest.js도 갈래 줄 기준으로 바꿈.
