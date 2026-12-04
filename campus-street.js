@@ -832,9 +832,9 @@
     }
     // 시작 자리가 잔디 한가운데(차도, 보행로에서 먼 곳)면 둥근 포장 마당과 가까운 차도까지 이어지는 길을 깐다
     {
-      const nrS = nearestRoad(SX, SZ, 14), foot = onFoot(SX, SZ);
-      if (!nrS && !foot && !bAt(SX, SZ)) {
-        const rr = 8, ring = []; for (let k = 0; k < 24; k++) { const a1 = k / 24 * 2 * PI; ring.push([SX + Math.cos(a1) * rr, SZ + Math.sin(a1) * rr]); }
+      const nrS = nearestRoad(SX, SZ, 30), foot = onFoot(SX, SZ), gap = nrS ? nrS.d - nrS.half - (SIDEW[nrS.o.t] || 0) - .6 : 99, rr = Math.min(8, gap);
+      if (rr >= 4.5 && !foot && !bAt(SX, SZ)) {
+        const ring = []; for (let k = 0; k < 24; k++) { const a1 = k / 24 * 2 * PI; ring.push([SX + Math.cos(a1) * rr, SZ + Math.sin(a1) * rr]); }
         if (!ring.some(q => bAt(q[0], q[1]))) {
           fillPoly(ring, side, FY + .003, new T.Color("#ddd6c8"));
           (K.noGrass = K.noGrass || []).push([SX, SZ, rr + .3]); K.grassDirty = true;
