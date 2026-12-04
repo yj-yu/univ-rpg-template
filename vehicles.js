@@ -923,6 +923,7 @@
     function syncPlayer(v) {
       P.pos.set(v.x,v.mesh.position.y-.035,v.z); P.yaw=v.yaw; P.speed=Math.abs(v.speed);
     }
+    function starterNearby() { return !active && !passenger && !transition && starter.starter && !starter.driver && nearest()===starter; }
     function prompt() {
       if (transition) return null;
       if (passenger) return L("자율주행 택시에서 내리기","Leave autonomous taxi");
@@ -1502,7 +1503,7 @@
       v.speed=speed; collide(v,v.x,v.z,v.yaw,o,true); v.speed=previous;
     }
     K.vehicles={ cloneModel, setCabRiders, exitCab, clonePatrol: () => cloneModel("ioniq5police"), setSpecial, poseSpecial, setSharedCondition, resumeAmbientCar, reportedCrash, hurtSharedCar:(v,n)=>loseCondition(v,n,0,1), bodyPoint, hitBody, birdImpact, fleet, shuttle, shuttles, stops, get active() { return active || passenger; }, get passenger() { return passenger; }, get transition() { return transition; },
-      starter, prompt, interact, animateEntry, drive, occupiedAt, update, createPatrol, movePatrol, removePatrol, releasePlayer,
+      starter, starterNearby, prompt, interact, animateEntry, drive, occupiedAt, update, createPatrol, movePatrol, removePatrol, releasePlayer,
       dispatchShuttle, shuttleDoorTime, setDoorOpen, canOpenDoor: v=>canOpen(v,v.mesh.userData.doorSide) };
     // If an abandoned car occupies a lane, move out and rejoin gradually.
     // A manoeuvre is checked against the mapped carriageway before it starts.

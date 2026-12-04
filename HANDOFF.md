@@ -251,3 +251,5 @@
 
 ## Starter car access regression
 A deterministic vacant starter car tries safe mapped road verges near SCHOOL.start; checks footprint, door clearance and slope. Existing network slot retained; empty vehicles no longer require NPC extraction space. Added keyboard E and touch QA against actual Kyungpook map, pending test. No claim that all other campus fleets are verified. Preserve explicit school-specific placements if valid.
+
+Initial Kyungpook real input regression 47372421120: vacant starter placement 9.18 m from spawn and vehicle prompt succeeded, actual E boarding failed. New candidate prioritizes a nearby vacant starter over the shuttle desk and captures input/transition diagnostics; first-visit help is dismissed after its timer in QA. Retest before copying to campuses; exact original failure cause not yet confirmed.
