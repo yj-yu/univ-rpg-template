@@ -98,6 +98,7 @@
     { id: "peg1", icon: "⚪", t: ["외로운 한 알", "The last stone"], d: ["바둑알 뛰어넘기에서 한 알만 남기기", "Leave a single stone in Stone jump"], xp: 120, goal: 1, val: () => K.peg ? K.peg.state.one : 0 },
     { id: "dots10", icon: "🟦", t: ["화이트보드 지배자", "Whiteboard ruler"], d: ["점 잇기 땅따먹기 열 판 이기기", "Win 10 Dots and boxes games"], xp: 150, goal: 10, val: () => K.dots ? K.dots.state.w : 0 },
     { id: "runner800", icon: "🏃", t: ["9시 정각 착석", "Seated at 9 sharp"], d: ["등교 달리기 800m", "Run 800m in the Late-for-class dash"], xp: 150, goal: 800, val: () => K.runner ? K.runner.state.best : 0 },
+    { id: "watersort5", icon: "🧋", t: ["음료 장인", "Drink master"], d: ["음료 나누기 어려움 다섯 번", "Clear Cafe drink sort on hard 5 times"], xp: 150, goal: 5, val: () => K.watersort ? K.watersort.state.hard : 0 },
     { id: "gold5", icon: "🥇", t: ["금메달 다섯 개", "Five golds"], d: ["내 기록장에서 금메달 다섯 개", "Earn 5 gold medals in My records"], xp: 200, goal: 5, val: () => K.records && K.records.golds ? K.records.golds() : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
