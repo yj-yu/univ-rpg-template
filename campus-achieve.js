@@ -79,6 +79,7 @@
     { id: "golfpar", icon: "⛳", t: ["잔디 위 프로", "Lawn pro"], d: ["잔디 퍼팅 세 홀을 기준타(9타) 안에", "Finish Lawn putting at par (9) or better"], xp: 120, goal: 1, val: () => K.golf && K.golf.state.best && K.golf.state.best <= 9 ? 1 : 0 },
     { id: "pingpong5", icon: "🏓", t: ["탁구 동아리 에이스", "Ping-pong ace"], d: ["탁구 동아리 다섯 번 이기기", "Win 5 ping-pong games"], xp: 120, goal: 5, val: () => K.pingpong ? K.pingpong.state.w : 0 },
     { id: "sokoban6", icon: "📦", t: ["강의실 정리 반장", "Classroom tidier"], d: ["책상 밀기 여섯 판 모두", "Clear all 6 desk push levels"], xp: 150, goal: 6, val: () => K.sokoban ? K.sokoban.state.cleared.length : 0 },
+    { id: "lights10", icon: "🌙", t: ["마지막 퇴근자", "Last one out"], d: ["강의실 불 끄기 열 번", "Clear Lights out 10 times"], xp: 120, goal: 10, val: () => K.lightsout ? K.lightsout.state.w : 0 },
     { id: "gold5", icon: "🥇", t: ["금메달 다섯 개", "Five golds"], d: ["내 기록장에서 금메달 다섯 개", "Earn 5 gold medals in My records"], xp: 200, goal: 5, val: () => K.records && K.records.golds ? K.records.golds() : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
