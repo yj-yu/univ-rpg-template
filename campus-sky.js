@@ -65,9 +65,12 @@
         "  if (uRays > 0.0 && s > 0.6) { vec3 sd = normalize(uSunDir), e1 = normalize(cross(sd, vec3(0.0, 1.0, 0.0))), e2 = cross(e1, sd); vec3 v = d - sd * dot(d, sd);",
         "   float az = atan(dot(v, e2), dot(v, e1)); float bm = smoothstep(0.35, 0.85, n2(vec2(az * 7.0 + 40.0, uTime * 0.015)) * 0.65 + n2(vec2(az * 19.0, 3.0 + uTime * 0.01)) * 0.35);",
         "   c += sc * bm * pow(s, 6.0) * (1.0 - pow(s, 300.0)) * 0.16 * uRays * uSun * smoothstep(0.0, 0.06, y); }",
-        // 해무리, 달무리: 얇은 털구름(권층운)이 낀 날 해나 달 둘레 22도에 옅은 고리. 안쪽 가장자리는 붉고 바깥은 희게 번진다
+        // 해무리, 달무리, 무리해: 얇은 털구름(권층운)이 낀 날 해나 달 둘레 22도에 옅은 고리. 안쪽 가장자리는 붉고 바깥은 희게 번진다
         "  if (uHalo > 0.0) { float ha = acos(clamp(dot(d, normalize(uSunDir)), -1.0, 1.0)) - 0.384, ma = acos(clamp(dot(d, uMoonDir), -1.0, 1.0)) - 0.384;",
         "   vec3 hr = mix(vec3(1.0, 0.72, 0.55), vec3(0.95, 0.97, 1.0), smoothstep(-0.006, 0.02, ha)) * (ha > -0.006 ? exp(-ha * ha / 0.0006) : exp(-ha * ha / 0.00002));",
+        // 무리해(환일, 해개): 해가 낮을 때(높이 35도 아래) 해와 같은 높이, 양옆 22도쯤에 무지갯빛 밝은 점. 해가 높을수록 조금 더 벌어진다
+        "   { vec3 sd = normalize(uSunDir); float es = asin(clamp(sd.y, -1.0, 1.0)); if (es < 0.62 && es > -0.02) { float ed = asin(clamp(d.y, -1.0, 1.0)), daz = acos(clamp(dot(normalize(d.xz + 1e-5), normalize(sd.xz + 1e-5)), -1.0, 1.0)) - 0.384 / cos(es);",
+        "    float dog = exp(-daz * daz / (daz < 0.0 ? 0.00012 : 0.0016) - (ed - es) * (ed - es) / 0.0009) * (1.0 - smoothstep(0.4, 0.62, es)); hr += mix(vec3(1.0, 0.5, 0.3), vec3(0.85, 0.92, 1.0), smoothstep(-0.008, 0.03, daz)) * dog * 2.2; } }",
         "   float mr = ma > -0.006 ? exp(-ma * ma / 0.0006) : exp(-ma * ma / 0.00002);",
         "   c += (hr * 0.13 * uSun * (1.0 - uNight) + vec3(0.8, 0.84, 0.95) * mr * 0.07 * uMoonVis * uNight * (0.3 + 0.7 * uPhase * (1.0 - uPhase) * 4.0) * step(0.0, uMoonDir.y)) * uHalo * smoothstep(0.0, 0.08, y); }",
         " }",
