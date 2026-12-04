@@ -42,6 +42,7 @@
     { id: "spotdiff", ev: "spotdiff", goal: 1, i: "🔎", t: ["다른 그림 다섯 군데 찾기", "Clear a spot the difference"] },
     { id: "typing", ev: "typing", goal: 1, i: "⌨️", t: ["과제 마감 타자 한 판", "Play deadline typing"] },
     { id: "bubbles", ev: "bubbles", goal: 1, i: "🫧", t: ["비눗방울 한 판", "Play a round of bubbles"] },
+    { id: "cheer", ev: "cheer", goal: 1, i: "📣", t: ["응원 따라하기 한 판", "Play Cheer along"] },
     { id: "postcard", ev: "postcard", goal: 1, i: "✉️", t: ["캠퍼스 엽서 한 장", "Make a campus postcard"] },
     { id: "hoop", ev: "hoop", goal: 3, i: "🏀", t: ["농구 골대에 세 골", "Sink three baskets"] },
     { id: "harvest", ev: "harvest", goal: 1, i: "🌱", t: ["텃밭에서 한 번 거두기", "Harvest from the garden"] },
