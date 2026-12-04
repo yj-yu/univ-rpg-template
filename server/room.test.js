@@ -400,3 +400,16 @@ test("catch ball chains catches within the window and drops on a miss", () => {
   const d = c.messages.findLast(m => m.kind === "ball");
   assert.ok(d.drop); assert.equal(d.combo, 1); assert.equal(d.name, "가"); assert.equal(s.room.ball, null);
 });
+
+test("golden bell OX series keeps the circles, knocks out wrong answers and ends after five", () => {
+  const s = scene(), a = s.enter("출제"), b = s.enter("비"), c = s.enter("씨"); a.pose(0, 0); b.pose(-7, 0); c.pose(7, 0);
+  const q = { t: "문장", en: "Line" }, ask = ok => a.send({ t: "social", kind: "oxStart", q, real: q, ok, series: true });
+  ask(true); assert.equal(c.messages.findLast(m => m.kind === "ox").round, 1);
+  s.tick(15100); let d = c.messages.findLast(m => m.kind === "ox");
+  assert.deepEqual(d.alive, ["비"]); assert.ok(!d.final);
+  a.pose(50, 50); s.tick(3000); ask(false); // 출제자가 움직여도 동그라미는 처음 자리
+  assert.equal(c.messages.findLast(m => m.kind === "ox").x, 0);
+  c.pose(-7, 0); s.tick(15100); d = c.messages.findLast(m => m.kind === "ox");
+  assert.deepEqual(d.alive, []); assert.ok(d.final); assert.equal(s.room.oxSet, null); // 비는 틀렸고 씨는 이미 탈락
+  ask(true); assert.equal(s.room.ox, null); // 끝난 뒤 바로 또 열 수 없다(45초)
+});
