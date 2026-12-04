@@ -70,6 +70,7 @@ module.exports = async ({ browser, base, out }) => {
     { K.collection.open(); o.clSecs = document.querySelectorAll('#card .cl-sec').length; o.clCells = document.querySelectorAll('#card .cl-c').length; o.clPct = K.collection.total().pct; K.closeCard(); }
     { const url = await K.idcard.make(); o.idcard = url ? url.length : 0; K.closeCard(); }
     { K.slidepuzzle.start(3, { steps: 1 }); o.spTiles = document.querySelectorAll('#card .sp-t').length; o.spMove = K.slidepuzzle.move(8) ? 1 : 0; o.spSolved = K.slidepuzzle.solved() ? 1 : 0; K.closeCard(); }
+    { const [rx, rz] = K.hoops.pos, g = K.scene.getObjectByName('campus-hoop'), fx = rx - g.position.x, fz = rz - g.position.z, fl = Math.hypot(fx, fz) || 1; P.x = rx + fx / fl * 5; P.z = rz + fz / fl * 5; await wait(400); o.hoopBtn = document.getElementById('hoops-btn').hidden ? 0 : 1; K.hoops.shoot(.5); let k = 0; while (K.hoops.ball && k++ < 30) await wait(150); o.hoops = K.hoops.state.made; }
     o.advent = -1; if (K.advent.active) { const T = K.advent.tree; P.x = T.position.x + 3; P.z = T.position.z; await wait(300); o.advent = K.advent.openDoor(K.advent.today) ? 1 : 0; }
     K.coins.state.total += 20; const g0 = K.gacha.wallet(); o.gacha = !!K.gacha.pull() && K.gacha.wallet() === g0 - 8 && Object.keys(K.gacha.state.got).length === 1; K.gacha.open(); o.gcGrid = document.querySelectorAll("#card .gc").length; K.closeCard();
     o.buttons = ["b-funmenu", "b-achieve", "b-style"].filter(id => document.getElementById(id)).length; K.fun.open(); o.funItems = document.querySelectorAll("#card .pl-it").length; K.closeCard(); K.fun.open("mini"); o.funMini = document.querySelectorAll("#card .pl-it").length; o.funTabs = document.querySelectorAll("#card .pl-tab").length; K.fun.open("all"); K.closeCard();
@@ -106,6 +107,8 @@ module.exports = async ({ browser, base, out }) => {
   await page.waitForTimeout(800); await page.screenshot({ path: `${out}/fun-advent.png` });
   await page.evaluate(() => { const K = window.__g; K.player.cam.yaw += Math.PI; K.player.cam.pitch = 0.05; K.player.cam.dist = 4; K.paperplane.throw(); });
   await page.waitForTimeout(450); await page.screenshot({ path: `${out}/fun-plane.png` });
+  await page.evaluate(() => { const K = window.__g, P = K.player.pos, [rx, rz] = K.hoops.pos, g = K.scene.getObjectByName('campus-hoop'), fx = rx - g.position.x, fz = rz - g.position.z, fl = Math.hypot(fx, fz) || 1; P.x = rx + fx / fl * 6; P.z = rz + fz / fl * 6; K.player.cam.yaw = Math.atan2(fx, fz); K.player.cam.pitch = -0.15; K.player.cam.dist = 5; });
+  await page.waitForTimeout(500); await page.evaluate(() => window.__g.hoops.shoot(.5)); await page.waitForTimeout(450); await page.screenshot({ path: `${out}/fun-hoops.png` });
   await page.evaluate(() => { const K = window.__g; K.arcade.start(); const g = K.arcade.game; g.body = [[5,8],[5,9],[5,10],[6,10],[7,10],[7,11]]; g.score = 3; g.food = [9, 4]; g.step = 99; });
   await page.waitForTimeout(300); await page.screenshot({ path: `${out}/fun-arcade.png` }); await page.evaluate(() => window.__g.arcade.stop());
   await page.evaluate(() => { const K = window.__g, it = K.plogging.items[3]; if (it) { K.player.pos.x = it.x - 4; K.player.pos.z = it.z; K.player.cam.pitch = -0.4; } K.plogging.state.hold.push(2, 4); K.plogging.sortOpen(); });
