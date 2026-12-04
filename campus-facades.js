@@ -152,14 +152,14 @@
     mat.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, U);
       sh.vertexShader = "attribute vec2 fsd;\nvarying vec2 vFsd;\nvarying vec2 vRu;\n" + sh.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\n vFsd = fsd; vRu = uv;");
-      sh.fragmentShader = "uniform float uLateCut; uniform float uGlint; uniform vec3 uGlintDir;\nvarying vec2 vFsd;\nvarying vec2 vRu;\n" +
+      sh.fragmentShader = "uniform float uLateCut; uniform float uGlint; uniform vec3 uGlintDir; uniform float uAtlasN; uniform float uAtlasMaxLod;\nvarying vec2 vFsd;\nvarying vec2 vRu;\n" +
         "float fHash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }\n" +
         sh.fragmentShader
           .replace("#include <map_fragment>",
             "vec4 fcTex = vec4(0.9, 0.9, 0.9, 1.0); float fSign = 0.0; vec2 fCell = floor(vRu + 0.0005) + vec2(floor(vFsd.y * 997.0 + 0.5) * 1.37, floor(vFsd.y * 997.0 + 0.5) * 0.71);\n" +
-            "if (vFsd.x > -0.5) { float ti = vFsd.x * 2.0 + (vRu.y < 1.0 ? 1.0 : 0.0); vec2 cell = vec2(mod(ti, 4.0), floor(ti / 4.0) + 0.0);\n" +
-            "  vec2 au = (cell + 0.006 + fract(vRu) * 0.988) * 0.25;\n" +
-            "#if __VERSION__ >= 300\n  fcTex = textureGrad(map, au, dFdx(vRu) * 0.247, dFdy(vRu) * 0.247);\n#else\n  fcTex = texture2D(map, au);\n#endif\n" +
+            "if (vFsd.x > -0.5) { float ti = floor(vFsd.x + 0.5) * 2.0 + (vRu.y < 1.0 ? 1.0 : 0.0); float row = floor(ti * 0.25 + 0.01); vec2 cell = vec2(ti - row * 4.0, row); // 정점 보간 떨림으로 칸이 옆 칸으로 튀지 않게 정수로\n" +
+            "  vec2 au = (cell + 0.02 + fract(vRu) * 0.96) * 0.25;\n" +
+            "#if __VERSION__ >= 300\n  vec2 gx = dFdx(vRu) * 0.24, gy = dFdy(vRu) * 0.24; float m = exp2(uAtlasMaxLod) / uAtlasN; gx *= min(1.0, m / max(length(gx), 1e-6)); gy *= min(1.0, m / max(length(gy), 1e-6));\n  fcTex = textureGrad(map, au, gx, gy);\n#else\n  fcTex = texture2D(map, au);\n#endif\n" +
             "  fSign = smoothstep(0.55, 0.8, min(fcTex.r, fcTex.b) - fcTex.g); }\n" +
             "if (fSign > 0.01 && vRu.y >= 1.0 && fHash(fCell + 9.7) > 0.45) { fcTex.rgb = mix(fcTex.rgb, vec3(0.86, 0.84, 0.8), fSign); fSign = 0.0; }\n" +
             "if (fSign > 0.01) { float hs = fHash(fCell + 3.1); vec3 sc = hs < 0.2 ? vec3(0.62, 0.05, 0.05) : hs < 0.4 ? vec3(0.02, 0.18, 0.55) : hs < 0.55 ? vec3(0.95, 0.65, 0.05) : hs < 0.7 ? vec3(0.03, 0.4, 0.15) : hs < 0.85 ? vec3(0.9, 0.9, 0.88) : vec3(0.35, 0.05, 0.4);\n" +
@@ -171,7 +171,7 @@
             "  totalEmissiveRadiance *= wc * win * lit + fSign * diffuseColor.rgb * 0.8;\n" +
             "  if (uGlint > 0.0) { vec3 rv = reflect(-normalize(vViewPosition), normal); totalEmissiveRadiance += vec3(1.0, 0.55, 0.22) * win * pow(max(dot(rv, uGlintDir), 0.0), 8.0) * uGlint; } }");
     };
-    mat.customProgramCacheKey = () => "facade-atlas-v1";
+    mat.customProgramCacheKey = () => "facade-atlas-v2";
   }
 
   K.facadeKit = { NAMES, IDX, atlas, choose, tint, patch, floorH: st => FH[st] || 3.8, bay: st => BAY[st] || 3 };
