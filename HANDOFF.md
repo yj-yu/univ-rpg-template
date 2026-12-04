@@ -78,6 +78,7 @@
 | `campus-bubbles.js` | 비눗방울: 30초 동안 내 둘레(2~8m)에 방울이 바람을 타고 떠다닌다. 몸으로 부딪혀 터뜨리고 금빛 방울(3점)은 점프해야 닿는다(P.pos.y에 점프 높이 포함). 하루 첫 판 XP(최대 70), 업적 bubble30, 빙고 bubbles. InstancedMesh 하나(최대 24, Phong 반투명). K.bubbles |
 | `campus-loginbonus.js` | 출석 선물판: 실제 날짜 하루 한 번 일곱 칸 선물판의 다음 칸을 저절로 받는다(연속 아니어도 됨, 4초 뒤 토스트, webdriver에서는 자동 안 받음). 코인과 XP 번갈아, 일곱째 칸 코인 6과 XP 200, 완주 횟수(업적 gift7). 놀거리 오늘 탭. K.loginbonus |
 | `campus-raceghost.js` | 달리기 유령: campus-race.js는 고치지 않고 K.race.active(run.t, run.mode)와 "race" 이벤트만 본다. 달리는 동안 0.2초마다 자리를 적고, 최고 기록이면 오늘 날짜:방식 키로 저장. 다시 달리면 반투명 캡슐이 그 길을 run.t에 맞춰 따라가고 위에 앞섬, 뒤짐 초를 보여 준다. 오늘 것만 남김. K.raceghost |
+| `campus-postcard.js` | 캠퍼스 엽서: 지금 화면을 3:2로 찍어 960x640 엽서(흰 테두리, 학교 이름, 60m 안 가장 가까운 건물 이름, 학교 색 날짜 소인, 내가 쓴 한 줄 40자)를 만들고 내려받기. 하루 첫 장 XP 25, 서로 다른 건물 수(업적 postcard5), 빙고 postcard. 기기 밖으로 보내지 않음. K.postcard |
 | `campus-funmenu.js` | 🎮 놀거리 창: 놀이 모듈 단추(달리기, 사진 찾기, 빙고, 불꽃, 연, 보물 지도, 낚시, 뽑기, 퀴즈, 합주)를 아래 단추 줄 대신 한 창에 모음. 새 놀이는 K.fun.add({id, icon, t, d, fn, badge}). campus-coins.js 앞에 읽는다 |
 | `fleet-*.js`, `content/vehicles/distance.json` | 같음 | 차 모양과 먼 거리 실루엣. KAIST에서 그대로 |
 
