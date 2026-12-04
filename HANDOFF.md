@@ -22,7 +22,7 @@
 | `school.js` | 다름 | `window.SCHOOL`: id(저장 키 앞머리), 짧은 이름, 시작 자리, 칭호, 학교 퀘스트(이름 정규식), 색 |
 | `content/roles.json` | 다름 | 명소(spots)와 역할 4개의 이야기 길(ko + en). 명소는 `area`(OSM 면 이름), `near`(건물 이름), `peak`(고도 최고점 네모), 아니면 `c` 좌표 |
 | `content/facts.json` | 다름 | 학교 이야기(출처 docs/CONTENT.md)와 건물 종류별 짧은 장면 |
-| `content/lore.json` | 다름 | 걷는 사람 대사 `talk`[{t,en}], 건물 근처 대사 `near`[{rx,t,en}], 달별 행사 `seasons`[{id,months,icon,t,en,hint,hintEn,rx 또는 kind,xp,say,sayEn}]. `campus-lore.js`, `campus-season.js`가 읽는다. 행사 이름과 달은 출처가 있을 때만, 없으면 "축제 주간"처럼 이름 없이. 검사 `tests/loretest.js` |
+| `content/lore.json` | 다름 | 걷는 사람 대사 `talk`[{t,en}], 건물 근처 대사 `near`[{rx,t,en}], 달별 행사 `seasons`[{id,months,icon,t,en,hint,hintEn,rx 또는 kind,xp,say,sayEn}]. 학교 운세 `fortune`{lines[{t,en}],items[{i,n,en}]}, 응원단 `cheer`{n,d,calls[{t,en}],en}(실제 응원단만, 응원가 가사 금지). 검사 `python3 gen/check_lore.py <학교들>`. `campus-lore.js`, `campus-season.js`가 읽는다. 행사 이름과 달은 출처가 있을 때만, 없으면 "축제 주간"처럼 이름 없이. 검사 `tests/loretest.js` |
 | `tools/site.json` | 다름 | 원점 [128.6104, 35.8905], 범위 [128.5999, 35.8815, 128.6208, 35.8994], 캠퍼스 경계 OSM way 224705986, 건물 종류 정규식 `kinds`, 이름별 손질 `overrides` |
 | `campus.json` | 다름 | `python3 tools/fetch_osm.py && python3 tools/build_campus.py` 생성물. 손으로 고치지 않는다 |
 | `index.html` | 제목만 다름 | 스크립트 순서: three, config, school, i18n, world, school-routes, player, combat, fleet-*, campus-olev-model, vehicles, wanted, shuttle-job, rpg, ui, roles, main |

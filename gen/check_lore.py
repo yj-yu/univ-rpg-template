@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""content/lore.json 학교 개성 키(fortune, cheer, calendar) 검사: 영어, 가운뎃점, 달 범위. python3 gen/check_lore.py <학교 폴더들>"""
+"""content/lore.json 학교 개성 키(fortune, cheer) 검사: 영어, 가운뎃점. python3 gen/check_lore.py <학교 폴더들>"""
 import json, sys, os
 bad = 0
 def chk(d, where, o, keys):
@@ -27,9 +27,5 @@ for d in sys.argv[1:]:
     if c:
         chk(d, 'cheer', c, ['n', 'd'])
         for i, o in enumerate(c.get('calls', [])): chk(d, f'cheer.calls[{i}]', o, ['t'])
-    for i, o in enumerate(j.get('calendar', [])):
-        chk(d, f'calendar[{i}]', o, ['n', 'd'])
-        ms = o.get('m') if isinstance(o.get('m'), list) else [o.get('m')]
-        if not ms or not all(isinstance(m, int) and 1 <= m <= 12 for m in ms): print(d, f'calendar[{i}] 달 m 이상', o.get('m')); bad += 1
-    print(f"  {os.path.basename(d.rstrip('/'))} 운세 {len(f.get('lines', []))}줄 물건 {len(f.get('items', []))} 응원 {'있음' if c else '없음'} 행사 {len(j.get('calendar', []))}")
+    print(f"  {os.path.basename(d.rstrip('/'))} 운세 {len(f.get('lines', []))}줄 물건 {len(f.get('items', []))} 응원 {'있음' if c else '없음'}")
 print('문제', bad); sys.exit(1 if bad else 0)
