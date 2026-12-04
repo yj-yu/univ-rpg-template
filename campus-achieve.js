@@ -86,6 +86,7 @@
     { id: "numball10", icon: "⚾", t: ["강의실 탐정", "Room detective"], d: ["강의실 번호 열 번 맞히기", "Guess 10 room numbers"], xp: 120, goal: 10, val: () => K.numball ? K.numball.state.w : 0 },
     { id: "wires10", icon: "💡", t: ["실험실 전기 반장", "Lab electrician"], d: ["전선 잇기 열 판", "Finish 10 lab wiring boards"], xp: 120, goal: 10, val: () => K.wires ? K.wires.state.w : 0 },
     { id: "crossing50", icon: "🚸", t: ["무사 등교", "Safe commute"], d: ["등굣길 건너기 50점", "Score 50 in School crossing"], xp: 150, goal: 50, val: () => K.crossing ? K.crossing.state.best : 0 },
+    { id: "climb50", icon: "🪜", t: ["옥상까지", "Up to the roof"], d: ["공학관 계단 50층", "Reach floor 50 in Stair climb"], xp: 150, goal: 50, val: () => K.climb ? K.climb.state.best : 0 },
     { id: "gold5", icon: "🥇", t: ["금메달 다섯 개", "Five golds"], d: ["내 기록장에서 금메달 다섯 개", "Earn 5 gold medals in My records"], xp: 200, goal: 5, val: () => K.records && K.records.golds ? K.records.golds() : 0 },
     { id: "postcard5", icon: "✉️", t: ["엽서 수집가", "Postcard collector"], d: ["서로 다른 건물 다섯 곳 앞에서 엽서 만들기", "Make postcards in front of 5 different buildings"], xp: 120, goal: 5, val: () => K.postcard ? K.postcard.state.places.length : 0 },
     { id: "hoops5", icon: "🏀", t: ["연속 다섯 골", "Five in a row"], d: ["농구 골대에 연속 다섯 골", "Sink five baskets in a row"], xp: 120, goal: 5, val: () => K.hoops ? K.hoops.state.best : 0 },
