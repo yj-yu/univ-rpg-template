@@ -27,3 +27,5 @@
 - 학교 facts는 영어 위키백과 학교 항목 Timeline에 날짜 붙은 사실이 많다. 기존 facts와 겹치는지 먼저 목록을 뽑아 본다. 학교 근처 세계유산, 명소 뉴스(korea.kr)도 학교다운 사실이 된다.
 - 모듈을 늦게 받을지 볼 때: 파일마다 `K.이름 =`을 뽑아 다른 .js가 그 이름을 쓰는지 grep, `K.on(`, 함수 덮어쓰기, onBuilt/onFrame 말고 다른 고리가 있는지 본다. tests/*test.js는 거의 다 `waitForFunction(... KRPG.이름)`으로 기다려서 늦게 받아도 그대로 통과한다. 학교 묶음은 30곳 = *-rpg에서 gwanak, kaist, postech, wild, army, univ를 뺀 것.
 - 이야기 길 근거로 회사 보도자료(kakaocorp.com 등)와 사적 항목(민족문화대백과)이 빠르다. 캠퍼스 밖 장소는 campus.json `poi` 정류장 이름(회사, 기관 이름)이나 `a` 구역 이름(공원, 개울)으로 잡으면 talestest가 바로 찾는다.
+- 삼각형, 성능 원인 찾기는 짐작 말고 `docs/ralph/tris.js`(장면을 돌며 메시 이름별 삼각형 순위, 30초)부터. T17은 건물을 의심했지만 실제 큰 몫은 먼 사람 InstancedMesh(frustumCulled=false)였다.
+- facts.json은 `json.dumps(d, ensure_ascii=False, indent=1)`로 써야 원래 들여쓰기와 같아 diff가 더한 줄만 나온다.

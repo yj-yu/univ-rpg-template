@@ -2,6 +2,7 @@
 
 새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
 
+- 15:33Z #10 T23 T11(chungnam, dgist) T17 push | template, chungnam-rpg, dgist-rpg | 25분 | 놀거리 창 3D 놀이 여섯(약 43KB)을 첫 화면 뒤로, 충남대와 DGIST facts 22→33(민족문화대백과, 영어 위키백과), 경북대 삼각형을 재 보니 건물이 아니라 먼 사람 구운 캐릭터(한 사람 6천, 67명 42만)라 화면 밖과 먼 거리(360m, 휴대폰 220m)를 건너뛰게 해 boot 삼각형 데스크톱 1.27M→0.99M, 휴대폰 695K→271K.
 - 14:33Z #9 T22 T20(jejunu, knsu) push, 30곳 sync | template, jejunu-rpg, knsu-rpg, 30곳 | 22분 | 작은 생물, 날씨 효과 29개(약 145KB)를 campus-fxlazy.js로 첫 화면 뒤에 받게 하고(boot와 효과 시험 6개 통과) 14:50 30곳에 sync, 제주대에 첨단과학기술단지 이야기 길(2004 애월 펜션 실험부터 2단지까지), 한체대에 몽촌토성 이야기 길(성내천 해자, 올림픽 발굴)을 더했다. Pages 4곳 성공 확인.
 - 13:38Z #8 T11(unist) T20(hanbat) T15 push, 회고 | unist-rpg, hanbat-rpg, template | 7분 | UNIST facts 21→33(슈퍼컴퓨팅센터, 첫 졸업, 배터리센터, 트랙, IBS 세 곳, 반구천 암각화 세계유산과 사연댐 수문), 한밭대에 '한밭이 대전이 되기까지' 이야기 길(1935년 대전부와 학교 이전이 같은 해), 회고용 stats.py. 회고: 랄프 회차 평균 9분, 학교 개성 11/13, 엔진 5/5. 콘텐츠 일은 회차당 두 학교까지로 늘렸다.
 - 12:39Z #7 T20(gist, gnu) T11(gist, inu) push | gist-rpg, gnu-rpg, inu-rpg, template | 7분 | GIST에 오룡동 이름과 사이언스밸리 이야기 길, facts 21→32, 경상국립대에 진주샛 초소형 위성 이야기 길(2019 개발 참여, 2027 캠퍼스 지상국), 인천대 facts 21→33. talestest 두 곳 통과, 가운뎃점 없음.
