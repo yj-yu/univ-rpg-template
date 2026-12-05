@@ -23,3 +23,5 @@
 - 정문 자료(at, rot, parts)를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`(1초)로 차도 겹침을 본다. 가운데 분리대 부품(|x|<1.6)은 길 한가운데가 제자리라 검사에서 뺀다. school.js는 vm에 document.documentElement.style 흉내가 있어야 읽힌다.
 - tests/에 새 파일을 만들기 전에 같은 이름이 있는지 본다(gatetest.js는 브라우저 사진 시험이 이미 있다).
 - 이야기 길 주제는 최근 지역 신문의 학교 연구 소식(위성, 지상국 등)도 좋다. 뉴스 2~3개를 WebFetch로 요약받으면 날짜, 크기, 예산이 바로 나오고, 장소는 campus.json `in:true` 건물에서 고른다(밖 건물은 학교 것인지 모르니 피한다).
+- talestest는 `node tests/talestest.js`로는 아무것도 안 나온다. `node tests/run.js tests/talestest.js /tmp/tt`(약 30초). 대전시청 '대전의 유래'(daejeon.go.kr/drh/…menuSeq=1717)처럼 시청 지명 유래 쪽도 근거로 빠르다.
+- 학교 facts는 영어 위키백과 학교 항목 Timeline에 날짜 붙은 사실이 많다. 기존 facts와 겹치는지 먼저 목록을 뽑아 본다. 학교 근처 세계유산, 명소 뉴스(korea.kr)도 학교다운 사실이 된다.

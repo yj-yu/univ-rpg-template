@@ -17,10 +17,11 @@
 - [x] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
 - [x] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [x] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
-- [~] (맡음 13:33Z) T20 tales 19개 학교(hanbat, jejunu, knsu) 한 곳씩 보강. 한 회차에 한 학교(dgist, gist, gnu 12-05 끝). 학교 도시와 역사 이야기 길 하나(공개 자료, 사람과 명물 포함, en), 확인 tests/talestest.js. #4에서 한 학교 10분 안팎.
-- [~] (맡음 13:33Z) T11 facts 21개 학교(unist) 보강(cbnu, gist, inu 12-05 끝). 다 끝나면 facts 22개인 학교(chungnam, dgist, jbnu, jejunu, kangwon, knue, kongju, kyungpook, sunchon)로 넓힌다.
+- [ ] T20 tales 19개 학교(jejunu, knsu) 보강. 한 회차에 두 학교까지(dgist, gist, gnu, hanbat 12-05 끝). 학교 도시와 역사 이야기 길 하나(공개 자료, 사람과 명물 포함, en), 확인 tests/talestest.js. #4에서 한 학교 10분 안팎.
+- [ ] T11 facts 22개 학교(chungnam, dgist, jbnu, jejunu, kangwon, knue, kongju, kyungpook, sunchon) 보강, 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
+회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
 - [x] T12 가운뎃점 검사(tests/middottest.js, 30곳 위반 없음. 5·18 같은 사건 표기만 있었다): 템플릿 tests/에 30곳 화면 문구와 content에서 U+00B7을 찾는 검사 스크립트를 두고(고유 이름 예외 목록), 지금 위반을 고친다.
 - [x] (12-05 개선 스레드: 첫 화면, 놀거리 90개, 메뉴 창, 30곳 content 모두 영어 있음. 패널 툴팁과 단추 이름만 고치고 tests/entest.js 추가) T13 영어 화면 누락: `?lang=en`으로 부팅해 화면에 남은 한글 문구를 찾아(boot 스크린샷이나 DOM 글자) I18N.L로 고친다. 가장 눈에 띄는 화면부터.
 - [x] (12-05 개선 스레드: 원인은 학교가 아니라 캐릭터 부품. campus-avatarbake.js로 한 사람 10~38번 → 1~3번, 경북대 휴대폰 153 → 111) T14 휴대폰 성능: T01 표에서 그리기 호출이 가장 많은 학교(uos, 휴대폰 212회, 다른 곳 150~173)를 `?gfx=low`로 재고 원인 모듈 하나를 줄인다(InstancedMesh, 병합, 거리 LOD).
@@ -33,4 +34,4 @@
 
 ## 루프 자체 개선
 - [x] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인
-- [~] (맡음 13:35Z) T15 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.
+- [x] T15 (docs/ralph/stats.py, 회고 #8에서 씀) 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.
