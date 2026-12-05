@@ -3,8 +3,8 @@
 위에서부터 고른다. `[ ]` 할 일, `[~] (맡음 HH:MMZ)` 하는 중, `[x]` 끝, `[!]` 막힘(이유는 PROGRESS). 회고 때 순서를 바꾼다.
 
 ## 먼저 (점검해서 할 일 만들기)
-- [~] (맡음 05:33Z) T01 표본 부팅 점검: 서로 다른 학교 6곳(kyungpook, kmou, gist, uos, knsu, jejunu)에서 boot.js를 돌려 콘솔 오류, 첫 화면 내려받기 양, `K.perf.calls()` 그리기 호출을 SCHOOLS.md 표로 남기고 고칠 것을 이 파일에 T번호로 추가한다.
-- [ ] T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
+- [x] T01 표본 부팅 점검: 서로 다른 학교 6곳(kyungpook, kmou, gist, uos, knsu, jejunu)에서 boot.js를 돌려 콘솔 오류, 첫 화면 내려받기 양, `K.perf.calls()` 그리기 호출을 SCHOOLS.md 표로 남기고 고칠 것을 이 파일에 T번호로 추가한다.
+- [~] (맡음 05:44Z) T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
 
 ## 학교 개성 (학교 저장소, sync 필요 없음)
 - [ ] T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
@@ -20,7 +20,10 @@
 ## 엔진 다듬기 (템플릿, :50 sync)
 - [ ] T12 가운뎃점 검사: 템플릿 tests/에 30곳 화면 문구와 content에서 U+00B7을 찾는 검사 스크립트를 두고(고유 이름 예외 목록), 지금 위반을 고친다.
 - [ ] T13 영어 화면 누락: `?lang=en`으로 부팅해 화면에 남은 한글 문구를 찾아(boot 스크린샷이나 DOM 글자) I18N.L로 고친다. 가장 눈에 띄는 화면부터.
-- [ ] T14 휴대폰 성능: T01 표에서 그리기 호출이 가장 많은 학교를 `?gfx=low`로 재고 원인 모듈 하나를 줄인다(InstancedMesh, 병합, 거리 LOD).
+- [ ] T14 휴대폰 성능: T01 표에서 그리기 호출이 가장 많은 학교(uos, 휴대폰 212회, 다른 곳 150~173)를 `?gfx=low`로 재고 원인 모듈 하나를 줄인다(InstancedMesh, 병합, 거리 LOD).
+
+- [ ] T16 첫 화면 무게: 템플릿 index.html 스크립트 250여 개 중 첫 화면에 필요 없는 것(눈, 별, 계절 놀이 등)을 KRPG.onBuilt 뒤 지연 로드로 돌릴 수 있는지 조사만 하고, 안전한 묶음 하나를 TASKS에 쪼개 적는다. Pages 실제 전송량은 `curl -s --compressed -o /dev/null -w "%{size_download}"`로 잰다.
+- [ ] T17 경북대(kyungpook) 건물 3107개로 데스크톱 삼각형이 가장 많다(1.27M). 캠퍼스 밖 동네 건물을 거리 LOD로 덜 그리는지 facades/build 쪽을 확인한다.
 
 ## 루프 자체 개선
 - [ ] T15 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.
