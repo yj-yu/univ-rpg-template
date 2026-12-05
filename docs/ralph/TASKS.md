@@ -18,9 +18,9 @@
 - [x] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [x] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
 - [x] T20 tales 19개 학교(jejunu 첨단과학기술단지 길, knsu 몽촌토성 길 #9 끝, dgist, gist, gnu, hanbat 앞서 끝). 남은 학교 보강은 SCHOOLS.md에서 tales 적은 곳을 다시 골라 새 일로.
-- [~] (맡음 19:34Z) T11 facts 22개 학교(kyungpook, gnu) 보강(#13에 jejunu 22→32, sunchon 22→32 끝, #12에 knue 22→33, kongju 22→31, #11에 jbnu 22→33, kangwon 22→34 끝), 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist와 22개였던 chungnam, dgist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
+- [x] (#14: kyungpook 22→33, gnu 22→33) T11 facts 22개 학교(kyungpook, gnu) 보강(#13에 jejunu 22→32, sunchon 22→32 끝, #12에 knue 22→33, kongju 22→31, #11에 jbnu 22→33, kangwon 22→34 끝), 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist와 22개였던 chungnam, dgist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
 
-- [~] (맡음 19:37Z: changwon, chonnam) T29 facts 23개 학교(changwon, chonnam, hanbat, knsu, pnu) 보강, 한 회차 두 학교. T11과 같은 방법.
+- [ ] T29 facts 23개 학교(hanbat, knsu, pnu) 보강(#14에 changwon 23→33, chonnam 23→33 끝), 한 회차 두 학교. T11과 같은 방법.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
@@ -42,7 +42,7 @@
 - [x] (#13: 화분 덤불 rockS 36면, 에어컨 팬은 원판, 볼라드 띠는 뚜껑 없는 띠, 차와 자전거 바퀴 분할 줄여 street-props-small 153k→126k, 호출 그대로. 남은 큰 틀은 L b0.08,4,0.08 10k 기둥, L b2.5,0.05,0.05 8k 가로대) T27 삼각형 3단계: 울타리 정리 뒤 경북대 데스크톱 순위는 street-props 157k, street-props-small 153k(5칸), street-asphalt 88k, buildings-walls 85k. 작은 소품 153k 안에서 많이 쓰는 틀(#12 계측: 가로대 b4,.05,.05 뒤로는 c.13,.17,9,7 가로등 기둥 6k, 화분 원기둥 c.75,.75,1.3,12 3.6k)을 같은 방법으로 세어 면 수를 줄일 곳을 찾는다. 계측 방법은 LEARNINGS(put에 틀 이름 세기).
 - [x] (#13: 막대 값을 200ms마다 4초까지 기다리게, funtest 통과) T28 funtest 깜박임: tests/funtest.js가 4분 30초 걸리고 금속탐지기 막대(dtBar, 400ms 기다림)가 느린 기계에서 0으로 떨어진다. 막대를 기다리는 waitForFunction이나 K.detector 값으로 바꾼다.
 
-- [~] (맡음 19:34Z) T30 삼각형 4단계: #13 뒤 남은 큰 틀 L b0.08,4,0.08 기둥 10k, L b2.5,0.05,0.05 가로대 8k(street-props-small, 경북대 데스크톱). 같은 계측으로 면을 줄이거나 이어 붙인다.
+- [x] (#14: 캠퍼스 담장 돌 담, 덮개, 가로대 둘을 구간마다 한 줄로, 주차 차 바퀴 안쪽 면과 볼라드 밑면을 빼 경북대 데스크톱 거리 소품 330k→291k, 호출 그대로. 남은 큰 틀: 바퀴 띠 o.33 14k, 운동장 기둥 b.08,4 10k, 볼라드 반사띠 9k, 담장 기둥 b.12,1.35 8k) T30 삼각형 4단계: #13 뒤 남은 큰 틀 L b0.08,4,0.08 기둥 10k, L b2.5,0.05,0.05 가로대 8k(street-props-small, 경북대 데스크톱). 같은 계측으로 면을 줄이거나 이어 붙인다.
 
 ## 루프 자체 개선
 - [x] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인

@@ -2,6 +2,8 @@
 
 새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
 
+SYNC 대기: campus-street.js(#14 담장 잇기, 바퀴, 볼라드). 다음 :50 회차가 템플릿 pull 뒤 30곳 sync.
+- 19:38Z #14 T30 T11(kyungpook, gnu) T29(changwon, chonnam) push | template, kyungpook-rpg, gnu-rpg, changwon-rpg, chonnam-rpg | 6분 | 캠퍼스 담장 돌 담, 덮개, 가로대를 끊기지 않은 구간마다 한 줄로 잇고 주차 차 바퀴와 볼라드의 안 보이는 면을 빼 경북대 데스크톱 거리 소품 삼각형 330k→291k(호출 그대로, boot, streettest 통과), facts 네 곳 22~23→33(민족문화대백과 학교와 박물관 항목, 영어 위키백과, 전남대 요람 PDF). :50 시간대 전에 끝나 sync는 대기.
 - 18:43Z #13 T27 T11(jejunu, sunchon) T28 push | template, jejunu-rpg, sunchon-rpg | 11분 | 작은 거리 소품 틀(화분 덤불, 에어컨 팬, 볼라드 띠, 바퀴)을 가볍게 해 경북대 데스크톱 street-props-small 153k→126k(boot, streettest 통과), 제주대 facts 22→32(옛 용담, 서귀포 캠퍼스 등), 순천대 22→32(영어 위키백과, 91주년 기사), funtest 금속탐지기 막대를 기다리게 고쳐 통과. 18:50Z 30곳 sync(다른 스레드 변경 포함), 경북대 boot 통과.
 - 17:33Z #12 T26 T11(knue, kongju) T25 push, 회고 | template, knue-rpg, kongju-rpg, 30곳 | 35분 | 운동장 공막이 울타리 가로대를 구간마다 한 줄로 이어(비탈은 기울임) 경북대 데스크톱 street-props 181k→157k(호출 그대로, 칸 나누기는 이득 2~4%라 버림), 교원대 facts 22→33(황새 복원 연혁 등, 영어 위키백과, 경향신문), 공주대 22→31(영어 위키백과, 충남대 통합 기사), 숨은 고양이, 야식 배달, 깜짝 보물, 낚시, 눈사람, 공차기, 연날리기 약 58KB를 funlazy로 옮겼다(boot, kite, snowmen 통과, funtest는 금속탐지기 막대만 실패하는데 이 컨테이너가 2.5fps라 원래 판도 같다, T28). 17:53Z 30곳 sync(울타리, 다른 스레드 gfx-modern 포함), 경북대 boot 통과. 회고: 랄프 11회차 평균 11.4분, 엔진 9/9, 학교 16/18.
 - 16:32Z #11 T24 T11(jbnu, kangwon) push | template, jbnu-rpg, kangwon-rpg | 9분 | 데스크톱에도 먼 덤불, 꽃, 바위, 줄기와 작은 거리 소품 덜어내기를 넣어 경북대 데스크톱 삼각형 0.99M→약 0.89M(호출 +2, boot, nature, street, vcull 통과), 전북대 facts 22→33, 강원대 22→34(민족문화대백과, 영어 위키백과), gfx-modern 호출 증가는 없음을 확인. 16:51Z 30곳 sync push(gfx-modern, T24, 캐릭터 자원 해제), 경북대 boot 통과.
