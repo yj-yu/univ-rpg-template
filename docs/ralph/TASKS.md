@@ -17,7 +17,7 @@
 - [x] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
 - [x] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [x] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
-- [~] (맡음 14:34Z) T20 tales 19개 학교(jejunu, knsu) 보강. 한 회차에 두 학교까지(dgist, gist, gnu, hanbat 12-05 끝). 학교 도시와 역사 이야기 길 하나(공개 자료, 사람과 명물 포함, en), 확인 tests/talestest.js. #4에서 한 학교 10분 안팎.
+- [x] T20 tales 19개 학교(jejunu 첨단과학기술단지 길, knsu 몽촌토성 길 #9 끝, dgist, gist, gnu, hanbat 앞서 끝). 남은 학교 보강은 SCHOOLS.md에서 tales 적은 곳을 다시 골라 새 일로.
 - [ ] T11 facts 22개 학교(chungnam, dgist, jbnu, jejunu, kangwon, knue, kongju, kyungpook, sunchon) 보강, 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
@@ -27,7 +27,8 @@
 - [x] (12-05 개선 스레드: 원인은 학교가 아니라 캐릭터 부품. campus-avatarbake.js로 한 사람 10~38번 → 1~3번, 경북대 휴대폰 153 → 111) T14 휴대폰 성능: T01 표에서 그리기 호출이 가장 많은 학교(uos, 휴대폰 212회, 다른 곳 150~173)를 `?gfx=low`로 재고 원인 모듈 하나를 줄인다(InstancedMesh, 병합, 거리 LOD).
 
 - [x] T16 첫 화면 무게(12-05 개선 스레드): 창 안 놀이 15개(기록장, 추천 놀이, 뽑기, 운세, 엽서, 퀴즈, 수강신청 등 약 125KB)를 index.html에서 campus-funlazy.js LIST로 옮겼다. sync.py는 템플릿에 있는 파일이 학교 index에만 남아 있으면 빼도록 고쳤다(두 번 읽기 방지). 단추가 있는 놀이(빙고, 수수께끼, 사진 찾기)는 단추 줄 순서 때문에 남겼다.
-- [~] (맡음 14:34Z) T22 첫 화면 무게 2단계: 3D를 부팅 때 만들지만 첫 몇 초에 안 보여도 되는 효과(campus-sky 계열 말고 작은 날씨, 생물 효과: 나비, 반딧불, 잠자리, 개구리 등)를 별도 늦은 목록으로 옮길 수 있는지. onFrame만 쓰고 다른 모듈이 부팅 때 읽지 않는지 grep으로 확인, tests/*test.js가 바로 찾는지도.
+- [x] (#9: campus-fxlazy.js로 29개 약 145KB를 onBuilt 뒤 쉬는 틈에 받음. sky, weather 본체, nature, puddles, 소리 등 다른 모듈이 기대는 것은 남김) T22 첫 화면 무게 2단계: 작은 생물, 날씨 효과를 늦은 목록으로.
+- [ ] T23 첫 화면 무게 3단계: index.html 남은 놀이(campus-hideseek, rush, treasure, fishing, snowroll, soccer, kite, hoops 등 단추로 시작하는 3D 놀이)를 단추 누를 때 받게 할 수 있는지. funmenu 단추 줄이 부팅 때 자기 칸을 넣는 구조라 단추만 먼저 그리고 파일은 누를 때 받는 얇은 껍데기가 필요하다. 30분 넘으면 쪼갠다.
 - [ ] T17 경북대(kyungpook) 건물 3107개로 데스크톱 삼각형이 가장 많다(1.27M). 캠퍼스 밖 동네 건물을 거리 LOD로 덜 그리는지 facades/build 쪽을 확인한다.
 
 - [x] T21 정문이 차도 위에 서던 문제(사용자 12-05 요청): campus-gatefit.js가 길 따라 자리를 옮기고 tests/gatefit.js로 30곳 확인(21곳 겹침에서 0곳). 정문 자료를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`로 다시 본다.
