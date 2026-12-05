@@ -7,15 +7,17 @@
 - [x] T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
 
 ## 학교 개성 (학교 저장소, sync 필요 없음)
+회고 #4: 콘텐츠 보강(facts, tales)은 4번 중 4번 성공, 정문은 근거 사진이 없어 5번 중 2번 막힘. 정문은 사진 후보를 먼저 찾은 학교만 새 일로 올린다.
 - [!] (근거 없음, 위키미디어 공용에 정문 사진 없음) T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
 - [x] T04 순천대(sunchon-rpg) 정문 parts (T03과 같은 방법). 후보 사진 File:Suncheon National University.JPG(CC BY-SA 3.0, 정문인지 아직 안 봄)
 - [x] T05 교통대(ut-rpg) 정문 parts
 - [x] T06 목포해양대(mmu-rpg) 정문 parts
 - [!] (근거 부분만: 위키미디어 File:Gate Signboard.jpg는 화강암 기둥, 들보, 녹색 세로 현판 가까이 사진뿐이라 기둥 수와 폭을 모름. File:Gate of Creativity.jpg는 테크노파크 쪽 창의문) T07 서울과기대(seoultech-rpg) 정문 parts. 전체 모습 공개 사진을 찾으면 다시
 - [x] T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
-- [~] (맡음 08:33Z) T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
-- [~] (맡음 08:33Z) T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
-- [~] (맡음 08:36Z) T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
+- [x] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
+- [x] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
+- [x] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
+- [ ] T20 tales 19개 학교(dgist, gist, gnu, hanbat, jejunu, knsu) 한 곳씩 보강. 한 회차에 한 학교. 학교 도시와 역사 이야기 길 하나(공개 자료, 사람과 명물 포함, en), 확인 tests/talestest.js. #4에서 한 학교 10분 안팎.
 - [ ] T11 facts 21개 학교(cbnu, gist, inu, unist) 한 곳씩 보강. 한 회차에 한 학교.
 
 ## 엔진 다듬기 (템플릿, :50 sync)

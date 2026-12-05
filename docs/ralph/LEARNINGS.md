@@ -15,3 +15,5 @@
 - 위키미디어 사진 받기: thumb.wikimedia.org는 프록시가 막고 원본 upload 주소는 429. thumburl의 호스트만 upload.wikimedia.org로 바꾸면(…/thumb/…/960px-…) 받힌다. API를 10번 넘게 빨리 부르면 빈 응답이 오니 60초 쉬고 다시.
 - 정문 사진 찾기는 `generator=search&gsrsearch=<한글 학교명>&prop=imageinfo&iiprop=extmetadata`로 설명(ImageDescription)까지 한 번에 받아 "정문"을 고르면 빠르다(교통대는 영문 검색에 안 걸렸다).
 - 정문 parts의 m=1(pair)은 자리만 x를 뒤집고 shape 점은 안 뒤집는다. 비대칭 shape는 `SH(mirror(pts),...)`로 따로 한 벌 더 쓴다.
+- facts나 tales 보강 근거는 한국민족문화대백과(encykorea.aks.ac.kr/Article/E…) 학교 항목을 WebFetch하면 연혁, 부속기관, 옛 교화, 자매결연이 한 번에 나온다. 지역 신문(전북일보 jjan.kr 등) 기사 2~3개를 더하면 학교 하나 10분 안에 끝난다. 실명(총장 등)은 빼고 쓴다.
+- tales.json을 json.dump로 다시 쓰면 들여쓰기가 바뀌어 diff가 커지지만 시험은 통과한다. 새 장소는 campus.json `b[].n` 이름 목록을 먼저 뽑아 고르면 talestest에서 all 단계가 다 잡힌다.
