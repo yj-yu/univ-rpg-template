@@ -7,7 +7,7 @@
 - [x] T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
 
 ## 학교 개성 (학교 저장소, sync 필요 없음)
-- [ ] T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
+- [~] (맡음 06:33Z) T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
 - [ ] T04 순천대(sunchon-rpg) 정문 parts (T03과 같은 방법)
 - [ ] T05 교통대(ut-rpg) 정문 parts
 - [ ] T06 목포해양대(mmu-rpg) 정문 parts
