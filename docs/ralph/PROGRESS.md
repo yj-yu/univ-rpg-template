@@ -2,6 +2,8 @@
 
 새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
 
+SYNC 대기: T25 놀이 7종 funlazy(index.html, campus-funlazy.js), 다음 :50 시간대에 sync
+- 17:33Z #12 T26 T11(knue, kongju) T25 push, 회고 | template, knue-rpg, kongju-rpg, 30곳 | 35분 | 운동장 공막이 울타리 가로대를 구간마다 한 줄로 이어(비탈은 기울임) 경북대 데스크톱 street-props 181k→157k(호출 그대로, 칸 나누기는 이득 2~4%라 버림), 교원대 facts 22→33(황새 복원 연혁 등, 영어 위키백과, 경향신문), 공주대 22→31(영어 위키백과, 충남대 통합 기사), 숨은 고양이, 야식 배달, 깜짝 보물, 낚시, 눈사람, 공차기, 연날리기 약 58KB를 funlazy로 옮겼다(boot, kite, snowmen 통과, funtest는 금속탐지기 막대만 실패하는데 이 컨테이너가 2.5fps라 원래 판도 같다, T28). 17:53Z 30곳 sync(울타리, 다른 스레드 gfx-modern 포함), 경북대 boot 통과. 회고: 랄프 11회차 평균 11.4분, 엔진 9/9, 학교 16/18.
 - 16:32Z #11 T24 T11(jbnu, kangwon) push | template, jbnu-rpg, kangwon-rpg | 9분 | 데스크톱에도 먼 덤불, 꽃, 바위, 줄기와 작은 거리 소품 덜어내기를 넣어 경북대 데스크톱 삼각형 0.99M→약 0.89M(호출 +2, boot, nature, street, vcull 통과), 전북대 facts 22→33, 강원대 22→34(민족문화대백과, 영어 위키백과), gfx-modern 호출 증가는 없음을 확인. 16:51Z 30곳 sync push(gfx-modern, T24, 캐릭터 자원 해제), 경북대 boot 통과.
 - 15:33Z #10 T23 T11(chungnam, dgist) T17 push | template, chungnam-rpg, dgist-rpg | 25분 | 놀거리 창 3D 놀이 여섯(약 43KB)을 첫 화면 뒤로, 충남대와 DGIST facts 22→33(민족문화대백과, 영어 위키백과), 경북대 삼각형을 재 보니 건물이 아니라 먼 사람 구운 캐릭터(한 사람 6천, 67명 42만)라 화면 밖과 먼 거리(360m, 휴대폰 220m)를 건너뛰게 해 boot 삼각형 데스크톱 1.27M→0.99M, 휴대폰 695K→271K. 15:52Z 30곳 sync(다른 세션의 gfx-modern.js는 boot 셰이더 오류라 빼고, 템플릿에서 오류만 고침).
 - 14:33Z #9 T22 T20(jejunu, knsu) push, 30곳 sync | template, jejunu-rpg, knsu-rpg, 30곳 | 22분 | 작은 생물, 날씨 효과 29개(약 145KB)를 campus-fxlazy.js로 첫 화면 뒤에 받게 하고(boot와 효과 시험 6개 통과) 14:50 30곳에 sync, 제주대에 첨단과학기술단지 이야기 길(2004 애월 펜션 실험부터 2단지까지), 한체대에 몽촌토성 이야기 길(성내천 해자, 올림픽 발굴)을 더했다. Pages 4곳 성공 확인.

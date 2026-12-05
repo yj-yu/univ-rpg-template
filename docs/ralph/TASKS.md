@@ -18,7 +18,7 @@
 - [x] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [x] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
 - [x] T20 tales 19개 학교(jejunu 첨단과학기술단지 길, knsu 몽촌토성 길 #9 끝, dgist, gist, gnu, hanbat 앞서 끝). 남은 학교 보강은 SCHOOLS.md에서 tales 적은 곳을 다시 골라 새 일로.
-- [~] (맡음 17:39Z, knue kongju) T11 facts 22개 학교(jejunu, knue, kongju, kyungpook, sunchon) 보강(#11에 jbnu 22→33, kangwon 22→34 끝), 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist와 22개였던 chungnam, dgist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
+- [ ] T11 facts 22개 학교(jejunu, kyungpook, sunchon) 보강(#12에 knue 22→33, kongju 22→31, #11에 jbnu 22→33, kangwon 22→34 끝), 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist와 22개였던 chungnam, dgist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
@@ -33,9 +33,12 @@
 
 - [x] (#11: 데스크톱도 덤불 300m, 꽃 200m, 바위 450m, 줄기 520m 밖과 0.7m 미만 거리 소품 280m 밖을 덜어 0.99M→약 0.89M, 호출 +2. 큰 거리 소품 street-props 181k는 남음, T26) T24 삼각형 2단계: tris.js 순위에서 street-props(-small) 385k, nature-shrubs 138k, nature-trunks 129k(경북대 데스크톱). 거리 소품과 덤불을 거리별로 덜 그리거나(먼 칸 숨기기) 낮은 품질에서 줄인다. 확인 `GFX=low node tests/run.js $PWD/docs/ralph/tris.js /tmp/tr`.
 - [x] (#12: 칸 나누기는 시험해 보니 처음 자리에서 대부분 500m 안이라 삼각형 2~4% 줄고 호출 +4라 버렸다. 대신 운동장 공막이 울타리 가로대를 4m 칸마다 따로 두지 않고 끊기지 않은 구간을 한 줄로(비탈은 기울여서) 이어 street-props 181k→157k, 호출 그대로) T26 큰 거리 소품(street-props, 경북대 데스크톱 181k 한 덩어리): 데스크톱은 칸 없이 하나라 900m까지 다 그린다. 600m 칸으로 나눠 먼 칸을 숨길지, 호출 증가(그림자 포함 칸당 2)와 비교해 정한다. tris.js에 QS 환경변수로 쿼리를 더할 수 있다.
-- [ ] T25 단추 줄 3D 놀이(hideseek, rush, treasure, fishing, snowroll, soccer, kite, hoops) 늦게 받기: funmenu 단추 줄에 이름과 아이콘만 먼저 넣고 누르면 파일을 받아 시작하는 얇은 껍데기. 30분 넘으면 쪼갠다.
+- [x] (#12: 껍데기 없이 funlazy LIST로 옮겼다. 이 놀이들은 단추로만 시작하는 게 아니라 늘 도는 세계 놀이(숨은 고양이, 깜짝 보물, 운동장 공)라 첫 화면 뒤 쉬는 틈에 받아도 된다. hideseek, rush, treasure, fishing, snowroll, soccer, kite 약 58KB. 시작 자리에 바로 서는 농구 골대만 남김) T25 단추 줄 3D 놀이(hideseek, rush, treasure, fishing, snowroll, soccer, kite, hoops) 늦게 받기: funmenu 단추 줄에 이름과 아이콘만 먼저 넣고 누르면 파일을 받아 시작하는 얇은 껍데기. 30분 넘으면 쪼갠다.
 
 - [x] T21 정문이 차도 위에 서던 문제(사용자 12-05 요청): campus-gatefit.js가 길 따라 자리를 옮기고 tests/gatefit.js로 30곳 확인(21곳 겹침에서 0곳). 정문 자료를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`로 다시 본다.
+
+- [ ] T27 삼각형 3단계: 울타리 정리 뒤 경북대 데스크톱 순위는 street-props 157k, street-props-small 153k(5칸), street-asphalt 88k, buildings-walls 85k. 작은 소품 153k 안에서 많이 쓰는 틀(#12 계측: 가로대 b4,.05,.05 뒤로는 c.13,.17,9,7 가로등 기둥 6k, 화분 원기둥 c.75,.75,1.3,12 3.6k)을 같은 방법으로 세어 면 수를 줄일 곳을 찾는다. 계측 방법은 LEARNINGS(put에 틀 이름 세기).
+- [ ] T28 funtest 깜박임: tests/funtest.js가 4분 30초 걸리고 금속탐지기 막대(dtBar, 400ms 기다림)가 느린 기계에서 0으로 떨어진다. 막대를 기다리는 waitForFunction이나 K.detector 값으로 바꾼다.
 
 ## 루프 자체 개선
 - [x] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인
