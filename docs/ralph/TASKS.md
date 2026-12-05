@@ -18,7 +18,7 @@
 - [x] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [x] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
 - [ ] T20 tales 19개 학교(hanbat, jejunu, knsu) 한 곳씩 보강. 한 회차에 한 학교(dgist, gist, gnu 12-05 끝). 학교 도시와 역사 이야기 길 하나(공개 자료, 사람과 명물 포함, en), 확인 tests/talestest.js. #4에서 한 학교 10분 안팎.
-- [~] (맡음 12:38Z, inu) T11 facts 21개 학교(inu, unist) 한 곳씩 보강. 한 회차에 한 학교(cbnu, gist 12-05 끝).
+- [ ] T11 facts 21개 학교(unist) 보강(cbnu, gist, inu 12-05 끝). 다 끝나면 facts 22개인 학교(chungnam, dgist, jbnu, jejunu, kangwon, knue, kongju, kyungpook, sunchon)로 넓힌다.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 - [x] T12 가운뎃점 검사(tests/middottest.js, 30곳 위반 없음. 5·18 같은 사건 표기만 있었다): 템플릿 tests/에 30곳 화면 문구와 content에서 U+00B7을 찾는 검사 스크립트를 두고(고유 이름 예외 목록), 지금 위반을 고친다.

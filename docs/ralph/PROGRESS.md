@@ -2,6 +2,7 @@
 
 새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
 
+- 12:39Z #7 T20(gist, gnu) T11(gist, inu) push | gist-rpg, gnu-rpg, inu-rpg, template | 7분 | GIST에 오룡동 이름과 사이언스밸리 이야기 길, facts 21→32, 경상국립대에 진주샛 초소형 위성 이야기 길(2019 개발 참여, 2027 캠퍼스 지상국), 인천대 facts 21→33. talestest 두 곳 통과, 가운뎃점 없음.
 - 12:40Z 개선 스레드 T16 push | template | 25분 | 창 놀이 15개를 첫 화면 뒤에 받게(funlazy LIST) 옮기고 sync.py가 학교 index에 남은 엔진 파일을 빼게 했다. 템플릿 roles.json 영어 단계에 남은 한글 건물 이름 8개도 영어로. funtest, boot 통과.
 - 12:08Z 개선 스레드 T13 T14 push | template | 20분 | 영어 화면은 거의 다 되어 있어 패널 툴팁과 도움말 단추 이름만 고치고 영어 화면 검사(tests/entest.js)를 만들었다. 휴대폰 그리기 호출의 큰 몫은 부품식 캐릭터(한 사람 22~38번)라 campus-avatarbake.js로 한 메시로 굽게 했다(153 → 111). sync는 다음 :00.
 - 11:58Z 사람 요청 T21 push | template, 30곳 sync, kangwon/inu/pknu/gknu/chungnam 자료 | 25분 | 정문 21곳이 기둥이나 담을 차도에 두고 있어 campus-gatefit.js로 길 따라 옮기게 하고, 엔진이 못 푸는 5곳은 at, fitRange, 한옥 mid를 고쳤다. 루프는 24시간(12-06 11:40Z)으로 늘리고 새 예약 작업을 만들었다.
