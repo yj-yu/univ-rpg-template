@@ -10,9 +10,9 @@
 - [!] (근거 없음) T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
 - [ ] T04 순천대(sunchon-rpg) 정문 parts (T03과 같은 방법)
 - [ ] T05 교통대(ut-rpg) 정문 parts
-- [ ] T06 목포해양대(mmu-rpg) 정문 parts
+- [~] (맡음 06:40Z) T06 목포해양대(mmu-rpg) 정문 parts
 - [ ] T07 서울과기대(seoultech-rpg) 정문 parts
-- [~] (맡음 06:40Z) T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
+- [x] T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
 - [ ] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
 - [ ] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [ ] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
