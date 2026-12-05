@@ -15,7 +15,7 @@
 - [x] T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
 - [~] (맡음 08:33Z) T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
 - [~] (맡음 08:33Z) T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
-- [ ] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
+- [~] (맡음 08:36Z) T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
 - [ ] T11 facts 21개 학교(cbnu, gist, inu, unist) 한 곳씩 보강. 한 회차에 한 학교.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
