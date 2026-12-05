@@ -1489,6 +1489,55 @@
     /* ---------- 메시 ---------- */
     const asphMat = new T.MeshStandardMaterial({ map: asphaltTex, roughness: .92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
     const sideMat = new T.MeshStandardMaterial({ map: paverTex, vertexColors: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    const roadU = {
+      uRdWet: { value: 0 },
+      uRdDay: { value: 1 },
+      uRdSky: { value: new T.Color("#b9d8ef") }
+    };
+    const RD_NOISE = "float rdH(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
+      "float rdN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(rdH(i),rdH(i+vec2(1.0,0.0)),f.x),mix(rdH(i+vec2(0.0,1.0)),rdH(i+vec2(1.0,1.0)),f.x),f.y);}\n";
+    function enhanceRoadMat(mat, isAsph) {
+      mat.userData = mat.userData || {};
+      mat.userData.gfxSpecAA = 1; // SpecAA 내장(gfx-modern.js 중복 패치 방지)
+      const dryK = isAsph ? 0.032 : 0.018;
+      const wetK = isAsph ? 0.085 : 0.055;
+      const pudK = isAsph ? 0.10 : 0.06;
+      mat.onBeforeCompile = function (sh) {
+        sh.uniforms.uRdWet = roadU.uRdWet;
+        sh.uniforms.uRdDay = roadU.uRdDay;
+        sh.uniforms.uRdSky = roadU.uRdSky;
+        sh.vertexShader = sh.vertexShader
+          .replace("#include <common>", "#include <common>\nvarying vec3 vRdW;\nvarying vec3 vRdN;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRdW = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvRdN = normalize(mat3(modelMatrix) * objectNormal);");
+        let fs = sh.fragmentShader.replace("#include <common>",
+          "#include <common>\nuniform float uRdWet;\nuniform float uRdDay;\nuniform vec3 uRdSky;\nvarying vec3 vRdW;\nvarying vec3 vRdN;\n" + (LOW ? "" : RD_NOISE));
+        fs = fs.replace("#include <color_fragment>", [
+          "#include <color_fragment>",
+          "float rdPud = 0.0;",
+          LOW ? "" : (isAsph ? "{ float rw1 = rdN(vRdW.xz * 0.16), rw2 = rdN(vRdW.xz * 0.85 + 4.1); diffuseColor.rgb *= 0.95 + 0.10 * (rw1 * 0.65 + rw2 * 0.35); }" : ""),
+          LOW ? "" : "if (uRdWet > 0.01) { float rBasin = rdN(vRdW.xz * 0.38) * 0.65 + rdN(vRdW.xz * 1.25 + 7.3) * 0.35; rdPud = smoothstep(0.64 - 0.06 * uRdWet, 0.74 - 0.04 * uRdWet, rBasin) * uRdWet; diffuseColor.rgb *= 1.0 - 0.18 * rdPud; }"
+        ].filter(Boolean).join("\n"));
+        fs = fs.replace("#include <roughnessmap_fragment>",
+          "#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.12, rdPud);");
+        fs = fs.replace("#include <normal_fragment_maps>", [
+          "#include <normal_fragment_maps>",
+          "{ vec3 gmDx = dFdx(normal); vec3 gmDy = dFdy(normal);",
+          "  float gmVar = clamp(max(dot(gmDx, gmDx), dot(gmDy, gmDy)), 0.0, 0.25);",
+          "  roughnessFactor = clamp(sqrt(roughnessFactor * roughnessFactor + gmVar * 0.35), 0.04, 1.0); }"
+        ].join("\n"));
+        fs = fs.replace("#include <emissivemap_fragment>", [
+          "#include <emissivemap_fragment>",
+          "{ vec3 rdV = normalize(cameraPosition - vRdW);",
+          "  float rdFr = pow(1.0 - clamp(dot(normalize(vRdN), rdV), 0.0, 1.0), 4.0);",
+          `  totalEmissiveRadiance += uRdSky * rdFr * (${dryK.toFixed(3)} + ${wetK.toFixed(3)} * uRdWet + ${pudK.toFixed(3)} * rdPud) * (0.18 + 0.82 * uRdDay); }`
+        ].join("\n"));
+        sh.fragmentShader = fs;
+      };
+      mat.customProgramCacheKey = () => (isAsph ? "street-asph-v1" : "street-side-v1") + (LOW ? "-l" : "");
+      mat.needsUpdate = true;
+    }
+    enhanceRoadMat(asphMat, true);
+    enhanceRoadMat(sideMat, false);
     const markMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .7, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
     for (let i = 0; i < curb.p.length / 3; i++) { props.p.push(curb.p[i * 3], curb.p[i * 3 + 1], curb.p[i * 3 + 2]); props.n.push(curb.n[i * 3], curb.n[i * 3 + 1], curb.n[i * 3 + 2]); props.c.push(curb.c[i * 3], curb.c[i * 3 + 1], curb.c[i * 3 + 2]); }
     // 200m 칸으로 나눠 메시를 만든다: 카메라 뒤와 먼 칸은 그리지 않는다(절두체 컬링 + 거리)
@@ -1523,11 +1572,17 @@
       if ((ft += wallDt || dt) < .4) return; ft = 0; const cp = K.camera.position;
       for (const grp of tileGroups) { const far = grp.userData.far; for (const m of grp.children) { const sp = m.geometry.boundingSphere; m.visible = Math.hypot(sp.center.x - cp.x, sp.center.z - cp.z) - sp.radius < far; } }
     });
-    // 젖은 날: 아스팔트와 보도블록이 어둡고 반들거린다
+    // 젖은 날: 아스팔트와 보도블록이 어둡고 반들거린다(+ 프레넬 하늘 광택)
     let wt = 0, lastWet = -1;
     K.onFrame((dt, end, wallDt) => {
       if ((wt += wallDt || dt) < .5) return; wt = 0;
+      const fog = K.scene.fog ? K.scene.fog.color : K.scene.background;
+      if (fog && fog.isColor) roadU.uRdSky.value.copy(fog);
+      const sdY = K.sunDir ? K.sunDir.y : 1;
+      const un = K.skyDome?.material?.uniforms?.uNight?.value || 0;
+      roadU.uRdDay.value = Math.max(0, Math.min(1, sdY * 3 + .15)) * (1 - un);
       const wet = Math.round(((K.weather && K.weather.wet) || 0) * 20) / 20; if (wet === lastWet) return; lastWet = wet;
+      roadU.uRdWet.value = wet;
       asphMat.roughness = .92 - .55 * wet; asphMat.color.setScalar(1 - .35 * wet); sideMat.roughness = .9 - .4 * wet; sideMat.color.setScalar(1 - .25 * wet);
     });
     const tris = m => !m ? 0 : m.userData && m.userData.tris != null ? m.userData.tris : m.geometry.attributes.position.count / 3;
