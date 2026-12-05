@@ -19,3 +19,4 @@
 - tales.json을 json.dump로 다시 쓰면 들여쓰기가 바뀌어 diff가 커지지만 시험은 통과한다. 새 장소는 campus.json `b[].n` 이름 목록을 먼저 뽑아 고르면 talestest에서 all 단계가 다 잡힌다.
 - 가운뎃점 검사는 `node tests/middottest.js ../*-rpg`(브라우저 없이 1초). kaist, postech, gwanak, wild는 다른 엔진이라 빼고 돌린다.
 - 이야기 길에 학교가 있는 동네(읍, 군) 이름 역사를 엮으면 근거가 민족문화대백과 지명 항목 하나로 끝난다(DGIST 현풍읍 E0063452).
+- sync.py는 복사만 하고 커밋은 안 한다. 30곳은 `ls -d *-rpg`에서 gwanak, kaist, postech, wild를 뺀 목록. 같이 묶여 가는 다른 스레드 엔진 변경도 함께 sync된다(정상). 마지막 회차(10:31)는 :50 시간대가 마감 뒤라 sync는 그 앞 회차가 기다렸다 한다.
