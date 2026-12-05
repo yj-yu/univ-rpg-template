@@ -456,7 +456,7 @@
     }
 
     // 근처 보행자들의 같은 신체 부위를 한 번에 그린다. 같은 관절 모형을 차례로 자세만 바꿔 쓴다.
-    const rig = K.makeStudent("#ffffff"), baseScale = rig.scale.y;
+    const rig = K.makeStudent("#ffffff", {instanced:true}), baseScale = rig.scale.y;
     const parts = [];
     rig.traverse(node => { if (node.isMesh) parts.push(node); });
     let batches = [], capacity = 0;
