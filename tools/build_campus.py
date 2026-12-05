@@ -106,7 +106,7 @@ if isinstance(CFG.get('sea'), dict):
         if tg.get('natural') == 'coastline':
             cs = coords(ids)
             segs += [(cs[i], cs[i + 1]) for i in range(len(cs) - 1)]
-    sea = np.zeros(HA.shape, bool)
+    sea = np.zeros(HA.shape, bool); cdist = np.full(HA.shape, 1e9)  # cdist: 해안선까지 거리(격자 칸)
     if segs:
         A = np.array([[(a[0] - W) / (E - W) * G, (N - a[1]) / (N - S) * G] for a, b in segs]); B = np.array([[(b[0] - W) / (E - W) * G, (N - b[1]) / (N - S) * G] for a, b in segs])
         AB = B - A; L2 = (AB ** 2).sum(1) + 1e-12
@@ -115,11 +115,19 @@ if isinstance(CFG.get('sea'), dict):
             AP = Pp - A[None]; t = np.clip((AP * AB[None]).sum(2) / L2, 0, 1)
             d = ((AP - t[..., None] * AB[None]) ** 2).sum(2)
             inner = (t > 0) & (t < 1); d = d + (~inner) * 1e-6
-            k = d.argmin(1); cr = AB[k, 0] * AP[np.arange(G + 1), k, 1] - AB[k, 1] * AP[np.arange(G + 1), k, 0]
+            k = d.argmin(1); cdist[r] = np.sqrt(d[np.arange(G + 1), k]); cr = AB[k, 0] * AP[np.arange(G + 1), k, 1] - AB[k, 1] * AP[np.arange(G + 1), k, 0]
             sea[r] = (cr > 0) & ((HA[r] <= 1.0) | (d[np.arange(G + 1), k] < 4))  # 화면 좌표(아래가 남쪽)에서 오른쪽. 언덕 위 해안선 사이 중간선 오판은 고도로 거른다
     pad = np.pad(sea.astype(int), 1, mode='edge'); maj = sum(pad[i:i + G + 1, j:j + G + 1] for i in range(3) for j in range(3)) >= 5
     sea = maj
     HA[sea] = CFG['sea'].get('floor', -4); HA[~sea] = np.maximum(HA[~sea], 0.6); print('sea cells', int(sea.sum()))
+    # 해안 다듬기: 바다 칸은 해저, 땅 칸은 0.6m로만 두면 지형 삼각형이 수면과 만나는 선이 칸마다 톱니(세모)가 된다.
+    # 해안선 가까운 꼭짓점(1.6칸 안)은 높이를 '수면 + 기울기 x 해안선까지 부호 거리'로 두어, 삼각형 안에서 수면과 만나는 자리가 실제 해안선을 따라가게 한다
+    if segs and CFG['sea'].get('smooth', True):
+        cell = (x1 - x0) / G; sy = CFG['sea'].get('y', -0.6); k = CFG['sea'].get('shore_slope', 0.15)
+        sd = np.where(sea, -cdist, cdist) * cell; near = cdist < 1.6
+        want = np.maximum(sy + k * sd, CFG['sea'].get('floor', -4))
+        HA[near & sea] = want[near & sea]; ln = near & ~sea; HA[ln] = np.minimum(HA[ln], want[ln])  # 땅은 낮추기만(올리면 바닷가 길 밑이 솟는다)
+        print('shore smoothed', int(near.sum()))
 hm = [round(float(v), 1) for v in HA.flatten()]
 
 # ── 캠퍼스 경계
