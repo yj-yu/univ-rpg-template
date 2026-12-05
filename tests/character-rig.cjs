@@ -6,7 +6,7 @@ assert(end>0);const K={T,scene:new T.Scene(),camera:new T.PerspectiveCamera(),bo
 vm.runInNewContext(src.slice(0,end)+"  });\n})();",{window:{KRPG:K},performance:{now:()=>0}});
 const m=K.makeStudent(),r=m.userData;assert.equal(r.rigVersion,2);
 const anchor=new T.Vector3(0,.75,0),v=new T.Vector3(),q=new T.Vector3();
-let worst=0,ground=0,spread=0;
+let worst=0,ground=0,spread=0,poses=0;
 function inspect(){
  m.updateMatrixWorld(true);
  const pelvis=r.pelvis.getWorldPosition(v);
@@ -21,9 +21,11 @@ function inspect(){
  }
  const waist=r.torso.localToWorld(anchor.clone());assert(waist.distanceTo(pelvis)<1e-5,"torso waist drifted");
  for(const a of r.ankles){const pos=a.getWorldPosition(new T.Vector3());assert(Number.isFinite(pos.y));}
+ poses++;
 }
 for(const run of [false,true])for(const amount of [0,.25,.5,1])for(let i=0;i<120;i++){K.humanGait(m,i*Math.PI/60,run,false,amount);inspect();for(const a of r.ankles){const y=a.getWorldPosition(new T.Vector3()).y;ground=Math.min(ground,y);}}
 K.humanGait(m,1,true,true,1);inspect();
 for(let i=0;i<=12;i++){K.humanSeatPose(m,i/10,.05);inspect();}
 K.resetHumanPose(m);inspect();assert.equal(r.legL.position.y,.75);assert.equal(r.body.scale.y,1.18);assert(ground>-.03,"ankle below floor "+ground);
-console.log(JSON.stringify({rig:2,poses:974,maxKneeGap:worst,minAnkleHeight:ground,meshCount:(()=>{let n=0;m.traverse(x=>{if(x.isMesh)n++});return n})()}));
+assert.equal(poses,975,"unexpected pose coverage");
+console.log(JSON.stringify({rig:2,poses,maxKneeGap:worst,minAnkleHeight:ground,meshCount:(()=>{let n=0;m.traverse(x=>{if(x.isMesh)n++});return n})()}));
