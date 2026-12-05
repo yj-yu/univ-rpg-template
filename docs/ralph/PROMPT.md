@@ -4,7 +4,7 @@
 
 ## 0. 시작 (5분 안)
 1. `cd /home/user/univ-rpg-template && git fetch -q origin main && git checkout -q -B main origin/main` (다른 저장소도 쓰기 전에 같은 방법으로 origin/main에 맞춘다. 사용자 방침: 모든 저장소 main에 바로 push).
-2. 지금 UTC 시각을 본다. `DEADLINE`(아래)을 넘었으면 PROGRESS.md에 "종료" 한 줄을 쓰고 push한 뒤, 예약 작업 삭제 도구(delete_trigger)가 있으면 이름이 "랄프 루프"인 예약 작업을 지우고 끝낸다.
+2. 지금 UTC 시각을 본다. `DEADLINE`(아래)을 넘었으면 PROGRESS.md에 "종료" 한 줄을 쓰고 push한 뒤, 예약 작업 수정 도구(update_trigger)가 있으면 이름이 "랄프 루프"로 시작하는 예약 작업을 enabled=false로 끈다. 지우지는 않는다(지우면 이 루프가 만든 세션 기록이 모두 사라진다).
 3. 읽는 순서: 이 파일 → `LEARNINGS.md`(전부) → `PROGRESS.md` 위 15줄 → `TASKS.md`. 고를 일과 관련된 저장소의 `CLAUDE.md`, 필요하면 `HANDOFF.md`의 해당 절만. 프로젝트 메모리 도구가 있으면 `/channel_private/MEMORY.md`와 관련 문서 하나만 읽는다.
 
 DEADLINE: 2026-12-05T10:40Z
