@@ -22,8 +22,8 @@
 
 - [x] (#15: hanbat 23→34, knsu 23→33, pnu 23→34) T29 facts 23개 학교(hanbat, knsu, pnu) 보강(#14에 changwon 23→33, chonnam 23→33 끝), 한 회차 두 학교. T11과 같은 방법.
 - [x] (#16: uos 24→35, hknu 25→36, mokpo 25→35, pknu 25→36, #15에 kumoh 24→34, ut 24→35 끝) T32 facts 24~25개 학교(uos, hknu, mokpo, pknu) 보강, 한 회차 두 학교. T11과 같은 방법.
-- [ ] T34 facts 26개 학교(mmu, seoultech, kmou, gknu) 보강, 한 회차 두 학교. T11과 같은 방법.
-- [ ] (#16에 kyungpook 기상대 길, pnu 온천천 길 끝) T35 tales 18~19개 학교에 이야기 길 하나씩(남은 unist, mokpo, uos 19), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
+- [~] (맡음 22:34Z) T34 facts 26개 학교(mmu, seoultech, kmou, gknu) 보강, 한 회차 두 학교. T11과 같은 방법.
+- [~] (맡음 22:34Z) (#16에 kyungpook 기상대 길, pnu 온천천 길 끝) T35 tales 18~19개 학교에 이야기 길 하나씩(남은 unist, mokpo, uos 19), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
