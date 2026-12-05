@@ -2,6 +2,7 @@
 
 새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
 
+- 21:32Z #16 T33 T32(uos, hknu, mokpo, pknu) T35(kyungpook, pnu) push | template, uos-rpg, hknu-rpg, mokpo-rpg, pknu-rpg, kyungpook-rpg, pnu-rpg | 약 20분 | 전봇대, 옥상 환기관, 소화전, 담장 기둥, 물탱크, 문틀의 안 보이는 뚜껑과 밑면을 빼(boxB 새로) 경북대 데스크톱 거리 소품 274k→265k(boot, streettest 통과), facts 네 곳 24~25→35~36(민족문화대백과 학교, 박물관 항목), 이야기 길 둘(경북대 옛 대구기상대 길, 부산대 온천천과 예인수조 길, talestest 통과), SCHOOLS.md 표 갱신.
 - 20:32Z #15 T29(hanbat, knsu, pnu) T31 T32(kumoh, ut) push | template, hanbat-rpg, knsu-rpg, pnu-rpg, kumoh-rpg, ut-rpg | 약 20분 | facts 다섯 곳 23~24→33~35(민족문화대백과 학교, 박물관 항목, 영어 위키백과, 대학저널), 거리 소품 차 바퀴 아래 반 띠, 가는 관 단면 3칸, 위아래 없는 기둥(boxO)으로 경북대 데스크톱 248k→230k(boot, streettest 통과, 차 바퀴 사진 확인). 20:50Z 30곳 sync(#14, #15 거리 소품, 다른 스레드 멀티 외형 수정 포함), 경북대 boot 통과.
 - 19:38Z #14 T30 T11(kyungpook, gnu) T29(changwon, chonnam) push | template, kyungpook-rpg, gnu-rpg, changwon-rpg, chonnam-rpg | 6분 | 캠퍼스 담장 돌 담, 덮개, 가로대를 끊기지 않은 구간마다 한 줄로 잇고 주차 차 바퀴와 볼라드의 안 보이는 면을 빼 경북대 데스크톱 거리 소품 삼각형 330k→291k(호출 그대로, boot, streettest 통과), facts 네 곳 22~23→33(민족문화대백과 학교와 박물관 항목, 영어 위키백과, 전남대 요람 PDF). :50 시간대 전에 끝나 sync는 대기.
 - 18:43Z #13 T27 T11(jejunu, sunchon) T28 push | template, jejunu-rpg, sunchon-rpg | 11분 | 작은 거리 소품 틀(화분 덤불, 에어컨 팬, 볼라드 띠, 바퀴)을 가볍게 해 경북대 데스크톱 street-props-small 153k→126k(boot, streettest 통과), 제주대 facts 22→32(옛 용담, 서귀포 캠퍼스 등), 순천대 22→32(영어 위키백과, 91주년 기사), funtest 금속탐지기 막대를 기다리게 고쳐 통과. 18:50Z 30곳 sync(다른 스레드 변경 포함), 경북대 boot 통과.
