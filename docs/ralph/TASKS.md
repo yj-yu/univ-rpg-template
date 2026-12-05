@@ -29,7 +29,7 @@
 - [x] T16 첫 화면 무게(12-05 개선 스레드): 창 안 놀이 15개(기록장, 추천 놀이, 뽑기, 운세, 엽서, 퀴즈, 수강신청 등 약 125KB)를 index.html에서 campus-funlazy.js LIST로 옮겼다. sync.py는 템플릿에 있는 파일이 학교 index에만 남아 있으면 빼도록 고쳤다(두 번 읽기 방지). 단추가 있는 놀이(빙고, 수수께끼, 사진 찾기)는 단추 줄 순서 때문에 남겼다.
 - [x] (#9: campus-fxlazy.js로 29개 약 145KB를 onBuilt 뒤 쉬는 틈에 받음. sky, weather 본체, nature, puddles, 소리 등 다른 모듈이 기대는 것은 남김) T22 첫 화면 무게 2단계: 작은 생물, 날씨 효과를 늦은 목록으로.
 - [~] (맡음 15:34Z) T23 첫 화면 무게 3단계: index.html 남은 놀이(campus-hideseek, rush, treasure, fishing, snowroll, soccer, kite, hoops 등 단추로 시작하는 3D 놀이)를 단추 누를 때 받게 할 수 있는지. funmenu 단추 줄이 부팅 때 자기 칸을 넣는 구조라 단추만 먼저 그리고 파일은 누를 때 받는 얇은 껍데기가 필요하다. 30분 넘으면 쪼갠다.
-- [ ] T17 경북대(kyungpook) 건물 3107개로 데스크톱 삼각형이 가장 많다(1.27M). 캠퍼스 밖 동네 건물을 거리 LOD로 덜 그리는지 facades/build 쪽을 확인한다.
+- [~] (맡음 15:39Z) T17 경북대(kyungpook) 건물 3107개로 데스크톱 삼각형이 가장 많다(1.27M). 캠퍼스 밖 동네 건물을 거리 LOD로 덜 그리는지 facades/build 쪽을 확인한다.
 
 - [x] T21 정문이 차도 위에 서던 문제(사용자 12-05 요청): campus-gatefit.js가 길 따라 자리를 옮기고 tests/gatefit.js로 30곳 확인(21곳 겹침에서 0곳). 정문 자료를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`로 다시 본다.
 
