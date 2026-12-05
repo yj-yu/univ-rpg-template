@@ -10,3 +10,5 @@
 - 학교 Pages는 push마다 배포되므로 한 회차에 같은 학교 저장소에 여러 번 push하지 말고 한 번에 묶는다.
 - 점검 도구: `docs/ralph/probe.js`(학교 폴더에서 `node tests/run.js <절대경로>/probe.js /tmp/p`, 두 화면 합쳐 약 40초)와 `docs/ralph/status.py`(30곳 표, 약 1분). 일 고를 때 SCHOOLS.md부터 본다.
 - school.js를 node로 읽으려면 document 대용 Proxy가 필요하다(status.py 참고). 한 저장소에 workflow가 여럿이라 Pages 결과는 `actions/workflows/pages.yml/runs`로 본다.
+- 정문 모양 근거는 위키미디어 공용 API가 빠르다: `curl -A "<일반 이름>" commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=<영문 학교명>`, imageinfo iiurlwidth=800으로 썸네일 받아 Read로 본다. User-Agent 없으면 429. 사진은 저장소에 넣지 않는다.
+- tales의 at near는 campus.json `b[].n` 이름으로 찾는다. 캠퍼스 밖 지도 안 건물(박물관, 유적 전시관)도 이야기 길 장소로 쓸 수 있다.

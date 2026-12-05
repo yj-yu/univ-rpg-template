@@ -230,6 +230,26 @@ S["pnu"]=dict(w=16,style="parts",parts=[
 S["unist"]=dict(w=8,parts=[*namestone(-10,1,5,1.3,1,"#d4d0c6",fg="#1b3f73"), *pine(-15,-2,5), *pine(13,-3,5)],
   about=["울주캠퍼스 입구는 따로 문을 세우지 않고 은행나무 길로 바로 이어져요.","The Ulju campus entrance has no gate frame and leads straight into a ginkgo-lined road."])
 
+# 목포해양대: 흰 돛대 기둥 하나에 크고 작은 흰 곡선 띠 둘이 돛처럼 기대는 정문(위키미디어 공용 "Mokpo national maritime univ.jpg", CC BY-SA 4.0 사진을 보고 비율만 땀)
+def sweep(cx,a,b,w0,w1,sgn,n=14):
+  """사분 타원 띠: 발 (cx+sgn*a,0)에서 (cx,b)까지. 굵기 w0에서 w1로 가늘어짐. sgn -1이면 왼발, +1이면 오른발"""
+  o=[];inn=[]
+  for i in range(n+1):
+    q=math.pi/2*i/n; w=w0+(w1-w0)*i/n
+    o.append([round(cx+sgn*a*math.cos(q),2),round(b*math.sin(q),2)])
+    inn.append([round(cx+sgn*(a-w)*math.cos(q),2),round((b-w)*math.sin(q),2)])
+  return o+inn[::-1]
+MW="#f1f1ee"
+S["mmu"]=dict(w=28,parts=[
+  SH(sweep(9.5,24.5,20.6,1.9,.45,-1),1.1,[0,0,0],MW),
+  SH(sweep(6.6,7.6,11,1.3,.3,1),.9,[0,0,0],MW),
+  CY([.32,.45,24,12],[8,12,0],MW), B([1.6,.5,1.6],[8,.25,0],"#2b2d30"),
+  B([4.2,.7,2.4],[-13.6,.35,0],"#2b2d30"), B([3.2,.5,2],[13.2,.25,0],"#2b2d30"),
+  CY([.95,.95,.15,24],[-12.4,1.6,.62],"#3a3f45",r=[90,0,0]), CY([.7,.7,.17,24],[-12.4,1.6,.63],"#c9b36a",r=[90,0,0]),
+  BL(1,[24,1.5,3],"#a99f8f",k=[3.2,1.7,1.6]), PL([4.2,.8],[24,1.7,4.65],bg="#a99f8f",fg="#2b2b2b"),
+  *pine(-24,-2,7),*pine(-27,3,6)],
+  about=["흰 돛대 같은 기둥 하나에 크고 작은 흰 곡선 띠 두 개가 돛처럼 기대 선 정문이에요. 큰 띠는 길 왼쪽에서 솟아 기둥 꼭대기 가까이까지 휘어 올라가고, 오른쪽에 학교 이름을 새긴 큰 돌이 있어요.","A single white mast with two white curved bands leaning on it like sails. The big band rises from the left side of the road and sweeps up to near the top of the mast, and a large stone carved with the school name sits on the right."])
+
 import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 for sc,spec in [(k,v) for k,v in S.items() if k in sys.argv[1:]]:
