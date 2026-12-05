@@ -1,7 +1,7 @@
 // 랄프 점검: 삼각형을 많이 쓰는 메시 순위. 학교 폴더에서 `node tests/run.js <이 파일 절대경로> /tmp/tr`. 데스크톱(mid) 한 화면.
 module.exports = async ({ browser, base }) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  await page.goto(base + "index.html?gfx=" + (process.env.GFX || "mid"), { waitUntil: "commit" });
+  await page.goto(base + "index.html?gfx=" + (process.env.GFX || "mid") + (process.env.QS || ""), { waitUntil: "commit" });
   await page.waitForFunction(() => window.__g && window.__g.player, null, { timeout: 90000 });
   await page.waitForTimeout(6000);
   const rows = await page.evaluate(() => {
