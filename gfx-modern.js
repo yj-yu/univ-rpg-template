@@ -84,10 +84,11 @@
     const prevKey = mat.customProgramCacheKey;
     const baseKey = T.Material.prototype.customProgramCacheKey;
     mat.onBeforeCompile = function (sh) {
-      if (sh.fragmentShader.indexOf("#include <roughnessmap_fragment>") < 0) return;
+      // normal 은 normal_fragment_begin 에서 생기므로 roughnessmap 자리 대신 normal_fragment_maps 뒤에 넣는다(roughnessFactor 는 그 앞에서 이미 정해짐)
+      if (sh.fragmentShader.indexOf("#include <normal_fragment_maps>") < 0 || sh.fragmentShader.indexOf("roughnessFactor") < 0) return;
       sh.fragmentShader = sh.fragmentShader.replace(
-        "#include <roughnessmap_fragment>",
-        `#include <roughnessmap_fragment>
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
         {
           vec3 gmDx = dFdx( normal );
           vec3 gmDy = dFdy( normal );
