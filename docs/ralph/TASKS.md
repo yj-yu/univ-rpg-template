@@ -13,8 +13,8 @@
 - [x] T06 목포해양대(mmu-rpg) 정문 parts
 - [!] (근거 부분만: 위키미디어 File:Gate Signboard.jpg는 화강암 기둥, 들보, 녹색 세로 현판 가까이 사진뿐이라 기둥 수와 폭을 모름. File:Gate of Creativity.jpg는 테크노파크 쪽 창의문) T07 서울과기대(seoultech-rpg) 정문 parts. 전체 모습 공개 사진을 찾으면 다시
 - [x] T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
-- [ ] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
-- [ ] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
+- [~] (맡음 08:33Z) T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
+- [~] (맡음 08:33Z) T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [ ] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
 - [ ] T11 facts 21개 학교(cbnu, gist, inu, unist) 한 곳씩 보강. 한 회차에 한 학교.
 
