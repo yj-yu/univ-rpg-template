@@ -17,3 +17,10 @@
 - 이식 사전검토: KAIST campus-avatar.js blob 5149721e79c0ba65f95aec6aa0b48b423fe1bd8a는 figure 숨김, propAnchor, K.avatarCrowd를 사용. 대학 combat.js 46eb4ca2e66a1bd374f01ad6dd432ebb293c2010에는 원본의 avatarCrowd 인스턴스 숨김 분기가 없어 NPC 이중 표시 위험. 대학 campus-style.js는 기존 torso 아래 소품을 붙이고 재적용하므로 figure 숨김 시 기존 업적 소품이 가려질 위험. 기존 학교별 style 저장 및 look 규격을 보존한 최소 연결부 필요. 새 GLB 렌더 모듈 단독 복사 금지.
 - 다음 한 가지: KAIST 원본 담당 회차에서 실제 새 캐릭터의 E/터치 승하차와 점프 회귀를 확인(동시 수정 피함). 이후 동일 donor SHA의 에셋/모듈과 최소 군중/소품 어댑터를 대학 원본에서 브라우저 검증하고 경북대 소규모 적용. 모바일 성능과 두 클라이언트 외형은 전체 전파 전 별도 게이트. 미검증 전파 없음.
 - 증거: https://github.com/yj-yu/kaist-rpg/actions/runs/47488619917 , https://github.com/yj-yu/univ-rpg-template/actions/runs/47388220443
+
+## RIG-005 / RIG-004 — 2026-12-05 다음 호환 패치 / verify
+- 기준 대학 원본 a32c61bf8c494c99e55e0a4ad91cec19ad2d61ff, KAIST 8c9e09c1aacee5e77fdde231311005413adcdfac. 허브 34개, 대학 원본 열린 PR 0. 병행 커밋 98d50f0/a53ae6e에서 모듈형 캐릭터, 군중 숨김 및 소품 연결이 이미 들어옴. GLB/manifest/라이선스/로더 blob 90개 모두 원본과 동일.
+- KAIST Pages 47493668137 실제 avatar-browser.js PASS(분수 DPR, 높이 변경 포함), build/deploy 성공. 마지막 확인 공개 SHA 8c9e09c1aacee5e77fdde231311005413adcdfac. 캡처 15921602806 존재, 직접 열람 미실시. 대학 수치 CI 47491514808: 관절/스킨 각 975 자세, nonManifoldEdges=0, stretch=2.59239. 대학 Pages 47494242842 skipped.
+- 기존 대학 미리보기에서 DPR 1.25/1.5 연속 8프레임 버퍼 재할당, DPR 1/1.75/2 높이만 변경 시 갱신 누락을 실제 분기와 모의 렌더러로 재현. KAIST의 통과판과 동일한 CSS 폭/높이 비교 분기 및 기존 브라우저 회귀를 선택 이식. 5 DPR 25개 단언, 두 JS 문법 검사 통과(커넥터 JS 실행). 변경 SHA는 이 문서와 함께 저장한 Git 커밋 참조. 대학 자체 브라우저 미실행, 학교 공개판 미변경.
+- 보호: 기존 학교별 저장/지도/차량/멀티/입력, 정상 공개판 및 병행 변경. CI 설정 미변경. 새 세션 초기화 확인 없음.
+- 다음: 실제 대학 표본 브라우저로 새 리그와 DPR 회귀, 이후 승하차/점프/두 클라이언트/실기기 성능 확인 전 일괄 전파 금지. https://github.com/yj-yu/kaist-rpg/actions/runs/47493668137
