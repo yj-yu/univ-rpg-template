@@ -29,3 +29,5 @@
 - 이야기 길 근거로 회사 보도자료(kakaocorp.com 등)와 사적 항목(민족문화대백과)이 빠르다. 캠퍼스 밖 장소는 campus.json `poi` 정류장 이름(회사, 기관 이름)이나 `a` 구역 이름(공원, 개울)으로 잡으면 talestest가 바로 찾는다.
 - 삼각형, 성능 원인 찾기는 짐작 말고 `docs/ralph/tris.js`(장면을 돌며 메시 이름별 삼각형 순위, 30초)부터. T17은 건물을 의심했지만 실제 큰 몫은 먼 사람 InstancedMesh(frustumCulled=false)였다.
 - facts.json은 `json.dumps(d, ensure_ascii=False, indent=1)`로 써야 원래 들여쓰기와 같아 diff가 더한 줄만 나온다.
+- 그리기 호출 비교는 boot 숫자(카메라, 사람 수가 매번 달라 ±20)로 하지 말고 tris.js를 같은 조건으로 두 번(`QS="&gfxmod=0" GFX=low node tests/run.js <절대경로>/tris.js /tmp/x`) 돌려 견준다. 학교 저장소와 템플릿 비교도 같은 tris.js로.
+- 민족문화대백과 학교 항목 번호는 WebSearch "<학교명> 한국민족문화대백과사전 encykorea"로 나온다(강원대 E0001308). 결과가 병원 항목(E0049444)일 수도 있으니 제목을 확인한다.

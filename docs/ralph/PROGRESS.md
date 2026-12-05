@@ -1,9 +1,10 @@
 # 랄프 루프 진행 기록
 
-새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
+새 줄은 맨 위에. `SYNC 대기: gfx-modern.js와 T24(campus-nature.js, campus-street.js). #11에서 tris.js로 재 보니 gfx-modern은 그리기 호출을 바꾸지 않는다(템플릿 ?gfxmod=0 켜고 끄기 모두 데스크톱 124, 휴대폰 102. 지금 경북대 저장소는 141, 121이라 템플릿이 오히려 적다). #10의 늘었다는 숫자는 장면 차이였다. 16:50 sync에 함께 넣는다.
 
 SYNC 대기: gfx-modern.js와 world.js(템플릿 c12d587, 다른 세션). 셰이더 오류는 15:54Z에 고쳐 템플릿 boot 통과했지만 그리기 호출이 경북대 데스크톱 122→146, 휴대폰 75→109로 늘어 #10은 학교에 옮기지 않았다(15:52Z sync에서 뺌). 호출 늘어난 까닭을 보고 옮긴다.
 
+- 16:32Z #11 T24 T11(jbnu, kangwon) push | template, jbnu-rpg, kangwon-rpg | 9분 | 데스크톱에도 먼 덤불, 꽃, 바위, 줄기와 작은 거리 소품 덜어내기를 넣어 경북대 데스크톱 삼각형 0.99M→약 0.89M(호출 +2, boot, nature, street, vcull 통과), 전북대 facts 22→33, 강원대 22→34(민족문화대백과, 영어 위키백과), gfx-modern 호출 증가는 없음을 확인.
 - 15:33Z #10 T23 T11(chungnam, dgist) T17 push | template, chungnam-rpg, dgist-rpg | 25분 | 놀거리 창 3D 놀이 여섯(약 43KB)을 첫 화면 뒤로, 충남대와 DGIST facts 22→33(민족문화대백과, 영어 위키백과), 경북대 삼각형을 재 보니 건물이 아니라 먼 사람 구운 캐릭터(한 사람 6천, 67명 42만)라 화면 밖과 먼 거리(360m, 휴대폰 220m)를 건너뛰게 해 boot 삼각형 데스크톱 1.27M→0.99M, 휴대폰 695K→271K. 15:52Z 30곳 sync(다른 세션의 gfx-modern.js는 boot 셰이더 오류라 빼고, 템플릿에서 오류만 고침).
 - 14:33Z #9 T22 T20(jejunu, knsu) push, 30곳 sync | template, jejunu-rpg, knsu-rpg, 30곳 | 22분 | 작은 생물, 날씨 효과 29개(약 145KB)를 campus-fxlazy.js로 첫 화면 뒤에 받게 하고(boot와 효과 시험 6개 통과) 14:50 30곳에 sync, 제주대에 첨단과학기술단지 이야기 길(2004 애월 펜션 실험부터 2단지까지), 한체대에 몽촌토성 이야기 길(성내천 해자, 올림픽 발굴)을 더했다. Pages 4곳 성공 확인.
 - 13:38Z #8 T11(unist) T20(hanbat) T15 push, 회고 | unist-rpg, hanbat-rpg, template | 7분 | UNIST facts 21→33(슈퍼컴퓨팅센터, 첫 졸업, 배터리센터, 트랙, IBS 세 곳, 반구천 암각화 세계유산과 사연댐 수문), 한밭대에 '한밭이 대전이 되기까지' 이야기 길(1935년 대전부와 학교 이전이 같은 해), 회고용 stats.py. 회고: 랄프 회차 평균 9분, 학교 개성 11/13, 엔진 5/5. 콘텐츠 일은 회차당 두 학교까지로 늘렸다.
