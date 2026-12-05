@@ -38,7 +38,7 @@
 - [x] T21 정문이 차도 위에 서던 문제(사용자 12-05 요청): campus-gatefit.js가 길 따라 자리를 옮기고 tests/gatefit.js로 30곳 확인(21곳 겹침에서 0곳). 정문 자료를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`로 다시 본다.
 
 - [~] (맡음 18:33Z) T27 삼각형 3단계: 울타리 정리 뒤 경북대 데스크톱 순위는 street-props 157k, street-props-small 153k(5칸), street-asphalt 88k, buildings-walls 85k. 작은 소품 153k 안에서 많이 쓰는 틀(#12 계측: 가로대 b4,.05,.05 뒤로는 c.13,.17,9,7 가로등 기둥 6k, 화분 원기둥 c.75,.75,1.3,12 3.6k)을 같은 방법으로 세어 면 수를 줄일 곳을 찾는다. 계측 방법은 LEARNINGS(put에 틀 이름 세기).
-- [ ] T28 funtest 깜박임: tests/funtest.js가 4분 30초 걸리고 금속탐지기 막대(dtBar, 400ms 기다림)가 느린 기계에서 0으로 떨어진다. 막대를 기다리는 waitForFunction이나 K.detector 값으로 바꾼다.
+- [~] (맡음 18:38Z) T28 funtest 깜박임: tests/funtest.js가 4분 30초 걸리고 금속탐지기 막대(dtBar, 400ms 기다림)가 느린 기계에서 0으로 떨어진다. 막대를 기다리는 waitForFunction이나 K.detector 값으로 바꾼다.
 
 ## 루프 자체 개선
 - [x] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인
