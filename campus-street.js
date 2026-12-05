@@ -146,9 +146,13 @@
     function T_(k, mk) { let t = tpl.get(k); if (!t) { const g0 = mk(), g = g0.index ? g0.toNonIndexed() : g0; if (!g.attributes.normal) g.computeVertexNormals(); const pa = g.attributes.position.array; let rr = 0; for (let i = 0; i < pa.length; i++) rr = Math.max(rr, Math.abs(pa[i])); t = { p: pa, n: g.attributes.normal.array, r: rr }; tpl.set(k, t); } return t; }
     const box = (w, h, d) => T_(`b${w},${h},${d}`, () => new T.BoxGeometry(w, h, d));
     const cyl = (a, b, h, n) => T_(`c${a},${b},${h},${n}`, () => new T.CylinderGeometry(a, b, h, n || 8));
+    const cylO = (a, b, h, n) => T_(`o${a},${b},${h},${n}`, () => new T.CylinderGeometry(a, b, h, n || 8, 1, true)); // 뚜껑 없는 띠(속이 다른 기둥에 가려질 때)
+    const disc = (r, n) => T_(`d${r},${n}`, () => new T.CircleGeometry(r, n || 8)); // 앞(+z)만 보이는 원판: 얇은 원기둥 대신(면 1/4)
     const ico = (r, d) => T_(`i${r},${d}`, () => new T.IcosahedronGeometry(r, d || 0));
     const torus = (Rr, r, arc, n) => T_(`t${Rr},${r},${arc},${n}`, () => new T.TorusGeometry(Rr, r, 5, n || 10, arc));
     const rock = () => T_("rock", () => { const g = new T.DodecahedronGeometry(1, 1); const p = g.attributes.position; const r = i => { const v = Math.sin(Math.round(p.getX(i) * 97) * 12.9898 + Math.round(p.getY(i) * 97) * 78.233 + Math.round(p.getZ(i) * 97) * 37.719) * 43758.5453; return v - Math.floor(v); }; for (let i = 0; i < p.count; i++) { const k = .9 + r(i) * .2; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } g.computeVertexNormals(); return g; });
+    // 화분 덤불처럼 작게 쓰는 바위: 면 36개(큰 바위 144개의 1/4)
+    const rockS = () => T_("rockS", () => { const g = new T.DodecahedronGeometry(1, 0).toNonIndexed(); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = Math.sin(Math.round(p.getX(i) * 97) * 12.9898 + Math.round(p.getY(i) * 97) * 78.233 + Math.round(p.getZ(i) * 97) * 37.719) * 43758.5453, k = .9 + (v - Math.floor(v)) * .2; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } g.computeVertexNormals(); return g; });
     const UPV = new T.Vector3(0, 1, 0), M4 = new T.Matrix4(), Mloc = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler(), V = new T.Vector3(), SC = new T.Vector3(), NM = new T.Matrix3(), col = new T.Color();
     // W: 놓는 자리(x, y, z, yaw). 지역 좌표: x 옆, y 위, z 앞
     function put(t, color, W, p, r, s) {
@@ -346,7 +350,7 @@
           const ox = bx + ux * s + nx * sd * .45, oz = bz + uz * s + nz * sd * .45;
           if (bAt(ox, oz)) continue;
           put(cyl(.11, .13, .85, 8), "#5a5f66", [ox, y, oz, yaw], [0, .425, 0]);
-          put(cyl(.115, .115, .07, 8), "#e9e4d6", [ox, y, oz, yaw], [0, .7, 0]);
+          put(cylO(.115, .115, .07, 8), "#e9e4d6", [ox, y, oz, yaw], [0, .7, 0]);
         }
         // 넓은 길 건널목: 보행 신호기(맞은편을 보게)
         if (hw >= 4) { const px = bx + ux * (cw / 2 + 1.1) + nx * sd * .5, pz = bz + uz * (cw / 2 + 1.1) + nz * sd * .5;
@@ -527,7 +531,7 @@
         if (sx === rampSide) continue;
         const px = sx * (cw / 2 + .7), wx = x + Math.cos(yaw) * px + nx * .6, wz = z - Math.sin(yaw) * px + nz * .6;
         if (bAt(wx, wz)) continue;
-        put(box(.8, .62, .8), "#8e8b85", W, [px, .31, .6]); put(rock(), "#55803f", W, [px, .78, .6], null, [.42, .3, .42]);
+        put(box(.8, .62, .8), "#8e8b85", W, [px, .31, .6]); put(rockS(), "#55803f", W, [px, .78, .6], null, [.42, .3, .42]);
       }
       const nm = B.b.n && (window.I18N && I18N.lang === "en" && B.b.en ? B.b.en : B.b.n);
       if (nm && plates++ < (LOW ? 20 : 40) && hgt > 4.6) label(nm, Wd, [0, Math.min(hgt - .6 - lift, 4.05), .03], Math.min(cw + 1.2, 7), .62, { bg: "#30353c", fg: "#ffffff", back: false, pri: 4 });
@@ -544,7 +548,7 @@
       for (let i = 0; i < bikes; i++) {
         const ox = (i * 2 - (n - 1) / 2 + .45) * .9; if (Math.abs(ox) > n * .45) continue;
         const c = ["#2b6cb0", "#c0392b", "#2d2d2d", "#e0e0e0", "#2e8b57"][(i + n) % 5];
-        for (const wz of [-.52, .52]) put(torus(.33, .035, 2 * PI, 10), "#1f2124", W, [ox + .18, .34, wz], [0, PI / 2, 0]);
+        for (const wz of [-.52, .52]) put(torus(.33, .035, 2 * PI, 8), "#1f2124", W, [ox + .18, .34, wz], [0, PI / 2, 0]);
         put(box(.05, .05, 1.0), c, W, [ox + .18, .55, 0]); put(box(.05, .45, .05), c, W, [ox + .18, .55, -.18], [.35, 0, 0]);
         put(box(.07, .05, .22), "#222", W, [ox + .18, .82, -.2]); put(box(.5, .04, .04), "#333", W, [ox + .18, .88, .45]);
       }
@@ -756,7 +760,7 @@
         put(box(1.78, suv ? .78 : .62, 4.3), c, W, [0, suv ? .56 : .5, 0]);
         put(box(1.58, suv ? .56 : .5, suv ? 2.7 : 2.2), "#22282f", W, [0, suv ? 1.22 : 1.06, suv ? -.35 : -.2]);
         put(box(1.5, .07, suv ? 2.5 : 1.8), c, W, [0, suv ? 1.5 : 1.31, suv ? -.35 : -.25]);
-        for (const sx of [-.82, .82]) for (const sz of [-1.35, 1.35]) put(cyl(.33, .33, .22, 10), "#1b1c1e", W, [sx, .33, sz], [0, 0, PI / 2]);
+        for (const sx of [-.82, .82]) for (const sz of [-1.35, 1.35]) put(cyl(.33, .33, .22, 8), "#1b1c1e", W, [sx, .33, sz], [0, 0, PI / 2]);
         put(box(1.5, .12, .04), "#f4f1e6", W, [0, .62, 2.16]); put(box(1.5, .1, .04), "#b3262b", W, [0, .68, -2.16]);
         cars++; (K.parkedCars = K.parkedCars || []).push({ x, z, yaw: W[3], w: 1.8, l: 4.3 });
       }
@@ -779,7 +783,7 @@
           if (!inside(x, z, kind === "stair" ? 4 : 2.2)) continue;
           const W = [x, B.top - .02, z, yaw];
           if (kind === "stair") { put(box(4.2, 3, 3.2), "#cfcac0", W, [0, 1.5, 0]); put(box(4.5, .25, 3.5), "#9c978d", W, [0, 3.1, 0]); put(box(1.1, 2.1, .08), "#5c646c", W, [0, 1.05, 1.62]); }
-          else if (kind === "ac") { put(box(1.3, .9, .8), "#d6d8d6", W, [0, .45, 0]); put(cyl(.3, .3, .05, 12), "#5a5f63", W, [0, .91, 0]); put(box(1.5, .12, 1), "#8a8e90", W, [0, .06, 0]); }
+          else if (kind === "ac") { put(box(1.3, .9, .8), "#d6d8d6", W, [0, .45, 0]); put(disc(.3, 12), "#5a5f63", W, [0, .905, 0], [-PI / 2, 0, 0]); put(box(1.5, .12, 1), "#8a8e90", W, [0, .06, 0]); }
           else if (kind === "tank") { put(cyl(1.1, 1.1, 2.2, 14), "#8fb3c7", W, [0, 1.6, 0]); for (const sx of [-.7, .7]) put(box(.12, .6, 1.6), "#6b7075", W, [sx, .3, 0]); }
           else { put(cyl(.22, .22, 1.2, 8), "#a9adb0", W, [0, .6, 0]); put(cyl(.32, .32, .12, 8), "#8d9194", W, [0, 1.22, 0]); }
           roofN++; break;
@@ -1228,7 +1232,7 @@
             if (r() < .45) continue;
             const t = e.Lg * (.2 + r() * .6), px = e.a[0] + ux * t + e.nx * .05, pz = e.a[1] + uz * t + e.nz * .05, W = [px, y0 + f * 3.1 + .02, pz, Math.atan2(e.nx, e.nz)];
             put(box(.85, .62, .32), "#d8d9d6", W, [0, .31, .18]);
-            put(cyl(.22, .22, .02, 10), "#4b4f53", W, [-.12, .31, .345], [PI / 2, 0, 0]);
+            put(disc(.22, 10), "#4b4f53", W, [-.12, .31, .345]);
             put(box(.95, .04, .45), "#6f7377", W, [0, -.02, .2]);
             acs++;
           }
