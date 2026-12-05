@@ -17,3 +17,5 @@
 - 정문 parts의 m=1(pair)은 자리만 x를 뒤집고 shape 점은 안 뒤집는다. 비대칭 shape는 `SH(mirror(pts),...)`로 따로 한 벌 더 쓴다.
 - facts나 tales 보강 근거는 한국민족문화대백과(encykorea.aks.ac.kr/Article/E…) 학교 항목을 WebFetch하면 연혁, 부속기관, 옛 교화, 자매결연이 한 번에 나온다. 지역 신문(전북일보 jjan.kr 등) 기사 2~3개를 더하면 학교 하나 10분 안에 끝난다. 실명(총장 등)은 빼고 쓴다.
 - tales.json을 json.dump로 다시 쓰면 들여쓰기가 바뀌어 diff가 커지지만 시험은 통과한다. 새 장소는 campus.json `b[].n` 이름 목록을 먼저 뽑아 고르면 talestest에서 all 단계가 다 잡힌다.
+- 가운뎃점 검사는 `node tests/middottest.js ../*-rpg`(브라우저 없이 1초). kaist, postech, gwanak, wild는 다른 엔진이라 빼고 돌린다.
+- 이야기 길에 학교가 있는 동네(읍, 군) 이름 역사를 엮으면 근거가 민족문화대백과 지명 항목 하나로 끝난다(DGIST 현풍읍 E0063452).
