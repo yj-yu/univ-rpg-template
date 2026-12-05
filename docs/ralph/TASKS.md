@@ -1,0 +1,26 @@
+# 랄프 루프 할 일
+
+위에서부터 고른다. `[ ]` 할 일, `[~] (맡음 HH:MMZ)` 하는 중, `[x]` 끝, `[!]` 막힘(이유는 PROGRESS). 회고 때 순서를 바꾼다.
+
+## 먼저 (점검해서 할 일 만들기)
+- [ ] T01 표본 부팅 점검: 서로 다른 학교 6곳(kyungpook, kmou, gist, uos, knsu, jejunu)에서 boot.js를 돌려 콘솔 오류, 첫 화면 내려받기 양, `K.perf.calls()` 그리기 호출을 SCHOOLS.md 표로 남기고 고칠 것을 이 파일에 T번호로 추가한다.
+- [ ] T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
+
+## 학교 개성 (학교 저장소, sync 필요 없음)
+- [ ] T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
+- [ ] T04 순천대(sunchon-rpg) 정문 parts (T03과 같은 방법)
+- [ ] T05 교통대(ut-rpg) 정문 parts
+- [ ] T06 목포해양대(mmu-rpg) 정문 parts
+- [ ] T07 서울과기대(seoultech-rpg) 정문 parts
+- [ ] T08 해양대(kmou-rpg) 이야기 길 보강: tales가 30곳 중 가장 적다(20). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
+- [ ] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
+- [ ] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
+- [ ] T11 facts 21개 학교(cbnu, gist, inu, unist) 한 곳씩 보강. 한 회차에 한 학교.
+
+## 엔진 다듬기 (템플릿, :50 sync)
+- [ ] T12 가운뎃점 검사: 템플릿 tests/에 30곳 화면 문구와 content에서 U+00B7을 찾는 검사 스크립트를 두고(고유 이름 예외 목록), 지금 위반을 고친다.
+- [ ] T13 영어 화면 누락: `?lang=en`으로 부팅해 화면에 남은 한글 문구를 찾아(boot 스크린샷이나 DOM 글자) I18N.L로 고친다. 가장 눈에 띄는 화면부터.
+- [ ] T14 휴대폰 성능: T01 표에서 그리기 호출이 가장 많은 학교를 `?gfx=low`로 재고 원인 모듈 하나를 줄인다(InstancedMesh, 병합, 거리 LOD).
+
+## 루프 자체 개선
+- [ ] T15 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.

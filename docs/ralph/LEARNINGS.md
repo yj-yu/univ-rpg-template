@@ -1,0 +1,10 @@
+# 랄프 루프 배운 것
+
+다음 회차가 시간을 아끼게 하는 짧은 메모. 중복은 회고 때 합친다.
+
+- 저장소들은 `claude/...` 브랜치로 체크아웃되어 있을 수 있다. 작업 전 `git fetch -q origin main && git checkout -q -B main origin/main`.
+- 30곳 sync 전에 템플릿을 반드시 최신으로. 뒤처진 템플릿으로 sync하면 다른 스레드 엔진 변경을 되돌린다.
+- 로드뷰(카카오)는 눈으로만 참고. 캡처를 저장소나 텍스처에 넣지 않는다. 클라우드 세션에는 브라우저가 없을 수 있으니 공개 사진(위키미디어, 학교 홈페이지 소개)을 먼저 찾는다.
+- facts.json 구조는 `{note:[], facts:[], kind:[]}`. tales.json은 학교마다 이야기 길과 명물 목록(검사 tests/talestest.js).
+- 정문 parts 문법 원본은 템플릿 gen/gate_parts.py, 엔진은 campus-landmarks.js, 검사 tests/gatetest.js. 관악, KAIST 정문은 건드리지 않는다.
+- 학교 Pages는 push마다 배포되므로 한 회차에 같은 학교 저장소에 여러 번 push하지 말고 한 번에 묶는다.
