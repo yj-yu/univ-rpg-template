@@ -250,6 +250,20 @@ S["mmu"]=dict(w=28,parts=[
   *pine(-24,-2,7),*pine(-27,3,6)],
   about=["흰 돛대 같은 기둥 하나에 크고 작은 흰 곡선 띠 두 개가 돛처럼 기대 선 정문이에요. 큰 띠는 길 왼쪽에서 솟아 기둥 꼭대기 가까이까지 휘어 올라가고, 오른쪽에 학교 이름을 새긴 큰 돌이 있어요.","A single white mast with two white curved bands leaning on it like sails. The big band rises from the left side of the road and sweeps up to near the top of the mast, and a large stone carved with the school name sits on the right."])
 
+# 순천대: 돌덩이를 쌓은 큰 기둥 넷(가운데 둘이 더 높다), 오른쪽 기둥에 녹색 세로 이름판, 보도 쪽 철 접이문
+# 근거: commons.wikimedia.org File:Suncheon National University.JPG (CC BY-SA 3.0)
+SG="#bcb9b1"; SJ="#8f8c84"
+def stackpost(x,w,h,d):
+  return [B([w,h,d],[x,h/2,0],SG), B([w+.04,.07,d+.04],[x,h/5,0],SJ,rep=[4,0,h/5,0]),
+          B([.07,h,d+.04],[x,h/2,0],SJ), B([w+.3,.3,d+.3],[x,.15,0],"#a6a39b")]
+S["sunchon"]=dict(w=18,parts=[
+  *stackpost(-10.5,3.2,5.6,2.4), *stackpost(10.5,3.2,5.6,2.4),
+  *stackpost(-20.5,2.8,4.4,2.2), *stackpost(20.5,2.8,4.4,2.2),
+  PL([2.6,.7],[10.5,3.4,1.23],vert=True,text=["국립순천대학교","SCNU"],bg="#2f7d4a",fg="#f4f4ee"),
+  B([2.2,2.1,.12],[13.3,1.05,.6],"#9aa0a6",m=1), B([.05,2.1,.16],[12.4,1.05,.6],"#6f757b",m=1,rep=[7,.3,0,0]),
+  B([2.2,2.1,.12],[17.7,1.05,.6],"#9aa0a6",m=1), BL(.8,[15.5,.45,-1.5],"#b04d6b",k=[1.6,.5,1],m=1)],
+  about=["회색 돌덩이를 층층이 쌓은 큰 기둥 네 개가 길과 보도를 나눠 서 있는 정문이에요. 가운데 두 기둥이 더 높고, 오른쪽 기둥에는 녹색 세로 이름판이 붙어 있어요. 문 너머로는 곧은 진입로 끝에 산자락이 보여요.","Four big pillars of stacked grey stone blocks split the road from the sidewalks. The middle two are taller, and the right one carries a green vertical name plate. Through the gate a straight avenue runs toward the hills."])
+
 import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 for sc,spec in [(k,v) for k,v in S.items() if k in sys.argv[1:]]:
