@@ -36,6 +36,14 @@ module.exports=async({browser,base,out})=>{
     assert.equal(await page.evaluate(()=>localStorage.getItem("etaverse.avatar.v1")),initial.stored,"cancelled confirmation must not overwrite the saved look");
     await page.evaluate(()=>__g.avatar.open());
     await page.locator("#avatar-wardrobe").waitFor({state:"visible"});
+    // Native close is deferred: immediately reopening must use the pre-cancel look,
+    // not the abandoned draft or the previous session's camera/accessory snapshot.
+    await page.locator("#avatar-wardrobe").getByRole("button",{name:"#2f7d5b"}).first().click();
+    await page.waitForFunction(()=>__g.avatar.status==="ready"&&__g.avatar.profile.colors.top==="#2f7d5b");
+    await page.evaluate(()=>{document.getElementById("avatar-wardrobe").close("cancel");__g.avatar.open();});
+    await page.waitForFunction(p=>document.getElementById("avatar-wardrobe").open&&__g.avatar.status==="ready"&&JSON.stringify(__g.avatar.profile)===JSON.stringify(p),initial.profile);
+    assert.equal(await page.locator("#avatar-wardrobe").getByRole("button",{name:"#2f7d5b"}).first().getAttribute("aria-pressed"),"false","reopened draft must not inherit the cancelled color");
+    assert.equal(await page.evaluate(()=>localStorage.getItem("etaverse.avatar.v1")),initial.stored);
    }
    // Paired bottoms/shoes must agree in the UI, preview and live profile.
    const wardrobe=page.locator("#avatar-wardrobe");

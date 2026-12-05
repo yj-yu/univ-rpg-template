@@ -720,13 +720,17 @@
   let draft=null,before=null,camBefore=null,styleBefore=null;
   // 소품 칸을 정해진 값으로(K.style.wear는 누를 때마다 쓰고 벗는다)
   function setStyle(slot,id){const st=K.style?.state;if(!st||(st[slot]||"")===id)return;if(id)K.style.wear(id);else if(st[slot])K.style.wear(st[slot]);stageShow(draft);}
-  dialog.addEventListener("close",()=>{
-   if(!dialog.open)stageClose(); // 닫고 곧바로 다시 열었으면 무대는 그대로
-   P.clearInput?.();
-   if(camBefore){P.cam.yaw=camBefore.yaw;P.cam.dist=camBefore.dist;camBefore=null;}
-   if(dialog.returnValue!=="ok"){if(before)apply(before);if(styleBefore)for(const sl of SSL)setStyle(sl,styleBefore[sl]||"");} // 취소하면 원래대로
-   styleBefore=null;
-  });
+  // A native dialog close event is deferred. Settle the previous session before reopening,
+  // and ignore a queued close event while the next session is already open.
+  function finishWardrobe(){
+   if(dialog.open||!camBefore)return null;
+   stageClose();P.clearInput?.();
+   const restored=dialog.returnValue!=="ok"?before:null;
+   P.cam.yaw=camBefore.yaw;P.cam.dist=camBefore.dist;camBefore=null;
+   if(dialog.returnValue!=="ok"){if(restored)apply(restored);if(styleBefore)for(const sl of SSL)setStyle(sl,styleBefore[sl]||"");}
+   before=null;styleBefore=null;return restored;
+  }
+  dialog.addEventListener("close",finishWardrobe);
   function el(tag,txt,parent){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;parent?.append(e);return e;}
   /* 미리보기: 창 안의 작은 3D 무대. 고를 때마다 바로 바뀌고 천천히 돈다(끌어서 돌리기) */
   const stage={canvas:null,renderer:null,scene:null,camera:null,inst:null,raf:0,spin:0,drag:null,token:0,last:0};
@@ -866,7 +870,8 @@
    if(dialog.open||!parts.size||classic)return;
    if(document.querySelector("dialog[open]"))return;
    P.clearInput?.();K.dock?.close?.();K.closeCard?.();
-   before=profile?structuredClone(profile):null;draft=normalize(profile||{});styleBefore=K.style?.state?Object.fromEntries(SSL.map(sl=>[sl,K.style.state[sl]||""])):null;
+   const restored=finishWardrobe(),base=restored||profile;
+   before=base?structuredClone(base):null;draft=normalize(base||{});styleBefore=K.style?.state?Object.fromEntries(SSL.map(sl=>[sl,K.style.state[sl]||""])):null;
    // 캐릭터 얼굴이 보이게 카메라를 앞으로 돌린다(닫으면 원래대로)
    camBefore={yaw:P.cam.yaw,dist:P.cam.dist};
    // 앞이 벽이면 돌리지 않는다(카메라가 건물 안에 들어가 캐릭터가 가려짐)
