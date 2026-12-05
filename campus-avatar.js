@@ -508,6 +508,7 @@
    const g=K.style.make(id);if(!shadow)g.traverse(o=>{o.castShadow=false;});at.add(g);inst.props.push(g);}
  }
  function release(inst){
+  globalThis.KRPG?.avatarBake?.unbake(inst); // 구운 몸(campus-avatarbake.js)은 풀어서 돌려놓는다(옷장 미리보기가 같은 묶음을 다시 쓴다)
   wearProps(inst,[]);inst.mixer.stopAllAction();inst.clip=null;inst.wrapper.removeFromParent();inst.wrapper.rotation.set(0,0,0);inst.wrapper.position.set(0,0,0); // 미리보기에서 돌린 각도가 남으면 다음에 입는 사람이 거꾸로 걷는다
   const list=pool.get(inst.key)||[];if(list.length<4){list.push(inst);pool.set(inst.key,list);}
   else{inst.mixer.uncacheRoot(inst.model);for(const p of inst.pieces)p.mesh.skeleton?.dispose();}
@@ -763,6 +764,7 @@
    if((choose-=dt)<=0){choose=.4;
     const pick=candidates();wanted=new Set(pick.map(c=>c.key));
     for(const key of [...dressed.keys()])if(!wanted.has(key))undress(key);
+    if(K.avatarBake){for(const r of dressed.values())K.avatarBake.check(r.inst);if(player)K.avatarBake.check(player);} // 캐릭터를 그리기 호출 몇 번으로 굽는다(campus-avatarbake.js)
     for(const c of pick)dress(c);
    }
    for(const [key,r] of dressed){
