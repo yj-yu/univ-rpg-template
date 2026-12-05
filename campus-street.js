@@ -349,7 +349,7 @@
           if (s === 0 && cw < 5) continue;
           const ox = bx + ux * s + nx * sd * .45, oz = bz + uz * s + nz * sd * .45;
           if (bAt(ox, oz)) continue;
-          put(cyl(.11, .13, .85, 8), "#5a5f66", [ox, y, oz, yaw], [0, .425, 0]);
+          put(cylO(.11, .13, .85, 8), "#5a5f66", [ox, y, oz, yaw], [0, .425, 0]); put(disc(.11, 8), "#5a5f66", [ox, y, oz, yaw], [0, .85, 0], [-PI / 2, 0, 0]); // 밑면은 땅에 묻혀 윗면 원판만
           put(cylO(.115, .115, .07, 8), "#e9e4d6", [ox, y, oz, yaw], [0, .7, 0]);
         }
         // 넓은 길 건널목: 보행 신호기(맞은편을 보게)
@@ -760,7 +760,7 @@
         put(box(1.78, suv ? .78 : .62, 4.3), c, W, [0, suv ? .56 : .5, 0]);
         put(box(1.58, suv ? .56 : .5, suv ? 2.7 : 2.2), "#22282f", W, [0, suv ? 1.22 : 1.06, suv ? -.35 : -.2]);
         put(box(1.5, .07, suv ? 2.5 : 1.8), c, W, [0, suv ? 1.5 : 1.31, suv ? -.35 : -.25]);
-        for (const sx of [-.82, .82]) for (const sz of [-1.35, 1.35]) put(cyl(.33, .33, .22, 8), "#1b1c1e", W, [sx, .33, sz], [0, 0, PI / 2]);
+        for (const sx of [-.82, .82]) for (const sz of [-1.35, 1.35]) { put(cylO(.33, .33, .22, 8), "#1b1c1e", W, [sx, .33, sz], [0, 0, PI / 2]); put(disc(.33, 8), "#1b1c1e", W, [sx * 1.134, .33, sz], [0, sx * PI / 2 / .82, 0]); } // 바퀴: 안쪽 면은 차 밑이라 바깥 원판만
         put(box(1.5, .12, .04), "#f4f1e6", W, [0, .62, 2.16]); put(box(1.5, .1, .04), "#b3262b", W, [0, .68, -2.16]);
         cars++; (K.parkedCars = K.parkedCars || []).push({ x, z, yaw: W[3], w: 1.8, l: 4.3 });
       }
@@ -799,26 +799,35 @@
         const a = poly[i], c = poly[(i + 1) % poly.length], dx = c[0] - a[0], dz = c[1] - a[1], Lg = Math.hypot(dx, dz); if (Lg < .5) continue;
         const yaw = Math.atan2(dx, dz) + PI / 2;
         let prev = 0, prevEnd = null, run = 0; // prev: 1 담장 칸, 2 길 틈
+        // 돌 담, 덮개, 가로대 둘은 2.5m 칸마다 따로 두지 않고 끊기지 않은 구간을 한 줄로 잇는다(비탈은 기울여서, 땅이 휘면 끊는다)
+        let wr = [];
+        const wfits = q => { const f = wr[0]; return wr.every(o => Math.abs(f[1] + (q[1] - f[1]) * (o[0] - f[0]) / (q[0] - f[0] || 1) - o[1]) < .1); };
+        const wflush = () => {
+          if (!wr.length) return; const f = wr[0], l = wr[wr.length - 1], r0 = f[2], r1 = l[3], L = r1 - r0, k = l[0] > f[0] ? (l[1] - f[1]) / (l[0] - f[0]) : 0, sm = (r0 + r1) / 2;
+          const W = [a[0] + dx * sm / Lg, f[1] + k * (sm - f[0]), a[1] + dz * sm / Lg, yaw], len = Math.hypot(L, k * L), R = [0, 0, -Math.atan(k)];
+          put(box(len, .55, .32), "#b9b2a5", W, [0, .2, 0], R); put(box(len, .06, .38), "#a49d90", W, [0, .5, 0], R);
+          for (const yy of [.75, 1.72]) put(box(len, .05, .05), "#3c4349", W, [0, yy, 0], R); wr = [];
+        };
         const pillar = (x, z) => { const W = [x, gY(x, z), z, yaw]; put(box(.7, 2.0, .7), "#a8a196", W, [0, 1.0, 0]); put(box(.86, .14, .86), "#8f897e", W, [0, 2.07, 0]); };
         for (let s = 0; s < Lg; s += 2.5) {
-          const e = Math.min(2.5, Lg - s); if (e < .4) continue;
+          const e = Math.min(2.5, Lg - s); if (e < .4) { wflush(); continue; }
           const mx = a[0] + dx * (s + e / 2) / Lg, mz = a[1] + dz * (s + e / 2) / Lg;
-          if (!near(mx, mz, LOW || MOB ? 380 : R) || !inB(mx, mz)) { prev = 0; continue; }
-          if (K.waterAt && K.waterAt(mx, mz) != null) { prev = 0; continue; } // 바다, 연못 위로는 담장을 세우지 않는다
+          if (!near(mx, mz, LOW || MOB ? 380 : R) || !inB(mx, mz)) { prev = 0; wflush(); continue; }
+          if (K.waterAt && K.waterAt(mx, mz) != null) { prev = 0; wflush(); continue; } // 바다, 연못 위로는 담장을 세우지 않는다
           const rd = K.roadAt && K.roadAt(mx, mz);
-          if (rd || onOther(mx, mz, null, 3)) { if (prev === 1 && prevEnd) pillar(prevEnd[0], prevEnd[1]); prev = 2; continue; }
-          if (bAt(mx, mz) || (K.buildingsNear && K.buildingsNear(mx, mz, 1.5).some(B => K.distToBuilding(B, mx, mz) < 1.2))) { prev = 0; continue; }
+          if (rd || onOther(mx, mz, null, 3)) { if (prev === 1 && prevEnd) pillar(prevEnd[0], prevEnd[1]); prev = 2; wflush(); continue; }
+          if (bAt(mx, mz) || (K.buildingsNear && K.buildingsNear(mx, mz, 1.5).some(B => K.distToBuilding(B, mx, mz) < 1.2))) { prev = 0; wflush(); continue; }
           if (prev === 2) pillar(a[0] + dx * s / Lg, a[1] + dz * s / Lg);
           prev = 1; prevEnd = [a[0] + dx * (s + e) / Lg, a[1] + dz * (s + e) / Lg];
           if (++run % 10 === 0) { const W0 = [a[0] + dx * s / Lg, 0, a[1] + dz * s / Lg, yaw]; W0[1] = gY(W0[0], W0[2]); put(box(.42, 1.75, .42), "#b1aa9d", W0, [0, .88, 0]); }
           // 다음 칸이 길이면 이 칸 끝에 기둥을 크게(문기둥 느낌)
           const y = gY(mx, mz), W = [mx, y, mz, yaw];
-          put(box(e, .55, .32), "#b9b2a5", W, [0, .2, 0]); put(box(e, .06, .38), "#a49d90", W, [0, .5, 0]);
           put(box(.12, 1.35, .12), "#3c4349", W, [-e / 2 + .06, 1.15, 0]);
-          for (const yy of [.75, 1.72]) put(box(e, .05, .05), "#3c4349", W, [0, yy, 0]);
+          { const q = [s + e / 2, y, s, s + e]; if (wr.length && !wfits(q)) wflush(); wr.push(q); }
           if (!LOW && near(mx, mz, 260)) { for (let q = .5; q < e; q += .5) put(box(.03, 1.0, .03), "#3c4349", W, [-e / 2 + q, 1.24, 0]); } else put(box(e, .95, .02), "#4a5157", W, [0, 1.24, 0]);
           fenceM += e;
         }
+        wflush();
       }
     }
     stats.fenceM = Math.round(fenceM);
