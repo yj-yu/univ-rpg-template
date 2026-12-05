@@ -618,7 +618,8 @@
   }
   function candidates(){
    const out=[],cp=cam.position,peers=K.net?.peers;
-   if(peers)for(const peer of peers.values()){const m=peer.mesh;if(!m||!shown(m)||peer.pose?.vehicle)continue;m.getWorldPosition(scratch);out.push({kind:"peer",key:m,host:m,obj:peer,d:scratch.distanceTo(cp)});}
+   // Online rigs have their own budget and lifecycle, not the local NPC registry.
+   if(peers)for(const peer of peers.values()){const m=peer.mesh;if(!m)continue;rigs.delete(m);if(!shown(m)||peer.pose?.vehicle)continue;m.getWorldPosition(scratch);out.push({kind:"peer",key:m,host:m,obj:peer,d:scratch.distanceTo(cp)});}
    for(const rig of rigs){
     if(rig===P.mesh||out.some(o=>o.host===rig))continue;
     if(!rig.parent){if(!dressed.has(rig))rigs.delete(rig);continue;}
@@ -649,6 +650,8 @@
    if(r.kind==="crowd")r.obj.avatarDressed=false;
    release(r.inst);
   }
+  // A departing mesh may still be parented to its detached group.
+  K.on?.("netPeerRemoved",mesh=>{rigs.delete(mesh);wanted.delete(mesh);undress(mesh);});
   function animateRig(r,dt){
    const host=r.host;host.getWorldPosition(scratch);
    if(r.first){r.last.copy(scratch);r.first=false;}
