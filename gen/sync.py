@@ -13,7 +13,7 @@ W = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DRY = '--dry' in sys.argv
 # 학교마다 다른 파일(엔진이 아님)
 SCHOOL_FILES = {'school.js', 'campus-traffic.js', 'campus.json', 'index.html'}
-SKIP_DIRS = {'.git', 'gen', 'skills', 'docs', 'content', 'tools', 'node_modules', '.wrangler', 'models', 'logos', 'screenshots'}
+SKIP_DIRS = {'.git', 'gen', 'skills', 'docs', 'content', 'tools', 'node_modules', '.wrangler', 'models', 'logos', 'screenshots', '__pycache__'}
 ENGINE_EXTRA = ['content/vehicles/distance.json', 'tools/fetch_osm.py', 'tools/build_campus.py', 'tools/apply_names.py']
 
 
@@ -23,6 +23,7 @@ def engine_files():
         rel = os.path.relpath(root, W)
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for f in files:
+            if f.endswith('.pyc'): continue
             p = os.path.normpath(os.path.join(rel, f))
             if rel == '.' and (f in SCHOOL_FILES or f.endswith('.md')): continue
             if rel == '.' and not re.search(r'\.(js|css)$', f): continue
