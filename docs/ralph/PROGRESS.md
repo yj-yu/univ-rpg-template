@@ -4,6 +4,7 @@
 
 SYNC 대기: #17 화분 덤불 20면(campus-street.js)
 
+- 23:32Z #18 T36 기록, T34(kmou, gknu) T35(uos) T37(kangwon, cbnu) push | template, kmou-rpg, gknu-rpg, uos-rpg, kangwon-rpg, cbnu-rpg | 약 10분 | #17이 끝내고 기록 못 한 T36(화분 덤불, 0.6%라 거리 소품 줄이기 그만)을 적고, facts 둘 26→37, 26→36(민족문화대백과 학교, 박물관 항목), 이야기 길 셋(시립대 전농동 이름과 학교 이름 변천, 강원대 봄내 분지와 박물관 의병실, 충북대 흥수아이 발굴과 연대 논쟁, talestest 셋 통과), 할 일이 떨어져 T37 T38을 SCHOOLS.md로 더함.
 - 21:32Z #16 T33 T32(uos, hknu, mokpo, pknu) T35(kyungpook, pnu) push | template, uos-rpg, hknu-rpg, mokpo-rpg, pknu-rpg, kyungpook-rpg, pnu-rpg | 약 20분 | 전봇대, 옥상 환기관, 소화전, 담장 기둥, 물탱크, 문틀의 안 보이는 뚜껑과 밑면을 빼(boxB 새로) 경북대 데스크톱 거리 소품 274k→265k(boot, streettest 통과), facts 네 곳 24~25→35~36(민족문화대백과 학교, 박물관 항목), 이야기 길 둘(경북대 옛 대구기상대 길, 부산대 온천천과 예인수조 길, talestest 통과), SCHOOLS.md 표 갱신. 21:50Z 30곳 sync(다른 스레드 옷장 초점 포함), 경북대 boot 통과.
 - 20:32Z #15 T29(hanbat, knsu, pnu) T31 T32(kumoh, ut) push | template, hanbat-rpg, knsu-rpg, pnu-rpg, kumoh-rpg, ut-rpg | 약 20분 | facts 다섯 곳 23~24→33~35(민족문화대백과 학교, 박물관 항목, 영어 위키백과, 대학저널), 거리 소품 차 바퀴 아래 반 띠, 가는 관 단면 3칸, 위아래 없는 기둥(boxO)으로 경북대 데스크톱 248k→230k(boot, streettest 통과, 차 바퀴 사진 확인). 20:50Z 30곳 sync(#14, #15 거리 소품, 다른 스레드 멀티 외형 수정 포함), 경북대 boot 통과.
 - 19:38Z #14 T30 T11(kyungpook, gnu) T29(changwon, chonnam) push | template, kyungpook-rpg, gnu-rpg, changwon-rpg, chonnam-rpg | 6분 | 캠퍼스 담장 돌 담, 덮개, 가로대를 끊기지 않은 구간마다 한 줄로 잇고 주차 차 바퀴와 볼라드의 안 보이는 면을 빼 경북대 데스크톱 거리 소품 삼각형 330k→291k(호출 그대로, boot, streettest 통과), facts 네 곳 22~23→33(민족문화대백과 학교와 박물관 항목, 영어 위키백과, 전남대 요람 PDF). :50 시간대 전에 끝나 sync는 대기.

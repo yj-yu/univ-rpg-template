@@ -25,7 +25,7 @@
 - [x] (#18: kmou 26→37, gknu 26→36, #17: mmu 26→36, seoultech 26→36) T34 facts 26개 학교(kmou, gknu) 보강, 한 회차 두 학교. T11과 같은 방법.
 - [x] (#18 uos 전농동 이름 길, #16 kyungpook, pnu, #17 unist 바닷물 전지 길, mokpo 일곱 고을 길 끝) T35 tales 18~19개 학교에 이야기 길 하나씩(남은 uos 19), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 
-- [~] (맡음 23:38Z) T37 tales 20~22개 학교에 이야기 길 하나씩(kangwon 20부터, 다음 cbnu, changwon, chonnam, chungnam, dgist, gist, gnu, hanbat, inu, jbnu, jejunu, knsu 22), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
+- [ ] (#18 kangwon 봄내 분지 길, cbnu 흥수아이 길 끝) T37 tales 20~22개 학교에 이야기 길 하나씩(다음 changwon, chonnam, chungnam, dgist, gist, gnu, hanbat, inu, jbnu, jejunu, knsu 22), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 - [ ] T38 facts 31~32개 학교(cbnu 31, kongju 31, jejunu 32, gist 32) 보강, 한 회차 두 학교. T11과 같은 방법.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
