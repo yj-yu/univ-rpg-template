@@ -21,6 +21,7 @@
 - [x] (#14: kyungpook 22→33, gnu 22→33) T11 facts 22개 학교(kyungpook, gnu) 보강(#13에 jejunu 22→32, sunchon 22→32 끝, #12에 knue 22→33, kongju 22→31, #11에 jbnu 22→33, kangwon 22→34 끝), 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist와 22개였던 chungnam, dgist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
 
 - [x] (#15: hanbat 23→34, knsu 23→33, pnu 23→34) T29 facts 23개 학교(hanbat, knsu, pnu) 보강(#14에 changwon 23→33, chonnam 23→33 끝), 한 회차 두 학교. T11과 같은 방법.
+- [~] (맡음 20:42Z) T32 facts 24~25개 학교(kumoh, ut, uos, hknu, mokpo, pknu) 보강, 한 회차 두 학교. T11과 같은 방법.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
