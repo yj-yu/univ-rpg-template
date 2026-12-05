@@ -3,7 +3,7 @@
 위에서부터 고른다. `[ ]` 할 일, `[~] (맡음 HH:MMZ)` 하는 중, `[x]` 끝, `[!]` 막힘(이유는 PROGRESS). 회고 때 순서를 바꾼다.
 
 ## 먼저 (점검해서 할 일 만들기)
-- [ ] T01 표본 부팅 점검: 서로 다른 학교 6곳(kyungpook, kmou, gist, uos, knsu, jejunu)에서 boot.js를 돌려 콘솔 오류, 첫 화면 내려받기 양, `K.perf.calls()` 그리기 호출을 SCHOOLS.md 표로 남기고 고칠 것을 이 파일에 T번호로 추가한다.
+- [~] (맡음 05:33Z) T01 표본 부팅 점검: 서로 다른 학교 6곳(kyungpook, kmou, gist, uos, knsu, jejunu)에서 boot.js를 돌려 콘솔 오류, 첫 화면 내려받기 양, `K.perf.calls()` 그리기 호출을 SCHOOLS.md 표로 남기고 고칠 것을 이 파일에 T번호로 추가한다.
 - [ ] T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
 
 ## 학교 개성 (학교 저장소, sync 필요 없음)
