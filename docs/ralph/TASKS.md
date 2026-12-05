@@ -8,8 +8,8 @@
 
 ## 학교 개성 (학교 저장소, sync 필요 없음)
 - [!] (근거 없음, 위키미디어 공용에 정문 사진 없음) T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
-- [~] (맡음 07:33Z) T04 순천대(sunchon-rpg) 정문 parts (T03과 같은 방법). 후보 사진 File:Suncheon National University.JPG(CC BY-SA 3.0, 정문인지 아직 안 봄)
-- [ ] T05 교통대(ut-rpg) 정문 parts
+- [x] T04 순천대(sunchon-rpg) 정문 parts (T03과 같은 방법). 후보 사진 File:Suncheon National University.JPG(CC BY-SA 3.0, 정문인지 아직 안 봄)
+- [~] (맡음 07:35Z) T05 교통대(ut-rpg) 정문 parts
 - [x] T06 목포해양대(mmu-rpg) 정문 parts
 - [ ] T07 서울과기대(seoultech-rpg) 정문 parts
 - [x] T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
