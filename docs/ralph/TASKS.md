@@ -11,7 +11,7 @@
 - [x] T04 순천대(sunchon-rpg) 정문 parts (T03과 같은 방법). 후보 사진 File:Suncheon National University.JPG(CC BY-SA 3.0, 정문인지 아직 안 봄)
 - [x] T05 교통대(ut-rpg) 정문 parts
 - [x] T06 목포해양대(mmu-rpg) 정문 parts
-- [~] (맡음 07:36Z) T07 서울과기대(seoultech-rpg) 정문 parts
+- [!] (근거 부분만: 위키미디어 File:Gate Signboard.jpg는 화강암 기둥, 들보, 녹색 세로 현판 가까이 사진뿐이라 기둥 수와 폭을 모름. File:Gate of Creativity.jpg는 테크노파크 쪽 창의문) T07 서울과기대(seoultech-rpg) 정문 parts. 전체 모습 공개 사진을 찾으면 다시
 - [x] T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
 - [ ] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
 - [ ] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
@@ -27,4 +27,5 @@
 - [ ] T17 경북대(kyungpook) 건물 3107개로 데스크톱 삼각형이 가장 많다(1.27M). 캠퍼스 밖 동네 건물을 거리 LOD로 덜 그리는지 facades/build 쪽을 확인한다.
 
 ## 루프 자체 개선
+- [ ] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인
 - [ ] T15 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.

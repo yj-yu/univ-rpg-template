@@ -12,3 +12,6 @@
 - school.js를 node로 읽으려면 document 대용 Proxy가 필요하다(status.py 참고). 한 저장소에 workflow가 여럿이라 Pages 결과는 `actions/workflows/pages.yml/runs`로 본다.
 - 정문 모양 근거는 위키미디어 공용 API가 빠르다: `curl -A "<일반 이름>" commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=<영문 학교명>`, imageinfo iiurlwidth=800으로 썸네일 받아 Read로 본다. User-Agent 없으면 429. 사진은 저장소에 넣지 않는다.
 - tales의 at near는 campus.json `b[].n` 이름으로 찾는다. 캠퍼스 밖 지도 안 건물(박물관, 유적 전시관)도 이야기 길 장소로 쓸 수 있다.
+- 위키미디어 사진 받기: thumb.wikimedia.org는 프록시가 막고 원본 upload 주소는 429. thumburl의 호스트만 upload.wikimedia.org로 바꾸면(…/thumb/…/960px-…) 받힌다. API를 10번 넘게 빨리 부르면 빈 응답이 오니 60초 쉬고 다시.
+- 정문 사진 찾기는 `generator=search&gsrsearch=<한글 학교명>&prop=imageinfo&iiprop=extmetadata`로 설명(ImageDescription)까지 한 번에 받아 "정문"을 고르면 빠르다(교통대는 영문 검색에 안 걸렸다).
+- 정문 parts의 m=1(pair)은 자리만 x를 뒤집고 shape 점은 안 뒤집는다. 비대칭 shape는 `SH(mirror(pts),...)`로 따로 한 벌 더 쓴다.
