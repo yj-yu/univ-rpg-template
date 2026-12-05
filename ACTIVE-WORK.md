@@ -80,3 +80,10 @@
 - 기준 대학 main 7e9430dba902121fdd7ca8b468a1c8482ade10a1, 검증 KAIST donor 9807d99e41687a1806f73a695ecd5ab7667a2739; 허브 34개, 템플릿 열린 PR 0. KAIST Pages 47564584410 실제 desktop/mobile avatar-browser.js PASS 로그와 build/deploy 성공(마지막 확인 공개 SHA donor). KAIST 최신 cd4c6ca Pages 47571251223 진행 중. 템플릿 이전 47566353531/47567959003 build/deploy skipped. 기존 경북대 실제 키보드/터치 승하차 47388220443 단계 성공, 신규 리그 주행과 별개.
 - 결함: 옷장 render에서 replaceChildren으로 화살표 초점 소실, Enter 이후 Space로 반복 선택 불가. 검증 donor의 초점 캡처/활성 동일 버튼 복원 분기 및 실제 브라우저 회귀만 선택 이식. 로컬 Chromium 최소 dialog에 동일 분기 적용 전 한 번만 활성화 재현, 수정 후 Enter/Space, 역방향, 비활성/제거 버튼 포함 7개 단언 통과. JS 두 파일 구문 통과(커넥터 JS 실행). 전체 옷장 게임 테스트는 donor에서만 실행 확인. 변경 SHA는 본 체크포인트와 함께 기록한 Git 커밋 참조.
 - 보호: 학교별 지도/저장/차량/멀티/에셋/워크플로/스케줄과 병행 변경, 정상 공개판. 로컬 git ls-remote GitHub DNS 실패; 공용 전체 브라우저/시각 QA/두 클라이언트/실기기 FPS/점프/주행 미검증. 학교별 전파 없음. 다음 한 가지: 공용 표본 실제 게임에서 옷장 키보드 및 이동/승하차 회귀 확인. 새 세션 초기화 확인 없음.
+
+## RIG-005 / RIG-004 / QA-001 P0 — 2026-12-06, verify
+- 기준 대학 main 0bae4488696d2127294d9a4f2f41d003e9f1368a, 목포해양대 d80bd88120026b427c24f6ae1bd8edf1131d467a, KAIST 7570400e3c6e3a86860fa7457a198a9811f0d9fc. 허브 games.json 확인, 대학 원본/목포해양대 열린 PR 0. KAIST 11개 열린 PR은 수정하지 않음.
+- 신규 증거: KAIST Pages 47576400865 실제 desktop/mobile avatar-browser.js PASS 로그 및 build/deploy 성공. artifact 15955794473 ZIP을 내려받아 실제 걷기, 달리기, 모바일 이동 캡처 3장 직접 열람: 해당 자세에서 뚜렷한 골반/허벅지 분리 없음. 전체 모션 주기 및 모든 의상/실기기 FPS/두 클라이언트는 미검증. 마지막 확인 성공 KAIST 공개 SHA 위와 같음.
+- 목포해양대 Pages 47573661665 build/deploy 성공, 실제 브라우저 단계 없음. 공개 artifact 15955690586 ZIP을 내려받아 로컬에서 압축 해제, campus-avatar, campus-avatarbake, player, combat, net, vehicles, ui 7개 실제 배포 파일의 git hash-object가 해당 학교 및 대학 원본 blob과 모두 동일. node --check 7개, JSON 파싱 6개 통과. 공개 SHA 위와 같음. 템플릿 Pages 47577521538 build/deploy skipped. 이전 경북대 실제 E/터치 정차 승하차 47388220443 PASS 로그 및 하차 landed/blocked=false/occupied=false 확인(신규 리그 주행은 별개).
+- 차단: GitHub DNS 제한 외에도 로컬 Chromium에서 localhost 및 127.0.0.1 서빙/오프라인 파일 응답 시 ERR_BLOCKED_BY_ADMINISTRATOR, 실제 부팅/이동/점프/옷장/승하차 검사 시작 불가. 동일 환경 재시도 금지, 아카이브 다운로드는 가능. 다음 한 가지: 허용된 기존 CI/브라우저 환경에서 공개 표본의 실제 이동/옷장 및 승하차 검증. 전체 전파 보류. 새 세션 초기화 확인 없음.
+- 변경: 실제 QA 증거 체크포인트만(본 Git 커밋 참조). 게임 코드/지도/저장/에셋/차량/멀티/워크플로/스케줄 및 학교별 정상 공개판 보존.
