@@ -264,6 +264,22 @@ S["sunchon"]=dict(w=18,parts=[
   B([2.2,2.1,.12],[17.7,1.05,.6],"#9aa0a6",m=1), BL(.8,[15.5,.45,-1.5],"#b04d6b",k=[1.6,.5,1],m=1)],
   about=["회색 돌덩이를 층층이 쌓은 큰 기둥 네 개가 길과 보도를 나눠 서 있는 정문이에요. 가운데 두 기둥이 더 높고, 오른쪽 기둥에는 녹색 세로 이름판이 붙어 있어요. 문 너머로는 곧은 진입로 끝에 산자락이 보여요.","Four big pillars of stacked grey stone blocks split the road from the sidewalks. The middle two are taller, and the right one carries a green vertical name plate. Through the gate a straight avenue runs toward the hills."])
 
+# 교통대: 분리대에 높고 가는 돌기둥(교표), 양쪽 보도 위에 돌기둥 셋과 금빛 이름 들보, 바깥 끝은 비스듬히 솟은 돌 날개
+# 근거: commons.wikimedia.org File:Knut20140725 165512.jpg, File:Re20140723 064451.jpg (CC BY-SA 4.0)
+UG="#cdc8bc"; UJ="#a39f95"
+ufin=[[13,6.3],[21.8,10.4],[21.8,0],[18.4,0],[18.4,6.3]]
+S["ut"]=dict(w=18,parts=[
+  B([1.7,13,1.3],[0,6.5,0],UG), B([.45,12.6,1.36],[.65,6.3,0],"#4a4c50"),
+  B([1.74,.06,1.34],[0,1.6,0],UJ,rep=[7,0,1.6,0]),
+  CY([.42,.42,.08,20],[-.15,11.6,.68],"#7a1f35",r=[90,0,0]),
+  B([1.4,5.6,1.4],[10,2.8,0],UG,m=1,rep=[3,4.5,0,0]),
+  B([10.8,1.1,1.7],[14.5,6.15,0],UG,m=1), B([11,.12,1.8],[14.5,5.62,0],UJ,m=1),
+  PL([8,.55],[14.5,6.15,.87],text=["국립한국교통대학교","KOREA NATIONAL UNIVERSITY OF TRANSPORTATION"],bg=UG,fg="#b58a2e",m=1),
+  SH(ufin,1.3,[0,0,0],UG), SH(mirror(ufin),1.3,[0,0,0],UG),
+  B([1.44,.06,1.44],[10,1.4,0],UJ,m=1,rep=[3,4.5,0,0]), B([1.44,.06,1.44],[10,2.8,0],UJ,m=1,rep=[3,4.5,0,0]),
+  B([1.44,.06,1.44],[10,4.2,0],UJ,m=1,rep=[3,4.5,0,0])],
+  about=["분리대에 높고 가는 돌기둥이 서 있고 꼭대기 가까이에 교표가 있어요. 양쪽 보도 위로는 돌기둥 셋이 금빛 학교 이름을 새긴 들보를 받치고, 바깥 끝은 돌 날개가 비스듬히 솟아 있어요.","A tall, slim stone pillar with the emblem near its top stands in the median. Over each sidewalk three stone posts carry a beam with the school name in gold, and the outer end rises in a slanted stone wing."])
+
 import json, os, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 for sc,spec in [(k,v) for k,v in S.items() if k in sys.argv[1:]]:
