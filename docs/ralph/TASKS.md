@@ -20,7 +20,7 @@
 - [x] T20 tales 19개 학교(jejunu 첨단과학기술단지 길, knsu 몽촌토성 길 #9 끝, dgist, gist, gnu, hanbat 앞서 끝). 남은 학교 보강은 SCHOOLS.md에서 tales 적은 곳을 다시 골라 새 일로.
 - [x] (#14: kyungpook 22→33, gnu 22→33) T11 facts 22개 학교(kyungpook, gnu) 보강(#13에 jejunu 22→32, sunchon 22→32 끝, #12에 knue 22→33, kongju 22→31, #11에 jbnu 22→33, kangwon 22→34 끝), 한 회차에 두 학교까지(21개였던 cbnu, gist, inu, unist와 22개였던 chungnam, dgist는 12-05 끝). 학교마다 10개 안팎, 근거 주소는 커밋 메시지에.
 
-- [~] (맡음 20:33Z) T29 facts 23개 학교(hanbat, knsu, pnu) 보강(#14에 changwon 23→33, chonnam 23→33 끝), 한 회차 두 학교. T11과 같은 방법.
+- [x] (#15: hanbat 23→34, knsu 23→33, pnu 23→34) T29 facts 23개 학교(hanbat, knsu, pnu) 보강(#14에 changwon 23→33, chonnam 23→33 끝), 한 회차 두 학교. T11과 같은 방법.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
@@ -43,6 +43,7 @@
 - [x] (#13: 막대 값을 200ms마다 4초까지 기다리게, funtest 통과) T28 funtest 깜박임: tests/funtest.js가 4분 30초 걸리고 금속탐지기 막대(dtBar, 400ms 기다림)가 느린 기계에서 0으로 떨어진다. 막대를 기다리는 waitForFunction이나 K.detector 값으로 바꾼다.
 
 - [x] (#14: 캠퍼스 담장 돌 담, 덮개, 가로대 둘을 구간마다 한 줄로, 주차 차 바퀴 안쪽 면과 볼라드 밑면을 빼 경북대 데스크톱 거리 소품 330k→291k, 호출 그대로. 남은 큰 틀: 바퀴 띠 o.33 14k, 운동장 기둥 b.08,4 10k, 볼라드 반사띠 9k, 담장 기둥 b.12,1.35 8k) T30 삼각형 4단계: #13 뒤 남은 큰 틀 L b0.08,4,0.08 기둥 10k, L b2.5,0.05,0.05 가로대 8k(street-props-small, 경북대 데스크톱). 같은 계측으로 면을 줄이거나 이어 붙인다.
+- [~] (맡음 20:36Z) T31 삼각형 5단계: #14 뒤 남은 큰 틀(경북대 데스크톱) 바퀴 띠 o.33 14k, 운동장 기둥 b.08,4 10k, 볼라드 반사띠 9k, 담장 기둥 b.12,1.35 8k. 같은 계측으로 면을 줄인다.
 
 ## 루프 자체 개선
 - [x] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인
