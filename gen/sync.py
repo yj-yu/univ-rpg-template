@@ -87,7 +87,8 @@ def build_index(d, tmpl):
         m = re.search(pat, h)
         if m: out = re.sub(pat, lambda _: m.group(0), out, count=1)
     eng = set(re.findall(r'<script src="([^"]+)"', tmpl))
-    extra = [s for s in re.findall(r'<script src="([^"]+)"', h) if s not in eng and not re.search(r'(gta|traffic)\.js$', s)]
+    # 템플릿에 있는 파일인데 템플릿 index에 없으면 늦게 받는 엔진 파일(campus-funlazy.js LIST)이다. 학교 index에서 빼야 두 번 읽지 않는다
+    extra = [s for s in re.findall(r'<script src="([^"]+)"', h) if s not in eng and not re.search(r'(gta|traffic)\.js$', s) and not os.path.exists(f'{W}/{s}')]
     sid = os.path.basename(d).replace('-rpg', '')
     # 옛 gta에서 떼어 낸 바다 판정 파일(길, 물 판정을 바꿈)은 player.js 앞. 원래 index에 있던 학교 파일은 원래 자리(뒤)에 둔다
     before_player = lambda f: f in h and h.index(f'"{f}"') < h.index('"player.js"')

@@ -88,7 +88,7 @@
      "t": "본관에서 학생증 받기(E)",
      "say": "창구 앞 줄이 길다. 직원분이 하나하나 웃으며 사진을 확인해 준다.",
      "en": {
-      "t": "Pick up your student ID at 본관 (E)",
+      "t": "Pick up your student ID at Main Building (E)",
       "say": "The line is long. The staff check each photo with a smile."
      }
     },
@@ -115,7 +115,7 @@
      "t": "복지관에서 첫 학식(E)",
      "say": "식판을 들고 자리를 찾는다. 이제 조금 이 학교 사람이 된 기분이다.",
      "en": {
-      "t": "First cafeteria meal near 복지관 (E)",
+      "t": "First cafeteria meal near Welfare Center (E)",
       "say": "Tray in hand, you look for a seat. You feel a little more like you belong here."
      }
     }
@@ -138,7 +138,7 @@
      "t": "IT 4호관 연구실 출근(E)",
      "say": "밤새 돌린 실험 결과가 나왔다. 그래프가 생각보다 예쁘다.",
      "en": {
-      "t": "Head to the lab at IT 4호관 (E)",
+      "t": "Head to the lab at IT Bldg 4 (E)",
       "say": "The overnight run finished. The graph looks better than expected."
      }
     },
@@ -156,7 +156,7 @@
      "t": "반도체융합연구동에서 장비 예약 확인(E)",
      "say": "예약 시간표 옆에 누군가 \"오늘도 화이팅\"이라고 적어 두었다.",
      "en": {
-      "t": "Check the equipment booking at 반도체융합연구동 (E)",
+      "t": "Check the equipment booking at Semiconductor Convergence Research Building (E)",
       "say": "Someone wrote \"you got this\" next to the booking sheet."
      }
     },
@@ -165,7 +165,7 @@
      "t": "복현회관에서 늦은 점심(E)",
      "say": "식판을 들고 앉으니 오늘 처음으로 휴대폰을 내려놓는다.",
      "en": {
-      "t": "Late lunch at 복현회관 (E)",
+      "t": "Late lunch at Bokhyeon Hall (E)",
       "say": "Tray in hand, you put your phone down for the first time today."
      }
     },
@@ -197,7 +197,7 @@
      "t": "본관에서 행사 준비 회의(E)",
      "say": "좌석 배치, 안내판, 비 올 때 동선까지. 회의록이 세 장째다.",
      "en": {
-      "t": "Event prep meeting at 본관 (E)",
+      "t": "Event prep meeting at Main Building (E)",
       "say": "Seating, signs, even a rain plan. The minutes are on page three."
      }
     },
@@ -215,7 +215,7 @@
      "t": "경북대학교 대강당 음향과 조명 점검(E)",
      "say": "마이크 테스트, 하나 둘. 무대 뒤 스태프들과 눈인사를 나눈다.",
      "en": {
-      "t": "Check sound and lights at 경북대학교 대강당 (E)",
+      "t": "Check sound and lights at KNU Main Auditorium (E)",
       "say": "Mic check, one, two. You nod to the crew backstage."
      }
     },
@@ -224,7 +224,7 @@
      "t": "글로벌플라자에서 손님 맞이(E)",
      "say": "행사는 별일 없이 끝났다. 별일 없게 만드는 게 가장 큰 일이었다.",
      "en": {
-      "t": "Welcome guests at 글로벌플라자 (E)",
+      "t": "Welcome guests at Global Plaza (E)",
       "say": "The event ended without a hitch. Making it hitch-free was the real job."
      }
     }
