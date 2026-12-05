@@ -25,7 +25,7 @@
 - [x] (12-05 개선 스레드: 첫 화면, 놀거리 90개, 메뉴 창, 30곳 content 모두 영어 있음. 패널 툴팁과 단추 이름만 고치고 tests/entest.js 추가) T13 영어 화면 누락: `?lang=en`으로 부팅해 화면에 남은 한글 문구를 찾아(boot 스크린샷이나 DOM 글자) I18N.L로 고친다. 가장 눈에 띄는 화면부터.
 - [x] (12-05 개선 스레드: 원인은 학교가 아니라 캐릭터 부품. campus-avatarbake.js로 한 사람 10~38번 → 1~3번, 경북대 휴대폰 153 → 111) T14 휴대폰 성능: T01 표에서 그리기 호출이 가장 많은 학교(uos, 휴대폰 212회, 다른 곳 150~173)를 `?gfx=low`로 재고 원인 모듈 하나를 줄인다(InstancedMesh, 병합, 거리 LOD).
 
-- [ ] T16 첫 화면 무게: 템플릿 index.html 스크립트 250여 개 중 첫 화면에 필요 없는 것(눈, 별, 계절 놀이 등)을 KRPG.onBuilt 뒤 지연 로드로 돌릴 수 있는지 조사만 하고, 안전한 묶음 하나를 TASKS에 쪼개 적는다. Pages 실제 전송량은 `curl -s --compressed -o /dev/null -w "%{size_download}"`로 잰다.
+- [~] (맡음 12:11Z, 개선 스레드) T16 첫 화면 무게: 템플릿 index.html 스크립트 250여 개 중 첫 화면에 필요 없는 것(눈, 별, 계절 놀이 등)을 KRPG.onBuilt 뒤 지연 로드로 돌릴 수 있는지 조사만 하고, 안전한 묶음 하나를 TASKS에 쪼개 적는다. Pages 실제 전송량은 `curl -s --compressed -o /dev/null -w "%{size_download}"`로 잰다.
 - [ ] T17 경북대(kyungpook) 건물 3107개로 데스크톱 삼각형이 가장 많다(1.27M). 캠퍼스 밖 동네 건물을 거리 LOD로 덜 그리는지 facades/build 쪽을 확인한다.
 
 - [x] T21 정문이 차도 위에 서던 문제(사용자 12-05 요청): campus-gatefit.js가 길 따라 자리를 옮기고 tests/gatefit.js로 30곳 확인(21곳 겹침에서 0곳). 정문 자료를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`로 다시 본다.
