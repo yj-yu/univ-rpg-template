@@ -24,7 +24,7 @@
   shoes:["#f2f2f2","#1d1d1d","#6b4426","#c0392b","#1a5fb4","#7a7a7a","#e9a23b","#2f7d5b"],
   skin:["#f6d7bd","#f1c9a5","#e0b48d","#cead87","#b98d66","#9c7150","#7a5238","#5b3a28"]
  };
- // 학교(세계)마다 다른 시대 옷차림: SCHOOL.avatar = {everyday, outfits, presets, replacePresets, start, swatch, crowd:{hats,back,outer,faces,hair,skin}, seed(raw,h,seed), lookFor(rig), material(mat,info), varsity}
+ // 학교(세계)마다 다른 시대 옷차림: SCHOOL.avatar = {far(look)->{top,legs,feet} 먼 캐릭터 색, everyday, outfits, presets, replacePresets, start, swatch, crowd:{hats,back,outer,faces,hair,skin}, seed(raw,h,seed), lookFor(rig), material(mat,info), varsity}
  const AV=()=>window.SCHOOL?.avatar||{};
  const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0;}return h;};
  const qs=new URLSearchParams(location.search);
@@ -714,7 +714,7 @@
    if(kind.n>=kind.cap)grow(kind,kind.n+1);const i=kind.n++,c=look.colors||{},b=kind.base,f=AV().far?.(look)||{};
    kind.mesh.setMatrixAt(i,matrix);
    const put=(a,h,d)=>{const x=hex3(h,d);kind.attrs[a].setXYZ(i,x[0],x[1],x[2]);};
-   put("iTop",f.top||c.top,b[1]);put("iLegs",f.legs||c.legs,b[2]);put("iFeet",f.feet||c.feet,b[3]);put("iSkin",c.skin,b[4]);put("iHair",c.hair||BLACK_HAIR,b[5]);kind.attrs.iLeg.setXY(i,seated?0:legL,seated?0:legR);
+   put("iTop",f.top||c.top,b[1]);put("iLegs",f.legs||c.bottom,b[2]);put("iFeet",f.feet||c.shoes,b[3]);put("iSkin",c.skin,b[4]);put("iHair",c.hair||BLACK_HAIR,b[5]);kind.attrs.iLeg.setXY(i,seated?0:legL,seated?0:legR);
    return true;
   }
   function farLookOf(c){let l=farLook.get(c.key);if(!l||c.kind==="peer"){l=lookOf(c);farLook.set(c.key,l);}return l;}
