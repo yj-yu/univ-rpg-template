@@ -33,4 +33,4 @@
 
 ## 루프 자체 개선
 - [x] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인
-- [ ] T15 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.
+- [~] (맡음 13:35Z) T15 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.
