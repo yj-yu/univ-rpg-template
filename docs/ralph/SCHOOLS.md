@@ -13,3 +13,39 @@
 | jejunu | 85 | 188 | 836k | 158 | 238k | 4052 | 258 | 없음 |
 
 보인 것: 여섯 곳 모두 오류 없이 뜨고 영어 화면 도움말도 정상. 휴대폰 그리기 호출은 uos가 가장 많다(212, 다른 곳 150~173). 첫 화면이 스크립트 파일 250여 개 따로 요청이고 압축 전 약 4MB(three.min.js 650KB, campus-street.js 120KB, vehicles.js 90KB).
+
+## 콘텐츠와 배포 (T02, 2026-12-05 05:55Z, `python3 docs/ralph/status.py`로 다시 만든다)
+tales는 이야기 길, 명물, 사람 수 합. 정문 arch는 기본 아치(실제 모양 아님), parts는 실제 모양, -는 정문 없음.
+
+| 저장소 | 이름 | facts | tales | 정문 | facades | 랜드마크 | Pages |
+|---|---|---|---|---|---|---|---|
+| cbnu-rpg | 충북대 | 21 | 22 | parts | O | 2 | success 12-04T19:36 |
+| changwon-rpg | 창원대 | 23 | 22 | parts | O | 2 | success 12-04T17:33 |
+| chonnam-rpg | 전남대 | 23 | 22 | parts | O | 5 | success 12-04T17:33 |
+| chungnam-rpg | 충남대 | 22 | 22 | parts | O | 3 | success 12-04T20:33 |
+| dgist-rpg | DGIST | 22 | 19 | parts | O | 2 | success 12-04T17:33 |
+| gist-rpg | GIST | 21 | 19 | parts | O | 4 | success 12-04T17:33 |
+| gknu-rpg | 경국대 | 26 | 25 | parts | O | 4 | success 12-04T23:31 |
+| gnu-rpg | 경상국립대 | 22 | 19 | parts | O | 2 | success 12-04T17:33 |
+| hanbat-rpg | 한밭대 | 23 | 19 | parts | O | 5 | success 12-04T17:33 |
+| hknu-rpg | 한경국립대 | 25 | 18 | parts | O | 2 | success 12-04T17:33 |
+| inu-rpg | 인천대 | 21 | 22 | parts | O | 3 | success 12-04T17:33 |
+| jbnu-rpg | 전북대 | 22 | 22 | parts | O | 3 | success 12-04T22:28 |
+| jejunu-rpg | 제주대 | 22 | 19 | parts | O | 3 | success 12-04T17:33 |
+| kangwon-rpg | 강원대 | 22 | 20 | parts | O | 3 | success 12-04T17:33 |
+| kmou-rpg | 해양대 | 26 | 19 | parts | O | 3 | success 12-04T17:33 |
+| knsu-rpg | 한체대 | 23 | 19 | parts | O | 3 | success 12-04T17:33 |
+| knue-rpg | 교원대 | 22 | 25 | parts | O | 3 | success 12-05T01:33 |
+| kongju-rpg | 공주대 | 22 | 22 | parts | O | 2 | success 12-04T17:33 |
+| kumoh-rpg | 금오공대 | 24 | 26 | parts | O | 3 | success 12-04T21:32 |
+| kunsan-rpg | 군산대 | 20 | 22 | parts | O | 3 | success 12-04T17:33 |
+| kyungpook-rpg | 경북대 | 22 | 18 | parts | O | 3 | success 12-04T17:34 |
+| mmu-rpg | 목포해양대 | 26 | 22 | arch | O | 3 | success 12-04T17:34 |
+| mokpo-rpg | 목포대 | 25 | 19 | parts | O | 3 | success 12-04T17:34 |
+| pknu-rpg | 부경대 | 25 | 23 | parts | O | 3 | success 12-04T17:34 |
+| pnu-rpg | 부산대 | 23 | 19 | parts | O | 3 | success 12-04T17:34 |
+| seoultech-rpg | 서울과기대 | 26 | 22 | arch | O | 3 | success 12-04T17:34 |
+| sunchon-rpg | 순천대 | 22 | 22 | arch | O | 2 | success 12-04T18:34 |
+| unist-rpg | UNIST | 21 | 19 | parts | O | 4 | success 12-04T17:34 |
+| uos-rpg | 시립대 | 24 | 19 | - | O | 1 | success 12-04T17:34 |
+| ut-rpg | 교통대 | 24 | 24 | arch | O | 2 | success 12-05T00:31 |

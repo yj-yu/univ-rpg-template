@@ -8,3 +8,5 @@
 - facts.json 구조는 `{note:[], facts:[], kind:[]}`. tales.json은 학교마다 이야기 길과 명물 목록(검사 tests/talestest.js).
 - 정문 parts 문법 원본은 템플릿 gen/gate_parts.py, 엔진은 campus-landmarks.js, 검사 tests/gatetest.js. 관악, KAIST 정문은 건드리지 않는다.
 - 학교 Pages는 push마다 배포되므로 한 회차에 같은 학교 저장소에 여러 번 push하지 말고 한 번에 묶는다.
+- 점검 도구: `docs/ralph/probe.js`(학교 폴더에서 `node tests/run.js <절대경로>/probe.js /tmp/p`, 두 화면 합쳐 약 40초)와 `docs/ralph/status.py`(30곳 표, 약 1분). 일 고를 때 SCHOOLS.md부터 본다.
+- school.js를 node로 읽으려면 document 대용 Proxy가 필요하다(status.py 참고). 한 저장소에 workflow가 여럿이라 Pages 결과는 `actions/workflows/pages.yml/runs`로 본다.

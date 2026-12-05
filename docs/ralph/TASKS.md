@@ -4,7 +4,7 @@
 
 ## 먼저 (점검해서 할 일 만들기)
 - [x] T01 표본 부팅 점검: 서로 다른 학교 6곳(kyungpook, kmou, gist, uos, knsu, jejunu)에서 boot.js를 돌려 콘솔 오류, 첫 화면 내려받기 양, `K.perf.calls()` 그리기 호출을 SCHOOLS.md 표로 남기고 고칠 것을 이 파일에 T번호로 추가한다.
-- [~] (맡음 05:44Z) T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
+- [x] T02 SCHOOLS.md 만들기: 30곳 학교마다 facts 개수, tales 개수, 정문 parts 여부, facades 설정 여부, 랜드마크 수, 최근 Pages 결과를 한 표로(스크립트는 docs/ralph/status.py로 두어 다음 회차가 다시 돌린다). 루프가 일을 고를 때 쓰는 기준표.
 
 ## 학교 개성 (학교 저장소, sync 필요 없음)
 - [ ] T03 시립대(uos-rpg) 정문을 실제 모양 parts로: 공개 사진(위키미디어, 학교 공식 소개)으로 모양을 확인하고 template gen/gate_parts.py 문법으로 school.js 정문 줄을 바꾼다. 확인 tests/gatetest.js.
@@ -12,8 +12,9 @@
 - [ ] T05 교통대(ut-rpg) 정문 parts
 - [ ] T06 목포해양대(mmu-rpg) 정문 parts
 - [ ] T07 서울과기대(seoultech-rpg) 정문 parts
-- [ ] T08 해양대(kmou-rpg) 이야기 길 보강: tales가 30곳 중 가장 적다(20). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
+- [ ] T08 해양대(kmou-rpg) 이야기 길 보강: tales 19개로 적은 편(가장 적은 곳은 hknu, kyungpook 18). 아치섬, 실습선, 해양 학교다운 이야기와 명물을 공개 자료로 더한다(en 포함). 확인 tests/talestest.js.
 - [ ] T09 군산대(kunsan-rpg) facts 보강: facts가 가장 적다(20). 학교만의 실제 사실 8개 이상(출처 공개 자료, en 포함).
+- [ ] T18 한경국립대(hknu-rpg) tales 보강(18개로 가장 적음, 안성 농업과 실습 농장다운 이야기)
 - [ ] T10 공주대(kongju-rpg) tales 보강(23개, 공주 백제 도시다운 이야기)
 - [ ] T11 facts 21개 학교(cbnu, gist, inu, unist) 한 곳씩 보강. 한 회차에 한 학교.
 
