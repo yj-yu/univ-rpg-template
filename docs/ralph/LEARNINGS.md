@@ -20,3 +20,5 @@
 - 가운뎃점 검사는 `node tests/middottest.js ../*-rpg`(브라우저 없이 1초). kaist, postech, gwanak, wild는 다른 엔진이라 빼고 돌린다.
 - 이야기 길에 학교가 있는 동네(읍, 군) 이름 역사를 엮으면 근거가 민족문화대백과 지명 항목 하나로 끝난다(DGIST 현풍읍 E0063452).
 - sync.py는 복사만 하고 커밋은 안 한다. 30곳은 `ls -d *-rpg`에서 gwanak, kaist, postech, wild를 뺀 목록. 같이 묶여 가는 다른 스레드 엔진 변경도 함께 sync된다(정상). 마지막 회차(10:31)는 :50 시간대가 마감 뒤라 sync는 그 앞 회차가 기다렸다 한다.
+- 정문 자료(at, rot, parts)를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`(1초)로 차도 겹침을 본다. 가운데 분리대 부품(|x|<1.6)은 길 한가운데가 제자리라 검사에서 뺀다. school.js는 vm에 document.documentElement.style 흉내가 있어야 읽힌다.
+- tests/에 새 파일을 만들기 전에 같은 이름이 있는지 본다(gatetest.js는 브라우저 사진 시험이 이미 있다).

@@ -28,6 +28,8 @@
 - [ ] T16 첫 화면 무게: 템플릿 index.html 스크립트 250여 개 중 첫 화면에 필요 없는 것(눈, 별, 계절 놀이 등)을 KRPG.onBuilt 뒤 지연 로드로 돌릴 수 있는지 조사만 하고, 안전한 묶음 하나를 TASKS에 쪼개 적는다. Pages 실제 전송량은 `curl -s --compressed -o /dev/null -w "%{size_download}"`로 잰다.
 - [ ] T17 경북대(kyungpook) 건물 3107개로 데스크톱 삼각형이 가장 많다(1.27M). 캠퍼스 밖 동네 건물을 거리 LOD로 덜 그리는지 facades/build 쪽을 확인한다.
 
+- [x] T21 정문이 차도 위에 서던 문제(사용자 12-05 요청): campus-gatefit.js가 길 따라 자리를 옮기고 tests/gatefit.js로 30곳 확인(21곳 겹침에서 0곳). 정문 자료를 바꾸면 `node tests/gatefit.js ../<학교>-rpg`로 다시 본다.
+
 ## 루프 자체 개선
 - [x] T19 SCHOOLS.md 정문 열 갱신: sunchon, ut, mmu가 이제 parts. status.py 다시 돌릴 때 확인
 - [ ] T15 회차가 걸린 시간과 성공률을 PROGRESS에서 뽑아 보여 주는 docs/ralph/stats.py. 회고 때 쓴다.
