@@ -12,7 +12,7 @@ module.exports = async ({ browser, base }) => {
       let n = o.name, p = o.parent; while (!n && p) { n = p.name ? p.name + "/" : ""; p = p.parent; } n = n || ("?" + (o.material && o.material.type));
       M[n] = M[n] || [0, 0]; M[n][0] += t; M[n][1]++;
     });
-    return { all: K.renderer.info.render.triangles, top: Object.entries(M).sort((a, b) => b[1][0] - a[1][0]).slice(0, 18).map(([k, v]) => k + " " + Math.round(v[0] / 1000) + "k x" + v[1]) };
+    return { all: K.renderer.info.render.triangles, calls: K.renderer.info.render.calls, top: Object.entries(M).sort((a, b) => b[1][0] - a[1][0]).slice(0, 18).map(([k, v]) => k + " " + Math.round(v[0] / 1000) + "k x" + v[1]) };
   });
   console.log(JSON.stringify(rows, null, 1));
 };
