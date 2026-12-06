@@ -2,6 +2,7 @@
 
 새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
 
+- 01:38Z #20 T37(chungnam, dgist, gist) push | chungnam-rpg, dgist-rpg, gist-rpg, template | 약 10분 | 이야기 길 셋(충남대 정문 서편 궁동 유적과 대전시민천문대, DGIST 6인치 CMOS 공정 라인과 차세대반도체융합연구소, GIST 앞 쌍암동 이름과 230년 왕버들 당산나무, talestest 셋 통과). gnu는 근거 주제를 못 찾아 넘김. 엔진 변경 없어 sync 없음.
 - 00:38Z #19 T37(changwon, chonnam) T38(cbnu, kongju, gist, jejunu) push | changwon-rpg, chonnam-rpg, cbnu-rpg, kongju-rpg, gist-rpg, jejunu-rpg, template | 약 6분 | 이야기 길 둘(창원대 옆 국제사격장과 2018 세계사격선수권, 전남대 남쪽 사라진 태봉산과 경양방죽, talestest 둘 통과), facts 넷 31~32→38(민족문화대백과 충북대, 공주대 박물관과 백제문화연구소, 제주대 탐라문화연구소, 서울신문 1993 GIST 설립 계획 기사). Pages 성공. 엔진 변경 없어 sync 없음.
 - 23:32Z #18 T36 기록, T34(kmou, gknu) T35(uos) T37(kangwon, cbnu) push | template, kmou-rpg, gknu-rpg, uos-rpg, kangwon-rpg, cbnu-rpg | 약 10분 | #17이 끝내고 기록 못 한 T36(화분 덤불, 0.6%라 거리 소품 줄이기 그만)을 적고, facts 둘 26→37, 26→36(민족문화대백과 학교, 박물관 항목), 이야기 길 셋(시립대 전농동 이름과 학교 이름 변천, 강원대 봄내 분지와 박물관 의병실, 충북대 흥수아이 발굴과 연대 논쟁, talestest 셋 통과), 할 일이 떨어져 T37 T38을 SCHOOLS.md로 더함. 23:51Z 30곳 sync(#17 화분 덤불, 다른 스레드 rpg 보상 복구 포함), 경북대 boot 통과.
 - 21:32Z #16 T33 T32(uos, hknu, mokpo, pknu) T35(kyungpook, pnu) push | template, uos-rpg, hknu-rpg, mokpo-rpg, pknu-rpg, kyungpook-rpg, pnu-rpg | 약 20분 | 전봇대, 옥상 환기관, 소화전, 담장 기둥, 물탱크, 문틀의 안 보이는 뚜껑과 밑면을 빼(boxB 새로) 경북대 데스크톱 거리 소품 274k→265k(boot, streettest 통과), facts 네 곳 24~25→35~36(민족문화대백과 학교, 박물관 항목), 이야기 길 둘(경북대 옛 대구기상대 길, 부산대 온천천과 예인수조 길, talestest 통과), SCHOOLS.md 표 갱신. 21:50Z 30곳 sync(다른 스레드 옷장 초점 포함), 경북대 boot 통과.
