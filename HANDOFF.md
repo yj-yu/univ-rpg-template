@@ -267,3 +267,9 @@ Rig numerical check: corrected torso yaw compensation sign. Evaluated the actual
 
 ## RIG-003 continuous trousers candidate
 First prototype rejected (max stretch 7.09, max edge .283m). Reworked crotch ring and skin weights; actual Three.js deformation test {"poses":975,"vertices":614,"triangles":1224,"nonManifoldEdges":0,"maxStretch":2.592393547073475,"normalStretch":2.064941335393638,"maxEdge":0.16899999976158142,"maxDetails":{"a":[2.669730059226327e-17,0.7250000238418579,-0.12700000405311584],"b":[0,0.7042945027351379,-0.12267258018255234],"len":0.05483664288636858,"rest":0.021152900549483728,"pose":"seat 12"},"maxLenDetails":{"a":[0.16899999976158142,0.875,6.7967896513446e-18],"b":[0,0.875,0],"len":0.16899999976158142,"rest":0.16899999976158142,"pose":"gait false 0 0"},"instancedHasSkin":false}. Existing rig API and crowd instancing preserved. Browser visual and real device checks still required; no all-campus rollout. See ACTIVE-WORK.md.
+
+## 첫 입장 흐름(2026-12-06)
+- 로딩 화면이 에셋을 다 받을 때까지 머무는 동안 첫 선택을 그 안에서 받는다. `KaistLoading.ask(el)`로 넣고 `release(el)`로 뺀다. 여러 개면 하나씩(시작 고르기 campus-play.js → 역할 roles.js). 고를 것이 남아 있으면 다 받아도 닫지 않고 '준비 끝! 골라서 들어가요'.
+- 로딩 화면 아래 조작 키 칩(데스크톱 WASD, Shift, Space, E, F, T / 손가락 기기 막대, 끌기, E). 3.5초 넘게 본 데스크톱 첫 방문자는 들어간 뒤 긴 조작법 카드 대신 알림 하나(`KaistLoading.taught`).
+- main.js가 들어갈 때 `K.entered = true`, `K.emit("entered")`. ui.js 알림(K.toast)은 그 전에는 모았다가 들어간 뒤 0.45초 간격으로, 같은 글은 하나만, 8개 넘으면 보통 알림부터 버린다.
+- 자동 시험(webdriver)에서는 역할 고르기를 로딩 안에 넣지 않는다(예전처럼 들어간 뒤 카드). 확인용 스크립트는 navigator.webdriver를 false로 덮어 쓴다.
