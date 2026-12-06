@@ -27,7 +27,7 @@
 
 - [x] (#23 kunsan 쌀뭍방죽 길, mmu 바다 교통정리 길, sunchon 1962 동천 수해 길, seoultech 공릉동 첫 원자로 길 끝) (#22 knsu 88 선수촌과 둔촌 재건축 길, gnu 새 진주역과 철도문화공원 길, jejunu 밭담 길 끝) (#21 hanbat 계룡산 길, inu 송도 바이오클러스터 길, jbnu 옛 종합경기장 길 끝) (#18 kangwon, cbnu 끝, #19 changwon 사격장 길, chonnam 태봉산 길 끝, #20 chungnam 궁동 유적과 시민천문대 길, dgist 6인치 웨이퍼 길, gist 쌍암 당산나무 길 끝. gnu는 가좌 고분군이 이미 facts, tales에 있고 가호동 새 터미널은 개장 확인 못 해 다른 주제로) T37 tales 20~22개 학교에 이야기 길 하나씩(다음 kunsan, mmu, sunchon, seoultech 22), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 - [x] (#19 네 곳 모두 38개) T38 facts 31~32개 학교(cbnu 31, kongju 31, jejunu 32, gist 32) 보강, 한 회차 두 학교. T11과 같은 방법.
-- [ ] (#23 kyungpook 신천 이름 길 끝) T39 tales 4개 학교(unist)에 이야기 길 하나, 그 뒤 facts 30~32개 학교(kunsan 30, sunchon 32) 보강. 한 회차 두 학교까지, T20, T11과 같은 방법. unist 지관서가(2022-09 학술정보관 로비)는 근거가 얇아 다른 주제 권함.
+- [~] (맡음 05:34Z) (#23 kyungpook 신천 이름 길 끝) T39 tales 4개 학교(unist)에 이야기 길 하나, 그 뒤 facts 30~32개 학교(kunsan 30, sunchon 32) 보강. 한 회차 두 학교까지, T20, T11과 같은 방법. unist 지관서가(2022-09 학술정보관 로비)는 근거가 얇아 다른 주제 권함.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
