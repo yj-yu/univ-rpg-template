@@ -29,8 +29,8 @@
 - [x] (#19 네 곳 모두 38개) T38 facts 31~32개 학교(cbnu 31, kongju 31, jejunu 32, gist 32) 보강, 한 회차 두 학교. T11과 같은 방법.
 - [x] (#24 unist 언양 불고기 길, kunsan 30→38, sunchon 32→40) (#23 kyungpook 신천 이름 길 끝) T39 tales 4개 학교(unist)에 이야기 길 하나, 그 뒤 facts 30~32개 학교(kunsan 30, sunchon 32) 보강. 한 회차 두 학교까지, T20, T11과 같은 방법. unist 지관서가(2022-09 학술정보관 로비)는 근거가 얇아 다른 주제 권함.
 
-- [~] (맡음 05:41Z) T41 tales 20~21개 학교(mokpo 20, uos 20, kangwon 21)에 이야기 길 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
-- [ ] T40 facts 33개 학교(changwon, chonnam, chungnam, dgist, gnu, inu, jbnu, knsu, unist) 보강, 한 회차 두 학교. T11과 같은 방법(민족문화대백과 학교, 박물관 항목부터).
+- [ ] (#24 mokpo 황토밭 양파 길, uos 회기동 회묘 길 끝) T41 tales 20~21개 학교(남은 kangwon 21)에 이야기 길 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
+- [~] (맡음 05:40Z) T40 facts 33개 학교(changwon, chonnam, chungnam, dgist, gnu, inu, jbnu, knsu, unist) 보강, 한 회차 두 학교. T11과 같은 방법(민족문화대백과 학교, 박물관 항목부터).
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
