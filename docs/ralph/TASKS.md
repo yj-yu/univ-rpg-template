@@ -33,7 +33,7 @@
 - [x] (#26 changwon 33→40, knsu 33→40, unist 33→41 끝) (#25 chungnam 33→42, dgist 33→41, gnu 33→39, inu 33→40 끝) (#24 chonnam 33→41, jbnu 33→41 끝) T40 facts 33개 학교(남은 changwon, knsu, unist. changwon은 민족문화대백과 학교, 박물관 항목을 이미 썼으니 다른 근거로) 보강, 한 회차 두 학교. T11과 같은 방법(민족문화대백과 학교, 박물관 항목부터).
 
 - [x] (#26 knue 33→38 황새 시험 방사, kyungpook 33→39 영어 위키백과) T42 facts 33개 학교(knue, kyungpook) 보강.
-- [ ] T43 tales 이야기 길 4개 학교(pnu, hknu, pknu)에 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
+- [~] (맡음 07:40Z) T43 tales 이야기 길 4개 학교(pnu, hknu, pknu)에 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 - [ ] T44 facts 34개 학교(hanbat, kangwon, kumoh, pnu) 보강, 한 회차 두 학교. T11과 같은 방법.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
