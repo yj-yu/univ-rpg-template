@@ -13,8 +13,8 @@
 
 
 
-- [~] (맡음 10:34Z) T45 tales 이야기 길이 적은 학교(unist, uos 21개, kangwon, kyungpook 22개)에 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest. unist 반구천 암각화는 seawater 길에 이미 있다. uos 회기 파전골목은 공개 근거가 얇아 넘김(#28).
-- [~] (맡음 10:34Z) T46 facts 35~36개 학교(mokpo, uos, hknu, mmu, pknu, seoultech) 보강, 한 회차 두 학교. T11과 같은 방법.
+- [ ] T45 tales 이야기 길이 적은 학교(unist, uos)에 하나씩. T20과 같은 방법, 확인 talestest. unist 반구천 암각화는 seawater 길에 이미 있다. uos 회기 파전골목은 공개 근거가 얇아 넘김(#28). kangwon 공지천 커피 물길, kyungpook 옛 경북도청 터는 #29에 더함.
+- [ ] T46 facts 35~36개 학교(hknu, mmu, pknu, seoultech) 보강, 한 회차 두 학교. T11과 같은 방법. mokpo, uos는 #29에 38, 39로.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
