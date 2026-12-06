@@ -56,6 +56,9 @@ window.KRPG.onBuilt(K => {
       if (status.room) room.value = status.room;
       if (status.endpoint) server.value = status.endpoint;
     }
+    // The shared engine keeps the nickname read-only while connected.
+    // Show the accepted name even when the menu opens after an external join.
+    if (busy && status.name) name.value = status.name;
     room.disabled = name.disabled = server.disabled = busy;
     $("mp-join").hidden = busy;
     $("mp-share").hidden = !online;

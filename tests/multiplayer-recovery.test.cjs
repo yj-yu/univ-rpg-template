@@ -16,9 +16,9 @@ async function run(source, assert) {
     let status={state:"offline",room:"",count:0}, copies=[], invalid=false, rejectJoin=false;
     const clipboard=[];
     const navigator={clipboard:{writeText:url=>new Promise((resolve,reject)=>clipboard.push({url,resolve,reject}))}};
-    const emit=(state,room="",endpoint="wss://example.test/ws",reason="")=>{status={state,room,endpoint,count:1,reason};for(const fn of listeners)fn(status);};
+    const emit=(state,room="",endpoint="wss://example.test/ws",reason="",name="")=>{status={state,room,endpoint,count:1,reason,name};for(const fn of listeners)fn(status);};
     const K={on:(event,fn)=>listeners.push(fn),play:{newRoom:()=>"f-abcde",roomLabel:r=>r},
-      net:{status:()=>status,cleanName:n=>n||"학생",join:({room})=>{emit("offline");if(rejectJoin){emit("error","","","invalid");return false;}emit("connecting",room);return true;},leave:()=>emit("offline")}};
+      net:{status:()=>status,cleanName:n=>n||"학생",join:({room,name,endpoint})=>{emit("offline");if(rejectJoin){emit("error","","","invalid");return false;}emit("connecting",room,endpoint,"",[...name.trim()].slice(0,20).join("")||"학생");return true;},leave:()=>emit("offline")}};
     const doc={getElementById:$,createElement:()=>new El(),querySelector:()=>null};
     const win={KRPG:{onBuilt:fn=>fn(K)},SCHOOL:{id:"kyungpook"},UNIV_SERVER:defaultServer};
     $("room-form").requestSubmit=()=>{if(invalid){$("room-form").handlers.invalid?.({target:$("mp-room")});return;} $("room-form").onsubmit({preventDefault(){}});};
@@ -73,6 +73,21 @@ async function run(source, assert) {
   check(!s.copies.length,"invalid friend form must not copy a later room");
   s=setup();quick(s)[1].click();s.emit("online","f-abcde");flush(s);
   check(s.copies.join()==="f-abcde","successful friend room still copies once");
+  // The shared menu has no online rename editor: keep its disabled input
+  // consistent with the accepted name without changing recovery drafts.
+  s=setup();s.$("mp-name").value="이전 이름";
+  s.emit("connecting","friend-room","wss://friend.test/ws","","새 닉네임");
+  check(s.$("mp-name").value==="새 닉네임" && s.$("mp-name").disabled,"direct join displays accepted nickname");
+  s.emit("error","friend-room","wss://friend.test/ws","connection","새 닉네임");
+  check(s.$("mp-name").value==="새 닉네임" && !s.$("mp-name").disabled,"failed join retains accepted nickname for retry");
+  s.$("mp-name").value="수정 중";s.emit("error","","","invalid");
+  check(s.$("mp-name").value==="수정 중","invalid join preserves nickname draft");
+  s=setup();s.$("mp-name").value="old";s.emit("online","friend-room","wss://friend.test/ws","","friend");
+  check(s.$("mp-name").value==="friend" && s.$("mp-name").disabled,"late online refresh displays accepted nickname");
+  s.emit("retrying","friend-room","wss://friend.test/ws","connection","friend");
+  check(s.$("mp-name").value==="friend" && s.$("mp-name").disabled,"reconnect displays accepted nickname");
+  s=setup();s.$("mp-name").value="123456789012345678901234";quick(s)[0].click();
+  check(s.$("mp-name").value==="12345678901234567890","form shows server protocol's 20-character normalized name");
   return n;
 }
 run(source,assert).then(n=>console.log(n+" multiplayer recovery checks passed")).catch(error=>{console.error(error);process.exitCode=1;});
