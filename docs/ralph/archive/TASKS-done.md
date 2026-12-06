@@ -23,6 +23,9 @@
 - [x] (#24 unist 언양 불고기 길, kunsan 30→38, sunchon 32→40) (#23 kyungpook 신천 이름 길 끝) T39 tales 4개 학교(unist)에 이야기 길 하나, 그 뒤 facts 30~32개 학교(kunsan 30, sunchon 32) 보강. 한 회차 두 학교까지, T20, T11과 같은 방법. unist 지관서가(2022-09 학술정보관 로비)는 근거가 얇아 다른 주제 권함.
 - [x] (#25 kangwon 석사동 옛 부대 터 길 끝) (#24 mokpo 황토밭 양파 길, uos 회기동 회묘 길 끝) T41 tales 20~21개 학교(남은 kangwon 21)에 이야기 길 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 
+- [x] (#27) T43 tales 이야기 길 4개 학교(남은 hknu, pknu)에 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
+- [x] (#27) T44 facts 34개 학교(hanbat, kangwon, kumoh, pnu) 보강, 한 회차 두 학교. T11과 같은 방법.
+
 ## 엔진 다듬기 (템플릿, :50 sync)
 - [x] T12 가운뎃점 검사(tests/middottest.js, 30곳 위반 없음. 5·18 같은 사건 표기만 있었다): 템플릿 tests/에 30곳 화면 문구와 content에서 U+00B7을 찾는 검사 스크립트를 두고(고유 이름 예외 목록), 지금 위반을 고친다.
 - [x] (12-05 개선 스레드: 첫 화면, 놀거리 90개, 메뉴 창, 30곳 content 모두 영어 있음. 패널 툴팁과 단추 이름만 고치고 tests/entest.js 추가) T13 영어 화면 누락: `?lang=en`으로 부팅해 화면에 남은 한글 문구를 찾아(boot 스크린샷이나 DOM 글자) I18N.L로 고친다. 가장 눈에 띄는 화면부터.

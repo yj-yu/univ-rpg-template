@@ -12,8 +12,9 @@
 
 
 
-- [~] (맡음 08:33Z) T43 tales 이야기 길 4개 학교(남은 hknu, pknu)에 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
-- [~] (맡음 08:33Z) T44 facts 34개 학교(hanbat, kangwon, kumoh, pnu) 보강, 한 회차 두 학교. T11과 같은 방법.
+
+- [ ] T45 tales 이야기 길이 적은 학교(mokpo, unist, uos 21개, kangwon, kyungpook 22개)에 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
+- [ ] T46 facts 35~36개 학교(mokpo, uos, ut, gknu, hknu, mmu, pknu, seoultech) 보강, 한 회차 두 학교. T11과 같은 방법.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
