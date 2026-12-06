@@ -6,8 +6,10 @@
 import os, re, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-lines = [l for l in open(os.path.join(HERE, "PROGRESS.md"), encoding="utf-8") if l.startswith("- ")]
-tasks_txt = open(os.path.join(HERE, "TASKS.md"), encoding="utf-8").read()
+def _read(*names):
+    return "".join(open(os.path.join(HERE, n), encoding="utf-8").read() + "\n" for n in names if os.path.exists(os.path.join(HERE, n)))
+lines = [l for l in _read("PROGRESS.md", "archive/PROGRESS.md").splitlines(True) if l.startswith("- ") and not l.startswith("- SYNC")]
+tasks_txt = _read("TASKS.md", "archive/TASKS-done.md")
 
 # 일 번호 → 종류(TASKS.md 절 제목)
 kind = {}
