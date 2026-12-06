@@ -596,6 +596,15 @@
   }
   const playerClip=()=>K.combat?.down?"death":P.jumping?"run":K.vehicles?.transition?"interact":K.combat?.reacting?"interact":P.speed>.15&&!K.vehicles?.active?(P.run?"run":"walk"):"idle";
 
+  // A wardrobe confirmation wave is cosmetic; locomotion and active gameplay take priority.
+  function playerFrameClip(dt,visible){
+   const name=playerClip();
+   if(!visible||name!=="idle"||P.hasControlInput||K.vehicles?.active||
+    K.waterbirds?.possessed||K.gooseCinema?.active||K.combat?.recovering)wavePending=0;
+   if(wavePending<=0)return name;
+   wavePending=Math.max(0,wavePending-dt);return "wave";
+  }
+
   /* 멀티: 내 모양을 look 칸에 실어 보낸다 */
   let wrapped=null,lastSent="";
   function wrapNet(){
@@ -799,10 +808,10 @@
    wrapNet();
    if(player){
     if(P.mesh!==playerHost)attachPlayer();
+    const name=playerFrameClip(dt,!!playerHost?.visible);
     if(playerHost&&playerHost.visible){
      playerHost.userData.figure.visible=false;
-     const name=wavePending>0?"wave":playerClip(),speed=name==="run"?Math.min(1.5,Math.max(.9,Math.abs(P.speed)/9)):name==="walk"?Math.min(1.5,Math.max(.85,Math.abs(P.speed)/5)):1;
-     wavePending=Math.max(0,wavePending-dt);
+     const speed=name==="run"?Math.min(1.5,Math.max(.9,Math.abs(P.speed)/9)):name==="walk"?Math.min(1.5,Math.max(.85,Math.abs(P.speed)/5)):1;
      play(player,name,P.jumping?.75:speed);tick(player,dt);sit(player,seatAmount(playerHost));
     }
    }
@@ -1042,7 +1051,7 @@
     !document.getElementById("card")?.hidden||document.querySelector("dialog[open]")||camBefore||
     document.querySelector("#campus-chat:not([hidden])")||document.activeElement?.closest?.("input, textarea, select, [contenteditable=true]")||
     P.hasControlInput||P.speed>.15||P.jumping||K.vehicles?.active||K.vehicles?.transition||K.waterbirds?.possessed||
-    K.gooseCinema?.active||K.combat?.down||K.combat?.recovering){waited=0;return;}
+    K.gooseCinema?.active||K.combat?.down||K.combat?.recovering||K.combat?.reacting){waited=0;return;}
    if((waited+=dt)<.8)return;
    open(true);
   }
