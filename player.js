@@ -382,6 +382,11 @@
       changes.length = 0; footInput = readInput();
     }
     P.clearInput=clearInput;
+    // Held movement or camera controls are active even when collision prevents displacement.
+    Object.defineProperty(P, "hasControlInput", { get: () =>
+      !!(keys.KeyW || keys.KeyA || keys.KeyS || keys.KeyD || keys.ArrowUp || keys.ArrowLeft ||
+         keys.ArrowDown || keys.ArrowRight || sid !== null || drag !== null || tp.size)
+    });
     addEventListener("blur", clearInput);
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearInput(); });
 
