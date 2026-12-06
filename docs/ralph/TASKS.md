@@ -25,7 +25,7 @@
 - [x] (#18: kmou 26→37, gknu 26→36, #17: mmu 26→36, seoultech 26→36) T34 facts 26개 학교(kmou, gknu) 보강, 한 회차 두 학교. T11과 같은 방법.
 - [x] (#18 uos 전농동 이름 길, #16 kyungpook, pnu, #17 unist 바닷물 전지 길, mokpo 일곱 고을 길 끝) T35 tales 18~19개 학교에 이야기 길 하나씩(남은 uos 19), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 
-- [ ] (#22 knsu 88 선수촌과 둔촌 재건축 길, gnu 새 진주역과 철도문화공원 길, jejunu 밭담 길 끝) (#21 hanbat 계룡산 길, inu 송도 바이오클러스터 길, jbnu 옛 종합경기장 길 끝) (#18 kangwon, cbnu 끝, #19 changwon 사격장 길, chonnam 태봉산 길 끝, #20 chungnam 궁동 유적과 시민천문대 길, dgist 6인치 웨이퍼 길, gist 쌍암 당산나무 길 끝. gnu는 가좌 고분군이 이미 facts, tales에 있고 가호동 새 터미널은 개장 확인 못 해 다른 주제로) T37 tales 20~22개 학교에 이야기 길 하나씩(다음 kunsan, mmu, sunchon, seoultech 22), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
+- [~] (맡음 04:35Z, #23 kunsan, mmu, sunchon) (#22 knsu 88 선수촌과 둔촌 재건축 길, gnu 새 진주역과 철도문화공원 길, jejunu 밭담 길 끝) (#21 hanbat 계룡산 길, inu 송도 바이오클러스터 길, jbnu 옛 종합경기장 길 끝) (#18 kangwon, cbnu 끝, #19 changwon 사격장 길, chonnam 태봉산 길 끝, #20 chungnam 궁동 유적과 시민천문대 길, dgist 6인치 웨이퍼 길, gist 쌍암 당산나무 길 끝. gnu는 가좌 고분군이 이미 facts, tales에 있고 가호동 새 터미널은 개장 확인 못 해 다른 주제로) T37 tales 20~22개 학교에 이야기 길 하나씩(다음 kunsan, mmu, sunchon, seoultech 22), 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
 - [x] (#19 네 곳 모두 38개) T38 facts 31~32개 학교(cbnu 31, kongju 31, jejunu 32, gist 32) 보강, 한 회차 두 학교. T11과 같은 방법.
 
 ## 엔진 다듬기 (템플릿, :50 sync)
