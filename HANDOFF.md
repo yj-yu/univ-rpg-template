@@ -149,7 +149,7 @@
 
 ## 상징물과 로딩 화면
 - `mascot.js`: `SCHOOL.mascot`(kind, name, about, 색, cast)을 읽어 상징물을 낮은 폴리곤 도형으로 만들어 캠퍼스에 풀어 놓는다(캐릭터마다 InstancedMesh 하나). 다가가면 인사하고 처음 만날 때 경험치, 모두 만나면 보너스.
-- `loading.js`: 학교 색(`SCHOOL.colors`), 이름, 상징물 3D 미리 보기, `content/facts.json` 상식과 꿀팁. API `window.KaistLoading`.
+- `loading.js`: 학교 색(`SCHOOL.colors`), 이름, 상징물 3D 미리 보기, `content/facts.json` 상식과 꿀팁. API `window.KaistLoading`. 2026-12-06부터 `finish(enter, begin)`은 세계를 로딩 화면 뒤에서 먼저 돌리고(begin), 같은 출처 fetch와 THREE 기본 LoadingManager가 다 끝나고 `K.fxlazy`, `K.funlazy`, `K.avatar` 준비가 끝나 0.8초 조용하면 연다. 6초가 넘으면 '바로 시작' 단추, 데스크톱 30초, 휴대폰 40초면 그냥 연다. 기다리는 동안 키 입력은 게임에 가지 않는다.
 - 학교별 값은 `school.js` 끝의 `school-mascot` 블록. kind 목록은 mascot.js 머리말. 공식 마스코트가 없는 학교는 이름에 "(게임 창작)"을 붙인다.
 
 ## 휴대폰 성능과 살아 있는 사람(2026-12-03)
