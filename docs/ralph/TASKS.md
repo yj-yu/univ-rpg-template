@@ -30,7 +30,7 @@
 - [x] (#24 unist 언양 불고기 길, kunsan 30→38, sunchon 32→40) (#23 kyungpook 신천 이름 길 끝) T39 tales 4개 학교(unist)에 이야기 길 하나, 그 뒤 facts 30~32개 학교(kunsan 30, sunchon 32) 보강. 한 회차 두 학교까지, T20, T11과 같은 방법. unist 지관서가(2022-09 학술정보관 로비)는 근거가 얇아 다른 주제 권함.
 
 - [x] (#25 kangwon 석사동 옛 부대 터 길 끝) (#24 mokpo 황토밭 양파 길, uos 회기동 회묘 길 끝) T41 tales 20~21개 학교(남은 kangwon 21)에 이야기 길 하나씩, 한 회차 두 학교까지. T20과 같은 방법, 확인 talestest.
-- [ ] (#25 chungnam 33→42, dgist 33→41, gnu 33→39, inu 33→40 끝) (#24 chonnam 33→41, jbnu 33→41 끝) T40 facts 33개 학교(남은 changwon, knsu, unist. changwon은 민족문화대백과 학교, 박물관 항목을 이미 썼으니 다른 근거로) 보강, 한 회차 두 학교. T11과 같은 방법(민족문화대백과 학교, 박물관 항목부터).
+- [~] (맡음 07:34Z) (#25 chungnam 33→42, dgist 33→41, gnu 33→39, inu 33→40 끝) (#24 chonnam 33→41, jbnu 33→41 끝) T40 facts 33개 학교(남은 changwon, knsu, unist. changwon은 민족문화대백과 학교, 박물관 항목을 이미 썼으니 다른 근거로) 보강, 한 회차 두 학교. T11과 같은 방법(민족문화대백과 학교, 박물관 항목부터).
 
 ## 엔진 다듬기 (템플릿, :50 sync)
 회고 #8: 랄프 회차는 평균 9분만 쓴다(stats.py). 콘텐츠만 하지 말고 회차 첫 일로 T22나 T17 같은 엔진 일 하나를 30분 크기로 잡아 보자.
