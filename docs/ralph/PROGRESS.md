@@ -2,6 +2,7 @@
 
 새 줄은 맨 위에. `SYNC 대기:` 줄은 이 제목 바로 아래에 둔다.
 
+- 03:33Z #22 T37(knsu, gnu, jejunu) push | knsu-rpg, gnu-rpg, jejunu-rpg, template | 약 10분 | 이야기 길 셋(한체대 옆 88 선수기자촌과 둔촌 재건축 단지, 경상국립대 옆 2012 새 진주역과 옛 역 철도문화공원, 제주대 둘레 흑룡만리 밭담, talestest 셋 통과, Pages 성공). 엔진 변경 없어 sync 없음.
 - 02:32Z #21 T37(hanbat, inu, jbnu) push | hanbat-rpg, inu-rpg, jbnu-rpg, template | 약 10분 | 이야기 길 셋(한밭대 계룡산 이름 유래와 수통골 지구, 인천대 옆 송도 바이오클러스터 첫 공장과 생산 능력, 전북대 앞 도민 성금 종합경기장 철거와 마이스 단지, talestest 셋 통과). 덕명동 지명 유래는 공개 근거를 못 찾아 계룡산으로 바꿈. 엔진 변경 없어 sync 없음.
 - 01:38Z #20 T37(chungnam, dgist, gist) push | chungnam-rpg, dgist-rpg, gist-rpg, template | 약 10분 | 이야기 길 셋(충남대 정문 서편 궁동 유적과 대전시민천문대, DGIST 6인치 CMOS 공정 라인과 차세대반도체융합연구소, GIST 앞 쌍암동 이름과 230년 왕버들 당산나무, talestest 셋 통과). gnu는 근거 주제를 못 찾아 넘김. 엔진 변경 없어 sync 없음.
 - 00:38Z #19 T37(changwon, chonnam) T38(cbnu, kongju, gist, jejunu) push | changwon-rpg, chonnam-rpg, cbnu-rpg, kongju-rpg, gist-rpg, jejunu-rpg, template | 약 6분 | 이야기 길 둘(창원대 옆 국제사격장과 2018 세계사격선수권, 전남대 남쪽 사라진 태봉산과 경양방죽, talestest 둘 통과), facts 넷 31~32→38(민족문화대백과 충북대, 공주대 박물관과 백제문화연구소, 제주대 탐라문화연구소, 서울신문 1993 GIST 설립 계획 기사). Pages 성공. 엔진 변경 없어 sync 없음.
