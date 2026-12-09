@@ -27,7 +27,7 @@ console.log('Avatar asset cache URL checks:',checks);
 // Exercise the actual initial-load and manual wardrobe gate with controlled HTTP/GLB failures.
 async function checkInitialRecovery(source){
  const take=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i);assert(i>=0&&j>i,a);return source.slice(i,j);};
- const init=take("  function initialWardrobeReady(first){","  loadInitialAvatar();\n });");
+ const init=take("  let initialProfile=null,initialModelRetry=false;","  loadInitialAvatar();\n });");
  const wear=take("  let loads=0;","  function apply(raw)");
  const fixture=new Function("assert",`return (async()=>{
   let profile=null,status="loading",error="",pending=null,player=null,playerHost=null;
@@ -54,6 +54,15 @@ async function checkInitialRecovery(source){
   assert.equal(fetches,3);assert.equal(makes,2);assert.deepEqual(profile,saved);assert(player);
   assert.equal(initialWardrobeReady(false),true);assert.equal(initialWardrobeReady(true),true);assert.equal(fetches,3);
   assert.equal(toasts,5);
+  // A permanently missing saved model may be worked around with another outfit after one retry.
+  player=null;profile=null;initialProfile=null;initialModelRetry=false;failModel=true;
+  assert.equal(await loadInitialAvatar(),false);assert.equal(initialWardrobeReady(false),false);
+  assert.equal(await pending,false);assert.equal(status,"failed");
+  const count=fetches;assert.equal(initialWardrobeReady(true),false);
+  assert.equal(initialWardrobeReady(false),true);assert.equal(fetches,count);
+  assert.deepEqual(initialProfile,saved);
+  failModel=false;assert.equal(await wear({...saved,head:"alternate"}),true);
+  assert.equal(profile.head,"alternate");
  })();`);
  await fixture(assert);
 }
