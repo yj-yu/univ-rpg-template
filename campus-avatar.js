@@ -1040,8 +1040,8 @@
    if(stepFocus){const next=[...dialog.querySelectorAll("button.aw-step:not(:disabled)")].find(b=>b.getAttribute("aria-label")===stepFocus);next?.focus({preventScroll:true});}
   }
   function open(first){
-   if(dialog.open||!parts.size)return;
-   if(document.querySelector("dialog[open]"))return;
+   if(dialog.open||document.querySelector("dialog[open]"))return;
+   if(!initialWardrobeReady(first))return;
    P.clearInput?.();K.dock?.close?.();K.closeCard?.();
    const restored=finishWardrobe(),base=restored||profile;
    before=base?structuredClone(base):null;draft=normalize(base||{});styleBefore=K.style?.state?Object.fromEntries(SSL.map(sl=>[sl,K.style.state[sl]||""])):null;
@@ -1073,15 +1073,30 @@
    open(true);
   }
 
-  const school=window.SCHOOL?.avatar;
-  pending=fetch(url("manifest.json")).then(r=>{if(!r.ok)throw Error("manifest "+r.status);return r.json();}).then(m=>{
-   clipNames={...clipNames,...m.clips};everyday=school?.everyday||m.everyday||null;unlocks={...(m.unlocks||{}),...(school?.unlocks||{})};
-   register(m);if(school?.replacePresets)presets.clear();if(school)register(school);
-   for(const [k,v] of Object.entries(school?.swatch||{}))if(Array.isArray(v)&&SWATCH[k])SWATCH[k]=v;
-   if(!parts.size||!bodies.size)throw Error("no character parts");
-   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY));}catch(_){}
-   const st=!saved&&school?.start&&presets.get(school.start),first=normalize(saved||(st?{...st,preset:st.id}:null));if(!saved){first.colors={...(st?.colors||{}),...first.colors};first.colors.hair=first.colors.hair||BLACK_HAIR;}
-   return wear(first);
-  }).catch(e=>{status="failed";error=String(e.message||e);console.warn("Avatar fallback:",error);return false;});
+  // Like KAIST, retry the initial assets on an explicit wardrobe request.
+  // Never start another request while the first is still pending.
+  function initialWardrobeReady(first){
+   if(player&&parts.size)return true;
+   if(!first){
+    if(status==="failed")loadInitialAvatar();
+    K.toast?.(L("캐릭터를 불러오는 중입니다. 완료 후 꾸미기를 다시 열어 주세요.","Loading character. Open Wardrobe again when it is ready."));
+   }
+   return false;
+  }
+  function loadInitialAvatar(){
+   status="loading";error="";
+   const school=window.SCHOOL?.avatar;
+   pending=fetch(url("manifest.json")).then(r=>{if(!r.ok)throw Error("manifest "+r.status);return r.json();}).then(m=>{
+    clipNames={...clipNames,...m.clips};everyday=school?.everyday||m.everyday||null;unlocks={...(m.unlocks||{}),...(school?.unlocks||{})};
+    register(m);if(school?.replacePresets)presets.clear();if(school)register(school);
+    for(const [k,v] of Object.entries(school?.swatch||{}))if(Array.isArray(v)&&SWATCH[k])SWATCH[k]=v;
+    if(!parts.size||!bodies.size)throw Error("no character parts");
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY));}catch(_){}
+    const st=!saved&&school?.start&&presets.get(school.start),first=normalize(saved||(st?{...st,preset:st.id}:null));if(!saved){first.colors={...(st?.colors||{}),...first.colors};first.colors.hair=first.colors.hair||BLACK_HAIR;}
+    return wear(first);
+   }).catch(e=>{status="failed";error=String(e.message||e);console.warn("Avatar fallback:",error);return false;});
+   return pending;
+  }
+  loadInitialAvatar();
  });
 })();

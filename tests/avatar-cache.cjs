@@ -23,3 +23,38 @@ for(const base of ['https://yj-yu.github.io/mmu-rpg/','https://yj-yu.github.io/k
  assert.notEqual(old('m/anims.glb'),fresh('m/anims.glb'));checks++;
 }
 console.log('Avatar asset cache URL checks:',checks);
+
+// Exercise the actual initial-load and manual wardrobe gate with controlled HTTP/GLB failures.
+async function checkInitialRecovery(source){
+ const take=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i);assert(i>=0&&j>i,a);return source.slice(i,j);};
+ const init=take("  function initialWardrobeReady(first){","  loadInitialAvatar();\n });");
+ const wear=take("  let loads=0;","  function apply(raw)");
+ const fixture=new Function("assert",`return (async()=>{
+  let profile=null,status="loading",error="",pending=null,player=null,playerHost=null;
+  const parts=new Map(),bodies=new Map(),presets=new Map(),SWATCH={},BLACK_HAIR="#111111",KEY="profile";
+  let clipNames={},everyday=null,unlocks={},fetches=0,makes=0,toasts=0,failManifest=true,failModel=false;
+  const saved={head:"saved",colors:{hair:"#123456"}},window={SCHOOL:{}};
+  const localStorage={getItem:k=>JSON.stringify(saved),setItem(){throw Error("must not persist during recovery");}};
+  const console={warn(){}},L=(ko,en)=>en,K={toast(){toasts++;}};
+  const url=x=>x,fetch=async()=>{fetches++;return {ok:!failManifest,status:503,json:async()=>({})};};
+  const register=()=>{parts.set("head",{});bodies.set("m",{});};
+  const normalize=p=>JSON.parse(JSON.stringify(p)),sameParts=()=>false,make=async()=>{makes++;if(failModel)throw Error("GLB unavailable");return {mixer:{update(){}}};};
+  const paint=()=>{},play=()=>{},attachPlayer=()=>{},release=()=>{},sendLook=()=>{};
+  `+wear+init+`
+  const first=loadInitialAvatar();assert.equal(status,"loading");assert.equal(initialWardrobeReady(false),false);
+  assert.equal(fetches,1);assert.equal(await first,false);assert.equal(status,"failed");assert.equal(player,null);
+  assert.equal(initialWardrobeReady(true),false);assert.equal(fetches,1,"automatic prompt must not retry");
+  failManifest=false;failModel=true;assert.equal(initialWardrobeReady(false),false);
+  const second=pending;assert.equal(status,"loading");assert.equal(initialWardrobeReady(false),false);
+  assert.equal(pending,second);assert.equal(fetches,2);assert.equal(await second,false);
+  assert.equal(status,"failed");assert.equal(makes,1);assert.equal(parts.size,1);assert.equal(player,null);
+  failModel=false;assert.equal(initialWardrobeReady(false),false);const third=pending;
+  assert.equal(initialWardrobeReady(false),false);assert.equal(pending,third);
+  assert.equal(await third,true);assert.equal(status,"ready");assert.equal(error,"");
+  assert.equal(fetches,3);assert.equal(makes,2);assert.deepEqual(profile,saved);assert(player);
+  assert.equal(initialWardrobeReady(false),true);assert.equal(initialWardrobeReady(true),true);assert.equal(fetches,3);
+  assert.equal(toasts,5);
+ })();`);
+ await fixture(assert);
+}
+checkInitialRecovery(source).then(()=>console.log("Avatar initial manifest/GLB recovery checks passed")).catch(e=>{console.error(e);process.exitCode=1;});
