@@ -35,3 +35,7 @@
 
 ## 보관한 절
 `docs/archive/HANDOFF-2026-12.md`에 옮긴 절(필요할 때만 그 절을 찾아 읽는다): 상징물과 로딩 화면, 휴대폰 성능과 살아 있는 사람(2026-12-03), 캠퍼스 랜드마크, 엔진 하나로 합치기(2026-12-03), 지도 도구 하나로(2026-12-03), 링크 미리보기와 탭 아이콘(2026-12-03), 같은 방 사람들과 어울리기(2026-12-03), 휴대폰 화면과 홈 화면 앱(2026-12-03), 자연(2026-12-03, campus-nature.js), 갈래 줄: 모든 학교 같은 화면 틀(2026-12-04, campus-dock.js/.css), Starter car access regression, Shared character rig v2, RIG-003 continuous trousers candidate.
+
+## 2026-12-10 RIG-005 캐릭터 자산 버전 후보
+- 기준 main ebe5c5513cbad1e96a87f860c010ea0bc07203c0, KAIST와 MMU의 Pages는 script v를 붙이나 실제 manifest/GLB URL은 그 값을 잃는 것을 확인. 원본과 동일한 URL 식을 Node 22에서 재현(버전 있는 manifest 단언 실패). 수정 URL 식 128개 비교 통과, 전체 수정 JS V8 문법 통과. 실제 소스를 추출하는 신규 tests/avatar-cache.cjs 및 원본 전용 rig CI 단계 추가. 동일 자산 디렉터리만 script v를 전달하고 외부/디렉터리 밖/명시적 v/무버전 개발 요청 보존.
+- 실제 사용자 기기에서 발생한 구형 모델 원인은 미확정. 학교별 코드/지도/저장/멀티/GLB 및 fallback 정책은 그대로. 이번 회차 템플릿 후보만; 로컬 전체 브라우저/실제 캐시 및 고의 실패 후 재시도 미실행. 원본 rig CI 성공 확인 뒤 MMU에 소규모 이식하고 실제 PC/mobile 요청 및 모델 부착, fallback 회복 검증. KAIST 전담 변경과 조율 후 적용, WORLD 별도 호환 검증. 테스트 우회/force push 없음.
