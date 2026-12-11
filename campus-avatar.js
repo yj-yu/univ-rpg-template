@@ -616,7 +616,7 @@
   // A wardrobe confirmation wave is cosmetic; locomotion and active gameplay take priority.
   function playerFrameClip(dt,visible){
    const name=playerClip();
-   if(!visible||name!=="idle"||P.hasControlInput||K.vehicles?.active||
+   if(!visible||name!=="idle"||P.hasControlInput||K.vehicles?.active||K.boat?.active||
     K.waterbirds?.possessed||K.gooseCinema?.active||K.combat?.recovering)wavePending=0;
    if(wavePending<=0)return name;
    wavePending=Math.max(0,wavePending-dt);return "wave";
@@ -882,7 +882,9 @@
   // and ignore a queued close event while the next session is already open.
   function finishWardrobe(){
    if(dialog.open||!camBefore)return null;
-   stageClose();P.clearInput?.();
+   // Opening already clears controls and the modal blocks gameplay input.
+   // Native close is deferred: do not erase new input delivered after dialog.close().
+   stageClose();
    const restored=dialog.returnValue!=="ok"?before:null;
    P.cam.yaw=camBefore.yaw;P.cam.dist=camBefore.dist;camBefore=null;
    if(dialog.returnValue!=="ok"){if(restored)apply(restored);if(styleBefore)for(const sl of SSL)setStyle(sl,styleBefore[sl]||"");}
@@ -1067,7 +1069,7 @@
    if(status!=="ready"||document.getElementById("loading")||document.getElementById("hud")?.hidden||
     !document.getElementById("card")?.hidden||document.querySelector("dialog[open]")||camBefore||
     document.querySelector("#campus-chat:not([hidden])")||document.activeElement?.closest?.("input, textarea, select, [contenteditable=true]")||
-    P.hasControlInput||P.speed>.15||P.jumping||K.vehicles?.active||K.vehicles?.transition||K.waterbirds?.possessed||
+    P.hasControlInput||P.speed>.15||P.jumping||K.vehicles?.active||K.vehicles?.transition||K.boat?.active||K.waterbirds?.possessed||
     K.gooseCinema?.active||K.combat?.down||K.combat?.recovering||K.combat?.reacting){waited=0;return;}
    if((waited+=dt)<.8)return;
    open(true);
