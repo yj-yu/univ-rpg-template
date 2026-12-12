@@ -43,3 +43,10 @@
 ## 2026-12-10 RIG-005 수동 초기 로딩 복구 후보
 - KAIST 02b53b30의 초기 manifest 재시도 UX를 공용 원본에 호환 이식. manifest 또는 첫 GLB 실패 시 꾸미기 재요청으로 원래 저장 외형을 재시도하고, 로딩 중 중복 요청/자동 팝업 재시도를 차단한다. 기존 학교별 start/preset 및 저장 규격 보존. V8에서 실제 초기 함수 및 wear의 모의 HTTP/GLB 실패-복구 검사와 변경 JS 구문 검사 통과 후 원본만 반영. 기존 URL 검사는 변경하지 않았으며 이번 로컬 V8에는 URL 전역이 없어 재실행하지 못했다. 실제 PC/mobile 브라우저 및 배포는 별도 검증 전 미완료. 자동 네트워크 재시도/학교 일괄 반영 없음.
 - 추가 안전 보완: 정상 manifest 뒤 저장 GLB가 계속 실패하면 한 번의 수동 재시도 뒤에도 꾸미기 창에서 다른 부품을 선택할 수 있도록 하고, 초기 저장 외형을 취소 기준으로 보존. 영구 실패/대체 부품 복구까지 V8 모의 회귀 검사 44개 통과. 학교 적용은 실제 브라우저 검증 전 보류.
+
+## 2026-12-12 RIG-006 보행 접지와 시선 / Foot contact and attention
+
+- 기준 62dc879. KAIST 70a30139의 보폭 및 앉기와 KoreaWorld f67a6b78의 시선 규칙을 이식했다. 독립 발 트랙의 기준점은 변형 전 뼈대에서 구하고 지형 보정은 플레이어에게만 적용한다. 지역 퀘스트와 저장 형식은 유지했다.
+- Adapted the shared GLB clips and conversation logic to the standalone campus renderer. The KoreaWorld crowd shader uses different assets, so the campus NPCs keep their own outfits, routes and existing character pool.
+- 실제 남녀 모델 30/60/120 Hz, 3,360프레임, 보정 시 최대 발목 연결 오차 0.027 mm. 착석 7,200건, 시선, 목례, 대화 복귀, 캐시, 기본 리그 검사 통과. 발목 오차는 지면 미끄러짐과 별도로 측정했다.
+- Local WebGL loaded the campus. The full boot test timed out taking the desktop screenshot on a shared software renderer. Verify sustained multiplayer motion and long sessions on physical touch devices.

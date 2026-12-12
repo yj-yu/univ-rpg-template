@@ -1,5 +1,8 @@
 # ACTIVE WORK
 
+- RIG-006 (2026-12-12) 공용 보행, 발목, 시선 회귀 통과. 실제 휴대폰과 멀티플레이 장시간 검증은 남음.
+- RIG-006 shared motion checks passed. Physical mobile and multiplayer soak testing remains open. See HANDOFF.md.
+
 - RIG-003 P0, verify: 보행 및 달리기 중 골반과 허벅지가 분리돼 보이는 사용자 재보고.
 - 기준 fa4242244adff4ca2b2bf2e354613672dbf64bfa. 기존 관절 중심 수치 검사는 외관을 보장하지 않음.
 - 후보: 플레이어/멀티 캐릭터의 닫힌 스킨 바지, 기존 관절 재사용, cadence 완화. 군중 인스턴싱 유지.
