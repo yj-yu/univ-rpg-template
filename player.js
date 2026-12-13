@@ -245,6 +245,7 @@
     let jumpHeight = 0, jumpVelocity = 0;
     const resetJump = () => { jumpHeight = 0; jumpVelocity = 0; };
     Object.defineProperty(P, "jumping", { get: () => jumpHeight > 0 || jumpVelocity > 0 });
+    Object.defineProperty(P, "verticalVelocity", { get: () => jumpVelocity });
     P.respawn = () => {
       resetJump();
       P.pos.set(spawn[0], hAt(...spawn), spawn[1]);
