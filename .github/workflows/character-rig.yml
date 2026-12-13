@@ -2,7 +2,10 @@ name: Shared character rig regression
 on:
   push:
     branches: [main]
-    paths: ['player.js','combat.js','vehicles.js','tests/character-rig.cjs','campus-avatar.js','tests/avatar-seat.cjs','tests/avatar-cache.cjs','tests/avatar-contact.cjs','tests/npc-attention.cjs','.github/workflows/character-rig.yml']
+    paths: ['player.js','combat.js','vehicles.js','tests/character-rig.cjs','campus-avatar.js','tests/avatar-seat.cjs','tests/avatar-cache.cjs','tests/avatar-contact.cjs','tests/npc-attention.cjs','tests/koreaworld-motion.cjs','.github/workflows/character-rig.yml']
+  pull_request:
+    branches: [main]
+    paths: ['player.js','campus-avatar.js','tests/koreaworld-motion.cjs','.github/workflows/character-rig.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,3 +27,4 @@ jobs:
       - run: node --check campus-avatar.js && node tests/avatar-seat.cjs
       - run: node tests/avatar-cache.cjs
       - run: node tests/avatar-contact.cjs && node tests/npc-attention.cjs
+      - run: node tests/koreaworld-motion.cjs
